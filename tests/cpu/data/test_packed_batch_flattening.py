@@ -166,6 +166,14 @@ def test_flatten_without_real_row_lengths_fails_loudly():
         flatten_packed_batch(batch)
 
 
+def test_full_packed_rows_are_independent_in_row_order():
+    source = torch.arange(8).reshape(4, 2).T
+    result = flatten_packed_batch({"input_ids": source}, [4, 4])["input_ids"]
+    assert result.tolist() == [[0, 2, 4, 6, 1, 3, 5, 7]]
+    result.zero_()
+    assert source[0, 1].item() == 2
+
+
 def test_b1_single_doc_full_row_stays_dense():
     """One document with no padding is a plain increasing arange, which transformers treats as a dense row."""
     collator = DataCollatorWithPacking(tokenizer=make_tokenizer())

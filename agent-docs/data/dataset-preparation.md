@@ -275,7 +275,9 @@ A map's callable is pickled once per map, not per worker task (`_PickledOnceCall
 `halo/data/pipeline/coordinated_map.py`), so a 190-worker bake of `HuggingFaceH4/ultrachat_200k` takes 69 s as chat
 rows and 50 s as packed text.
 
-The pack runs on the `--num_proc` workers too. TRL packs each 1000-row batch on its own, so every worker
+The pack normally runs on the `--num_proc` workers too. The opt-in Inkling columnar path
+packs in one process when its tokenized rows reside in memory, so each worker avoids copying the table.
+TRL packs each 1000-row batch on its own, so every worker
 packs whole batches and the artifact holds the same rows at any worker count. Packed rows store no
 `attention_mask` (the packing collator builds its own and drops it), so a packed full-sequence text artifact
 holds `input_ids` and `seq_lengths` alone, about 4 bytes per token.

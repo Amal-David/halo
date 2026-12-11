@@ -1,20 +1,20 @@
-# Exact columnar tokenization for Inkling 2
+# Faster packed training data for Inkling 2
 
-Track **opt-inkling**, category **tokenization**. Model: thinkingmachines/Inkling-2-Small. Proposed public branch: opt-inkling-byte-pairs.
+Thinking Machines optimization track (`opt-inkling`), category `data-processing`. Model: `thinkingmachines/Inkling-2-Small`. Inkling 2 Mini shares this tokenizer. Proposed public branch: `opt-inkling-pipeline`.
 
-The offline bake reads compatible plain text columns into Arrow and encodes chunks in row order. The C encoder uses Inkling's original vocabulary, Unicode rules and merge ranks. This variant indexes the initial byte-pair merge candidates in a dense table. The lookup file contains only public model data. The route checks the tokenizer, input format and memory budget before using it.
+The offline raw-text bake reads compatible Parquet columns into Arrow and encodes ordered chunks on multiple CPU threads. When the tokenized table lives in memory, one process packs the rows. This avoids sending a copy of the entire table to each packing worker. TRL still packs the same 1,000-document groups. Other dataset paths retain their original worker selection.
 
-**27.420× measured tokenization throughput**, from 4.669M to 128.021M text tokens/s on the official FineWeb-Edu sample. Median time from process start to exit went from 42.1 to 19.3 seconds. The kit verified the input and every batch digest on three interleaved cold repeats per side. This result measures data preparation.
+**8.178× full bake throughput** on 100,000 FineWeb-Edu documents, from 3,548.5 to 29,019.2 input rows/s. Median process time fell from 48.0 to 22.9 seconds. The kit matched inputs and every batch digest across three timed cold launches per side.
 
-    HALO_INKLING_COLUMNAR=1 HALO_COLUMNAR_MEMORY_MIB=16384 python scripts/benchmarks/reference/compare.py measure inkling2-small-tokenization-cpu16
+    HALO_INKLING_COLUMNAR=1 HALO_COLUMNAR_MEMORY_MIB=16384 python scripts/benchmarks/reference/compare.py measure inkling2-small-data-processing-cpu16
 
 ## Platforms used
 
-Modal supplied the H200 host with 16 pinned CPUs for Halo 1.3.1. The public benchmark runs on the CPUs. [Reference report](evidence/inkling-columnar/byte-pairs/report.txt) · [Fresh-checkout reproduction](evidence/inkling-columnar/clean.json)
+Modal supplied an H200 host with 16 pinned CPUs and the public Halo 1.3.1 image. Separate fresh-tree measurements downloaded the public inputs and reproduced the same batch digest. [Reference report](evidence/inkling-pipeline/combined/report.txt) · [Clean reproduction](evidence/inkling-pipeline/clean.json)
 
-## Reused work
+## Attribution and scope
 
-The Parquet reader adapts code published by Himanshu748 and Raunak2007. The source, license notices and exact revisions accompany the reader. Both shipped Linux libraries were rebuilt from the included sources.
+The Parquet reader adapts published work by Himanshu748 and Raunak2007. The accompanying notices and manifest identify their revisions. The C encoder uses Thinking Machines' public vocabulary and merge ranks. The measured gain covers preprocessing. The one-point SFT screen showed no step-time gain.
 
 Team lead: @Amal-David
 

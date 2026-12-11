@@ -40,7 +40,7 @@ def wire_adapter_tensors(state: Mapping[str, torch.Tensor], scaling: float) -> d
         value = tensor.detach()
         if _LORA_B_MARKER in key:
             value = value.float() * scaling
-        wire[key] = value.to(device="cpu", dtype=ADAPTER_WIRE_DTYPE, copy=True).contiguous()
+        wire[key] = value.to(device="cpu", dtype=ADAPTER_WIRE_DTYPE, copy=True, memory_format=torch.contiguous_format)
     return wire
 
 

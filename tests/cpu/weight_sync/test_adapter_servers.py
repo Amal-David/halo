@@ -69,6 +69,14 @@ def test_the_engine_reads_the_tensors_back_from_the_payload(servers):
     assert torch.equal(tensors[_KEY_B], (state[_KEY_B] * 2.0).to(torch.bfloat16))
 
 
+def test_strided_wire_tensor_is_a_contiguous_independent_copy():
+    source = torch.arange(16, dtype=torch.bfloat16).reshape(2, 8).T
+    payload = wire_adapter_tensors({_KEY_A: source}, 1.0)[_KEY_A]
+    assert payload.is_contiguous() and torch.equal(payload, source)
+    source.zero_()
+    assert payload[1, 0].item() == 1
+
+
 def test_one_serialized_copy_is_sent_per_tensor_parallel_rank(servers):
     pool, [fake, other] = servers
     fake.tp_size = 4

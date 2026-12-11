@@ -1,0 +1,7 @@
+{
+  "files": [
+    "tests/cpu/data/test_packed_batch_flattening.py",
+    "tests/cpu/weight_sync/test_adapter_servers.py"
+  ],
+  "summary": "27 passed, 18 warnings in 41.42s"
+}

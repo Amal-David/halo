@@ -1,0 +1,55 @@
+{
+  "tests": {
+    "status": 0,
+    "log": "Running 115 items in this shard\n........................................................................ [ 62%]\n...........................................                              [100%]\n=============================== warnings summary ===============================\n../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1\n  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1: DeprecationWarning: Importing from torchao.dtypes.uintx.dyn_int8_act_int4_wei_cpu_layout is deprecated. Please use 'from torchao.prototype.dtypes import Int8DynamicActInt4WeightCPULayout' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.\n    from .dyn_int8_act_int4_wei_cpu_layout import (\n\n../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22\n  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22: DeprecationWarning: Importing from torchao.dtypes.uintx.uintx_layout is deprecated. Please use 'from torchao.prototype.dtypes import UintxLayout, UintxTensor' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.\n    from .uintx_layout import (\n\n../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23\n  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23: DeprecationWarning: Importing BlockSparseLayout from torchao.dtypes is deprecated. Please use 'from torchao.prototype.dtypes import BlockSparseLayout' instead. This import path will be removed in a future torchao release. Please check issue: https://github.com/pytorch/ao/issues/2752 for more details. \n    from .uintx.block_sparse_layout import BlockSparseLayout\n\n../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: 14 warnings\n  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.\n    warnings.warn(\n\n../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62\n  /usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.\n    _cpu_device_warning()\n\ntests/cpu/data/test_pack_dataset_coordinated.py: 40 warnings\n  /usr/local/lib/python3.12/dist-packages/multiprocess/popen_fork.py:66: DeprecationWarning: This process (pid=38) is multi-threaded, use of fork() may lead to deadlocks in the child.\n    self.pid = os.fork()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n115 passed, 58 warnings in 77.57s (0:01:17)\n"
+  },
+  "wire": {
+    "checkpoint": {
+      "base_s": [
+        0.0065825799999998935,
+        0.006859400999999821,
+        0.006764988999998778,
+        0.009364810999999307,
+        0.006984437999999926,
+        0.006807750000000112,
+        0.006422440999999779,
+        0.00692131699999976
+      ],
+      "candidate_s": [
+        0.006909635999999608,
+        0.0071105909999999994,
+        0.006917772000001321,
+        0.0069278290000003295,
+        0.006786277999999868,
+        0.007342198999999994,
+        0.007541726000001248,
+        0.006788212000000016
+      ],
+      "ratio": 0.9871114298323564
+    },
+    "strided": {
+      "base_s": [
+        0.020009385999999907,
+        0.018427273000000355,
+        0.0186810899999994,
+        0.018565086999998925,
+        0.02009423800000043,
+        0.020410804999999144,
+        0.021445388000000065,
+        0.020623061999998527
+      ],
+      "candidate_s": [
+        0.01442772699999928,
+        0.014450488999999678,
+        0.014344667000001365,
+        0.015772304000000403,
+        0.015270957000000251,
+        0.01839445999999967,
+        0.018122447999999736,
+        0.016461275000001052
+      ],
+      "ratio": 1.2918624754016497
+    }
+  },
+  "tensors": 240
+}
