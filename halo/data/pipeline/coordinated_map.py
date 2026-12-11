@@ -5,7 +5,6 @@ import contextlib
 import copy
 import dataclasses
 import functools
-import hashlib
 import inspect
 import logging
 import os
@@ -15,7 +14,6 @@ import uuid
 from bisect import bisect_left
 from collections import deque
 from collections.abc import Callable
-from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 import datasets
@@ -56,7 +54,7 @@ logger = logging.getLogger(__name__)
 _scratch_cache_dir: str | None = None
 
 # The rows TRL's ``pack_dataset`` packs as one unit: its batched map leaves ``batch_size`` at the datasets default.
-_PACK_BATCH_ROWS = inspect.signature(Dataset.map).parameters["batch_size"].default
+PACK_BATCH_ROWS = inspect.signature(Dataset.map).parameters["batch_size"].default
 
 
 def _pack_wrapped_with_document_lengths(examples: pa.Table, seq_length: int) -> pa.Table:
@@ -525,13 +523,13 @@ def coordinated_map_and_filter(
 
 
 def _pack_batches(batch_starts: pa.Table, rows: Dataset, seq_length: int, strategy: str) -> pa.Table:
-    """Packed rows of each ``_PACK_BATCH_ROWS``-row batch from a ``batch_start``, packed alone as in TRL's map."""
+    """Packed rows of each ``PACK_BATCH_ROWS``-row batch from a ``batch_start``, packed alone as in TRL's map."""
     packer = _TRL_PACKERS[strategy]
     starts = batch_starts.column("batch_start").to_pylist()
-    return pa.concat_tables([packer(rows[start : start + _PACK_BATCH_ROWS], seq_length) for start in starts])
+    return pa.concat_tables([packer(rows[start : start + PACK_BATCH_ROWS], seq_length) for start in starts])
 
 
-def _pack_text_batch(table: pa.Table, seq_length: int) -> pa.Table:
+def pack_text_batch(table: pa.Table, seq_length: int) -> pa.Table:
     """TRL best-fit decreasing for nonempty int32 text lists, with FIFO ties at each remaining capacity."""
     column = table.column("input_ids").combine_chunks()
     lengths = pc.list_value_length(column)
@@ -575,38 +573,9 @@ def _pack_text_batch(table: pa.Table, seq_length: int) -> pa.Table:
     )
 
 
-def try_pack_scratch_text(
-    dataset: Dataset, seq_length: int, strategy: str, num_proc: int, memory: int | None
-) -> Dataset | None:
-    """Pack bounded, unformatted text in the bake process. Other ranks and durable caches use coordinated_pack."""
-    if (
-        _scratch_cache_dir is None
-        or launcher_global_world_size() != 1
-        or strategy != "bfd"
-        or not len(dataset)
-        or memory is None
-        or dataset.data.nbytes * 8 > memory
-        or dataset.column_names != ["input_ids", "attention_mask"]
-        or dataset.format["type"] is not None
-        or dataset.format["columns"] != dataset.column_names
-        or dataset.format["output_all_columns"]
-        or dataset._indices is not None
-        or dataset.cache_files
-    ):
-        return None
-    documents = dataset.select_columns(["input_ids"]).with_format("arrow")
-    starts = range(0, len(documents), _PACK_BATCH_ROWS)
-    workers = min(len(starts), num_proc, available_cpu_count(), 4)
-
-    def pack(start):
-        return _pack_text_batch(documents[start : start + _PACK_BATCH_ROWS], seq_length)
-
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        table = pa.concat_tables(list(pool.map(pack, starts)))
-    # The input fingerprint already covers the text and tokenizer. Include the
-    # grouping policy so a different pack layout never reuses a downstream map.
-    identity = f"scratch-bfd-v1/{dataset._fingerprint}/{seq_length}/{_PACK_BATCH_ROWS}"
-    return Dataset(table, fingerprint=hashlib.sha256(identity.encode()).hexdigest()[:16])
+def can_pack_scratch_text() -> bool:
+    """In-memory packing is local to a single process with disposable map outputs."""
+    return _scratch_cache_dir is not None and launcher_global_world_size() == 1
 
 
 def coordinated_pack(
@@ -627,7 +596,7 @@ def coordinated_pack(
     cache_strategy = "wrapped_documents" if strategy == "wrapped" else strategy
     cache_file_name = packed_cache_file_name(documents, cache_strategy, seq_length, split)
     # Workers split the map's input contiguously at any boundary, so its rows are the batches, never the documents.
-    batch_starts = Dataset.from_dict({"batch_start": list(range(0, len(dataset), _PACK_BATCH_ROWS))})
+    batch_starts = Dataset.from_dict({"batch_start": list(range(0, len(dataset), PACK_BATCH_ROWS))})
     num_proc = max(1, min(num_proc, len(batch_starts)))  # no idle worker, and no datasets warning about one
     pack = functools.partial(
         _pack_batches, rows=documents.with_format("arrow"), seq_length=seq_length, strategy=strategy

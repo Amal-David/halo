@@ -19,6 +19,7 @@ import tokenizers
 from datasets import Dataset
 from transformers import AutoTokenizer
 
+from halo.data.pipeline.coordinated_map import PACK_BATCH_ROWS, can_pack_scratch_text, pack_text_batch
 from halo.data.preprocessed.arrow_input import available_memory
 from halo.data.preprocessed.inkling_native.batch import tokenize_native_batch
 from halo.data.preprocessed.inkling_native.library import prebuilt
@@ -158,7 +159,7 @@ class RawTextTokenizer:
     def __call__(self, *args, **kwargs):
         return self.original()(*args, **kwargs)
 
-    def encode_dataset(self, dataset, workers):
+    def encode_dataset(self, dataset, workers, *, pack=False):
         col = self.config.text_field
         if (
             col not in dataset.column_names
@@ -175,6 +176,14 @@ class RawTextTokenizer:
         ram = available_memory()
         if ram is None or 10 * column.nbytes + 16 * len(dataset) > ram // 2:
             return None
+        if pack and (
+            not can_pack_scratch_text()
+            or self.config.packing_strategy != "bfd"
+            or column.null_count
+            or pc.min(pc.binary_length(column)).as_py() == 0
+            or 24 * column.nbytes + 64 * len(dataset) > ram
+        ):
+            return None
         try:
             engine = self.future.result()
         except (OSError, subprocess.CalledProcessError) as exc:
@@ -187,16 +196,27 @@ class RawTextTokenizer:
         def encode(array):
             if array.null_count:
                 array = pc.fill_null(array, "")
-            return tokenize_native_batch(pa.table({col: array}), text_field=col, eos=self.eos_token_id, context=engine)
+            encoded = tokenize_native_batch(
+                pa.table({col: array}), text_field=col, eos=self.eos_token_id, context=engine
+            )
+            if pack:
+                return pack_text_batch(encoded.select(["input_ids"]), self.config.max_length)
+            return encoded
 
-        batches = [
-            chunk.slice(start, min(512, len(chunk) - start))
-            for chunk in column.chunks
-            for start in range(0, len(chunk), 512)
-        ]
+        # Empty rows require rejection before grouping. The guard above leaves them to the regular bake.
+        if pack:
+            batches = [column.slice(start, PACK_BATCH_ROWS) for start in range(0, len(column), PACK_BATCH_ROWS)]
+        else:
+            batches = [
+                chunk.slice(start, min(512, len(chunk) - start))
+                for chunk in column.chunks
+                for start in range(0, len(chunk), 512)
+            ]
         with ThreadPoolExecutor(max_workers=workers, thread_name_prefix="inkling-text") as pool:
             table = pa.concat_tables(list(pool.map(encode, batches)))
         sig = f"inkling-columnar-1/{dataset._fingerprint}/{MODEL}/{col}/{self.eos_token_id}"
+        if pack:
+            sig += f"/bfd-v1/{self.config.max_length}/{PACK_BATCH_ROWS}"
         logger.info(
             "Encoded %d raw documents with the columnar Inkling C encoder on %d CPU workers", len(dataset), workers
         )

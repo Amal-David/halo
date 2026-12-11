@@ -275,10 +275,10 @@ A map's callable is pickled once per map, not per worker task (`_PickledOnceCall
 `halo/data/pipeline/coordinated_map.py`), so a 190-worker bake of `HuggingFaceH4/ultrachat_200k` takes 69 s as chat
 rows and 50 s as packed text.
 
-The pack normally runs on the `--num_proc` workers too. The opt-in Inkling columnar path
-packs in one process when its tokenized rows reside in memory. For a single-rank scratch bake with
-best-fit-decreasing packing, up to four threads read the same Arrow table and return packed groups
-in input order. This path requires an available memory budget of eight times the input table size.
+The pack normally runs on the `--num_proc` workers too. In a single-rank scratch bake,
+the opt-in Inkling columnar path can encode and pack nonempty raw text in the same worker.
+It requires best-fit-decreasing packing and enough memory for the tokenized groups.
+Inputs with missing or empty text go through rejection filtering before packing.
 TRL packs each 1000-row batch on its own, so every worker
 packs whole batches and the artifact holds the same rows at any worker count. Packed rows store no
 `attention_mask` (the packing collator builds its own and drops it), so a packed full-sequence text artifact

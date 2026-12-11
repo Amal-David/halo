@@ -17,8 +17,7 @@ from trl.data_utils import pack_dataset
 from halo.data.pipeline.coordinated_map import (
     _TRL_PACKERS,
     coordinated_pack,
-    scratch_dataset_maps,
-    try_pack_scratch_text,
+    pack_text_batch,
 )
 from halo.data.pipeline.map_cache_key import _RENDER_LIBRARY_VERSIONS, rank_stable_dataset_id, stamp_cache_key
 from halo.data.preprocessed.metadata import _PackingStrategy
@@ -109,21 +108,12 @@ def _rows(dataset: Dataset) -> list[dict]:
     return dataset.with_format(None)[:]
 
 
-def test_scratch_packing_preserves_bfd_batches_and_declines_unbounded_inputs(documents, tmp_path):
-    ids = [row or [1] for row in documents["input_ids"]]
-    source = Dataset.from_dict({"input_ids": ids, "attention_mask": [[1] * len(row) for row in ids]})
-    with scratch_dataset_maps(str(tmp_path / "scratch")):
-        reference = coordinated_pack(source, _SEQ_LENGTH, "bfd", num_proc=1)
-        result = try_pack_scratch_text(source, _SEQ_LENGTH, "bfd", 4, 8 * source.data.nbytes)
-        assert result is not None and not result.cache_files
-        assert result.features == reference.features and result.format == reference.format
-        assert _rows(result) == _rows(reference)
-        shorter = try_pack_scratch_text(source, _SEQ_LENGTH // 2, "bfd", 1, 2**30)
-        assert shorter._fingerprint != result._fingerprint
-        changed = try_pack_scratch_text(source.select(range(100)), _SEQ_LENGTH, "bfd", 1, 2**30)
-        assert changed._fingerprint != result._fingerprint
-        assert try_pack_scratch_text(source, _SEQ_LENGTH, "bfd", 4, 1) is None
-        assert try_pack_scratch_text(source.select([1, 0, 1]), _SEQ_LENGTH, "bfd", 4, 2**30) is None
+def test_text_packing_matches_trl_with_fifo_ties_and_overflow():
+    lengths = [35, 35, 29, 28, 128, 15, 15, 12, 11, 3]
+    docs = Dataset.from_dict({"input_ids": [[i] * size for i, size in enumerate(lengths)]})
+    source = docs.with_format("arrow")[:]
+    expected = _TRL_PACKERS["bfd"](source, _SEQ_LENGTH)
+    assert pack_text_batch(source, _SEQ_LENGTH).equals(expected)
 
 
 @pytest.mark.parametrize("strategy", get_args(_PackingStrategy))
