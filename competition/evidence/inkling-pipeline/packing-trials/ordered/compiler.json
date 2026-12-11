@@ -1,0 +1,7 @@
+[
+  {
+    "stdout": "SCHEMA [] 1 488186229 MEM 17179869184\nrun 0 0 1.1607\nrun 0 1 1.1724\nrun 0 2 1.2399\nrun 1 1 1.1029\nrun 1 2 1.1873\nrun 1 0 1.0664\nrun 2 2 1.1771\nrun 2 0 1.0976\nrun 2 1 1.1317\nrun 3 0 1.1048\nrun 3 1 1.1893\nrun 3 2 1.2613\n",
+    "stderr": "/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.\n  _cpu_device_warning()\n",
+    "status": 0
+  }
+]
