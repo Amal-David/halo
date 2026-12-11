@@ -28,6 +28,11 @@ from halo.data.pipeline.coordinated_map import coordinated_filter, coordinated_m
 from halo.data.pipeline.rejected_rows import is_valid_example, report_rejected_rows
 from halo.data.pipeline.text_rows import build_chat_row_processor, build_text_row_processor, text_render_kwargs
 from halo.data.pipeline.vlm_rows import build_vlm_history
+from halo.data.preprocessed.inkling_native.batch import (
+    native_source_hash,
+    prepare_native_tokenizer,
+    tokenize_native_batch,
+)
 from halo.data.preprocessed.metadata import PreprocessingConfig
 from halo.data.turn_markers import resolve_eos_token_ids, tokenize_response_template
 from halo.data.vlm_render import (
@@ -269,15 +274,27 @@ def tokenize_dataset(
 
     logger.info(f"Tokenizing {split_name} split ({len(dataset)} examples)...")
     batched = config.mode == "text" and config.tokenizer_backend == "hf" and getattr(tokenizer, "is_fast", False)
-    tokenized = coordinated_map(
-        dataset,
-        _row_processor(config, tokenizer, eos_token_ids, batched=batched),
-        **({"batched": True, "batch_size": 64} if batched else {}),
-        desc=f"tokenizing {split_name}",
-        num_proc=resolve_map_num_proc(config.num_proc),
-        # Every source column goes, as at runtime: a source `labels` column would otherwise be baked as targets.
-        remove_columns=list(dataset.column_names),
-    )
+    workers = resolve_map_num_proc(config.num_proc)
+    if workers > 1 and prepare_native_tokenizer(tokenizer, dataset, config):
+        tokenized = coordinated_map(
+            dataset.with_format("arrow"),
+            functools.partial(tokenize_native_batch, text_field=config.text_field, eos=tokenizer.eos_token_id),
+            batched=True,
+            batch_size=512,
+            desc=f"tokenizing {split_name}",
+            num_proc=workers,
+            remove_columns=list(dataset.column_names),
+            cache_key_extras={"native_sources": native_source_hash(), "eos": tokenizer.eos_token_id},
+        ).with_format(None)
+    else:
+        tokenized = coordinated_map(
+            dataset,
+            _row_processor(config, tokenizer, eos_token_ids, batched=batched),
+            **({"batched": True, "batch_size": 64} if batched else {}),
+            desc=f"tokenizing {split_name}",
+            num_proc=workers,
+            remove_columns=list(dataset.column_names),
+        )
     tokenized = _drop_rejected_rows(
         tokenized,
         config,

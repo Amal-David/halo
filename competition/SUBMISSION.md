@@ -1,20 +1,20 @@
-# Faster offline tokenization for Inkling 2
+# An exact native C tokenizer for Inkling 2
 
-Track **opt-inkling**, category **tokenization**. Team lead: @Amal-David. The official row **inkling2-small-tokenization-cpu16** uses thinkingmachines/Inkling-2-Small and also covers Mini, which shares its tokenizer. The proposed public branch is opt-inkling-token-filter.
+Track **opt-inkling**, category **tokenization**. Team lead: @Amal-David. The reference row is inkling2-small-tokenization-cpu16. It uses thinkingmachines/Inkling-2-Small and also covers Mini, which shares its tokenizer. Proposed public branch: opt-inkling-native-c.
 
-## Change
+## Method
 
-Halo tokenizes batches of raw documents and preserves the original document order, truncation and EOS handling. For a plain Hugging Face fast tokenizer with compatible settings, the bake reads IDs from its existing Rust backend without computing offsets. It checks Arrow list lengths and the first mask element before building a filtered dataset. Ambiguous masks, including left padding, go through the existing filter.
+The offline text bake recognizes the exact Inkling tokenizer state and supported Tokenizers build. Before starting the map workers it constructs read-only vocabulary and merge tables. Workers split UTF-8 into pieces, apply the published vocabulary shortcut and merge priorities, append EOS and return Arrow token IDs and attention masks. Added-token candidates retain the Hugging Face encoder. Other model configurations use Halo's previous path. Arrow row checks preserve rejection and left-padding semantics.
 
-## Result
+## Results
 
-Throughput rose from 4.232M to 6.422M text tokens per second, or 1.518× the baseline rate. The comparison used the organizer's 100,000 FineWeb-Edu documents on 16 pinned CPU workers on a Modal H200 host. All three scored runs on each side passed the kit's input, output-digest, cold-launch and whole-launch checks. The result applies to offline tokenization.
+The official measurement rose from 4.241M to 16.430M text tokens per second (3.874×). Every run matched the original token digest over 110,427,680 tokens and 100,000 FineWeb-Edu documents. The kit checked the pinned inputs, cold launches, batch digests and whole-process timing. This measures raw-text preparation. It makes no claim about language-model accuracy.
 
     python scripts/benchmarks/reference/compare.py measure inkling2-small-tokenization-cpu16
 
 ## Platforms used
 
-Modal hosted baseline and candidate in the Halo 1.3.1 image. Two discarded warm-ups and six measured launches produced the primary result. The same command ran separately from fresh baseline and candidate trees. [Official result](evidence/inkling-tokenization/native/result.json) · [Cold reproductions](evidence/inkling-tokenization/reproduction.json)
+Modal supplied an H200 host with 16 pinned CPU workers in the public Halo 1.3.1 image. There were two discarded warm-ups and three timed launches per side for the selected variant. A separate base/candidate run used fresh trees and empty scratch directories. [Official results](evidence/inkling-c/v4/result.json) · [Cold reproduction](evidence/inkling-c/clean.json)
 
 ## Acknowledgment
 

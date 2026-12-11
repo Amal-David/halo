@@ -1,0 +1,142 @@
+{
+  "cold": {
+    "c": {
+      "seconds": [
+        16.676657718999998,
+        16.10672450300001,
+        15.864197715999978
+      ],
+      "median_seconds": 16.10672450300001,
+      "speedup_vs_paired_stock": 1.8093064169919877,
+      "token_sha": "845dd38663fc8aeba57005ba18a37f95ccd30f7735988b4801a3b18c488517fd",
+      "mask_and_token_sha": "b150e31410673bcfc3cf529a9c64271820631f89a98306584b860ed99e34e2ca"
+    },
+    "giga": {
+      "seconds": [
+        6.0638179010000215,
+        5.813577598999984,
+        5.829977571000029
+      ],
+      "median_seconds": 5.829977571000029,
+      "speedup_vs_paired_stock": 4.998647017950913,
+      "token_sha": "845dd38663fc8aeba57005ba18a37f95ccd30f7735988b4801a3b18c488517fd",
+      "mask_and_token_sha": "b150e31410673bcfc3cf529a9c64271820631f89a98306584b860ed99e34e2ca"
+    },
+    "rust": {
+      "seconds": [
+        14.521587796999995,
+        14.004781266000009,
+        14.942017796000016
+      ],
+      "median_seconds": 14.521587796999995,
+      "speedup_vs_paired_stock": 2.006805344386681,
+      "token_sha": "845dd38663fc8aeba57005ba18a37f95ccd30f7735988b4801a3b18c488517fd",
+      "mask_and_token_sha": "b150e31410673bcfc3cf529a9c64271820631f89a98306584b860ed99e34e2ca"
+    },
+    "stock": {
+      "seconds": [
+        28.284,
+        29.142,
+        29.254
+      ],
+      "median_seconds": 29.142,
+      "speedup_vs_paired_stock": 1.0,
+      "token_sha": "845dd38663fc8aeba57005ba18a37f95ccd30f7735988b4801a3b18c488517fd",
+      "mask_and_token_sha": null
+    }
+  },
+  "packed-cold": {
+    "packed_giga": {
+      "seconds": [
+        4.458910063000001,
+        4.715648143999999,
+        4.486770591999999
+      ],
+      "median_seconds": 4.486770591999999,
+      "speedup_vs_paired_stock": 6.7627705446100075,
+      "token_sha": "845dd38663fc8aeba57005ba18a37f95ccd30f7735988b4801a3b18c488517fd",
+      "mask_and_token_sha": "b150e31410673bcfc3cf529a9c64271820631f89a98306584b860ed99e34e2ca"
+    },
+    "stock": {
+      "seconds": [
+        31.406,
+        29.956,
+        30.343
+      ],
+      "median_seconds": 30.343,
+      "speedup_vs_paired_stock": 1.0,
+      "token_sha": "845dd38663fc8aeba57005ba18a37f95ccd30f7735988b4801a3b18c488517fd",
+      "mask_and_token_sha": null
+    }
+  },
+  "unicode-cold": {
+    "c_unicode": {
+      "seconds": [
+        4.88858712,
+        4.833213679000011,
+        4.773312159999989
+      ],
+      "median_seconds": 4.833213679000011,
+      "speedup_vs_paired_stock": 5.38440915887343,
+      "token_sha": "845dd38663fc8aeba57005ba18a37f95ccd30f7735988b4801a3b18c488517fd",
+      "mask_and_token_sha": "b150e31410673bcfc3cf529a9c64271820631f89a98306584b860ed99e34e2ca"
+    },
+    "packed_giga": {
+      "seconds": [
+        3.616155908000003,
+        3.581734630999989,
+        3.749606060000019
+      ],
+      "median_seconds": 3.616155908000003,
+      "speedup_vs_paired_stock": 7.196592365508146,
+      "token_sha": "845dd38663fc8aeba57005ba18a37f95ccd30f7735988b4801a3b18c488517fd",
+      "mask_and_token_sha": "b150e31410673bcfc3cf529a9c64271820631f89a98306584b860ed99e34e2ca"
+    },
+    "stock": {
+      "seconds": [
+        26.024,
+        26.657,
+        25.506
+      ],
+      "median_seconds": 26.024,
+      "speedup_vs_paired_stock": 1.0,
+      "token_sha": "845dd38663fc8aeba57005ba18a37f95ccd30f7735988b4801a3b18c488517fd",
+      "mask_and_token_sha": null
+    }
+  },
+  "durable": {
+    "packed": {
+      "seconds": [
+        7.020478836,
+        6.564392924999993,
+        6.589450134000003
+      ],
+      "median_seconds": 6.589450134000003,
+      "speedup_vs_paired_stock": 8.07112654219533,
+      "token_sha": "845dd38663fc8aeba57005ba18a37f95ccd30f7735988b4801a3b18c488517fd",
+      "mask_and_token_sha": "b150e31410673bcfc3cf529a9c64271820631f89a98306584b860ed99e34e2ca"
+    },
+    "stock": {
+      "seconds": [
+        52.751797936,
+        53.184285875,
+        53.33744248200003
+      ],
+      "median_seconds": 53.184285875,
+      "speedup_vs_paired_stock": 1.0,
+      "token_sha": "845dd38663fc8aeba57005ba18a37f95ccd30f7735988b4801a3b18c488517fd",
+      "mask_and_token_sha": "b150e31410673bcfc3cf529a9c64271820631f89a98306584b860ed99e34e2ca"
+    },
+    "unicode": {
+      "seconds": [
+        6.892414563000003,
+        6.82996497900001,
+        6.792539590999979
+      ],
+      "median_seconds": 6.82996497900001,
+      "speedup_vs_paired_stock": 7.78690462374623,
+      "token_sha": "845dd38663fc8aeba57005ba18a37f95ccd30f7735988b4801a3b18c488517fd",
+      "mask_and_token_sha": "b150e31410673bcfc3cf529a9c64271820631f89a98306584b860ed99e34e2ca"
+    }
+  }
+}

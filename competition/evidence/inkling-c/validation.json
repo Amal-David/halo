@@ -1,0 +1,12 @@
+{
+  "suite": [
+    "tests/cpu/data/test_preprocessing.py",
+    "tests/cpu/data/test_vlm_preprocessing.py",
+    "tests/cpu/data/test_rejection_sentinels.py",
+    "tests/cpu/data/test_inkling_native_tokenization.py",
+    "tests/cpu/conventions/test_test_conventions.py::test_every_cpu_test_file_ends_in_its_pytest_main_entry",
+    "tests/cpu/conventions/test_test_conventions.py::test_no_cpu_test_redeclares_the_path_applied_marker"
+  ],
+  "summary": "105 passed, 89 warnings in 106.83s (0:01:46)",
+  "image_unicode_table_sha256": "18be6acd4d274d5ada3a7eb5c67d307e677ffaf1370b370fd9e5ef5092396d2f"
+}
