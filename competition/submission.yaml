@@ -31,10 +31,10 @@ track: "opt-inkling"
 partner_tracks: ["modal"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "An exact native C tokenizer for Inkling 2"
+title: "Exact columnar tokenization for Inkling 2"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Specialize raw-text encoding for the verified Inkling 2 tokenizer with Unicode-aware C splitting and ranked BPE merges. Retain original Hugging Face behavior outside the supported path."
+description: "Read supported raw-text Parquet pages into Arrow and encode ordered chunks with the verified Inkling vocabulary and a native C byte-pair encoder."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -55,11 +55,11 @@ base_commit: "f46dfdbb0bd1217101ed308fd449485d0602d01e"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python scripts/benchmarks/reference/compare.py measure inkling2-small-tokenization-cpu16"       # ONE command that reproduces your result
+  command: "HALO_INKLING_COLUMNAR=1 HALO_COLUMNAR_MEMORY_MIB=16384 python scripts/benchmarks/reference/compare.py measure inkling2-small-tokenization-cpu16"
   config: "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: 1.83
+  minutes: 1.17
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -72,21 +72,21 @@ result:
   metric: text-tokens per second over the whole pinned text sample, on 16 pinned CPUs
   unit: text-tokens/s
   repeats: 3
-  baseline: 4240530.3
-  value: 16429582.1
+  baseline: 4278214.1
+  value: 118383782.6
   seed: null
   conditions: 'reference row inkling2-small-tokenization-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16 map
     workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 3 interleaved
-    repeats per side, base f46dfdbb0bd1217101ed308fd449485d0602d01e, gain 3.8744 (+287.44%): the geometric mean of the speedups
+    repeats per side, base f46dfdbb0bd1217101ed308fd449485d0602d01e, gain 27.6713 (+2667.13%): the geometric mean of the speedups
     of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every
     repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the
-    head''s warm-up launch: whole sample 45.3/25.9, 25.1. Seconds the head''s median saves in the clock and from launch to
-    exit: whole sample 19.3/19.4. The head''s warm-up launch in the clock over its measured median: whole sample 0.97. CPU
-    seconds in the clock per pinned CPU and second, the median base/head: whole sample 0.70/0.25 by process tree, -/- by cgroup.'
+    head''s warm-up launch: whole sample 44.4/20.1, 20.1. Seconds the head''s median saves in the clock and from launch to
+    exit: whole sample 24.9/24.3. The head''s warm-up launch in the clock over its measured median: whole sample 1.01. CPU
+    seconds in the clock per pinned CPU and second, the median base/head: whole sample 0.72/0.77 by process tree, -/- by cgroup.'
   points:
   - label: whole sample
-    baseline: 4240530.3
-    value: 16429582.1
+    baseline: 4278214.1
+    value: 118383782.6
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -156,16 +156,16 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: ["White Circle Halo 1.3.1", "Apache Arrow", "Hugging Face Datasets and Tokenizers 0.23.3", "Oniguruma Unicode property semantics", "lxe/inference-optimization (component comparison methodology)"]
+builds_on: ["White Circle Halo 1.3.1", "Hugging Face Datasets and Tokenizers 0.23.3", "Apache Arrow", "Thinking Machines Inkling 2 tokenizer and merge ranks", "Oniguruma Unicode property semantics", "Himanshu748/halo at 18de91a85344bd4046154f2a4745b32491c0d30c and Raunak2007/halo at d2f14adffce3a597940b24aacce6d45dfad14197 (Parquet reader)", "lxe/inference-optimization (component comparison methodology)"]
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/evidence/inkling-c", "competition/evidence/inkling-tokenization"]
+artifacts: ["competition/evidence/inkling-columnar", "competition/evidence/inkling-c", "competition/evidence/inkling-tokenization"]
 agents: [{name: "Codex", model: "gpt-6.2-astra"}, {name: "Codex research scouts", model: "gpt-6.1-terra"}]
 notes: ""           # free form: anything else the judges should know
-limitations: "Measured on the Inkling 2 reference CPU tokenizer row. GPU training speed and other tokenizer families have not been measured."
+limitations: "Measured on one H200 host type and the official 16-CPU Inkling 2 tokenization row. Model weights, training throughput and coding ability were outside this measurement."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

@@ -33,6 +33,7 @@ from halo.data.preprocessed.inkling_native.batch import (
     prepare_native_tokenizer,
     tokenize_native_batch,
 )
+from halo.data.preprocessed.inkling_native.columnar import RawTextTokenizer
 from halo.data.preprocessed.metadata import PreprocessingConfig
 from halo.data.turn_markers import resolve_eos_token_ids, tokenize_response_template
 from halo.data.vlm_render import (
@@ -267,6 +268,18 @@ def tokenize_dataset(
     """Input_ids and attention_mask, plus labels under ``train_on_completions_only``; resolves unset terminators.
     Refuses ``reasoning_effort_field`` under a template that renders no level, as run setup does, since a run training
     the baked rows renders none of them."""
+    if isinstance(tokenizer, RawTextTokenizer):
+        rows = tokenizer.encode_dataset(dataset, resolve_map_num_proc(config.num_proc))
+        if rows is not None:
+            return _drop_rejected_rows(
+                rows,
+                config,
+                split_name,
+                stage="tokenization",
+                cause="empty raw text",
+                context=f"tokenization of '{split_name}'",
+            )
+        tokenizer = tokenizer.original()
     reject_unrendered_reasoning_effort(tokenizer, config.reasoning_effort_field)
     tokenizer = resolve_tokenizer_backend(tokenizer, config.tokenizer_backend)
     if config.mode != "text" and eos_token_ids is None:

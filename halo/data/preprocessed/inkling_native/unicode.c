@@ -8,6 +8,36 @@
 
 extern int bpe_piece(void *, const unsigned char *, size_t, uint32_t *, size_t);
 
+#if defined(__SSE2__)
+#include <emmintrin.h>
+#endif
+
+/* Locate the end of an ASCII letter run. Non-ASCII tails are handled by the
+ * full Unicode expression. */
+static size_t letter_run(const unsigned char *s, size_t len, size_t at,
+                         int lower) {
+  unsigned char first = lower ? 'a' : 'A', last = lower ? 'z' : 'Z';
+  if (at == len || s[at] < first || s[at] > last)
+    return at;
+  ++at;
+#if defined(__SSE2__)
+  const __m128i lo = _mm_set1_epi8((char)(first - 1));
+  const __m128i hi = _mm_set1_epi8((char)(last + 1));
+  while (len - at >= 16) {
+    __m128i v = _mm_loadu_si128((const __m128i *)(s + at));
+    unsigned stop = (~(unsigned)_mm_movemask_epi8(_mm_and_si128(
+                        _mm_cmpgt_epi8(v, lo), _mm_cmpgt_epi8(hi, v)))) &
+                    0xffffu;
+    if (stop)
+      return at + (size_t)__builtin_ctz(stop);
+    at += 16;
+  }
+#endif
+  while (at < len && s[at] >= first && s[at] <= last)
+    ++at;
+  return at;
+}
+
 static const char pattern[] =
     "[^\\r\\n\\p{L}\\p{N}]?[\\p{Lu}\\p{Lt}\\p{Lm}\\p{Lo}\\p{M}]*[\\p{Ll}\\p{Lm}"
     "\\p{Lo}\\p{M}]+(?i:'s|'t|'re|'ve|'m|'ll|'d)?|[^\\r\\n\\p{L}\\p{N}]?[\\p{"
@@ -63,9 +93,15 @@ static int decode(const unsigned char *s, size_t len, size_t at, uint32_t *cp,
   return 0;
 }
 
+static _Thread_local int invalid_scalar;
 static uint32_t at_class(const unsigned char *s, size_t len, size_t at,
                          uint32_t *cp, size_t *next) {
-  (void)decode(s, len, at, cp, next);
+  if (decode(s, len, at, cp, next)) {
+    invalid_scalar = 1;
+    *cp = 0xfffd;
+    *next = at + 1;
+    return WS;
+  }
   return ink_class(*cp);
 }
 
@@ -102,29 +138,18 @@ int encode_doc(void *split, void *bpe, const unsigned char *s, size_t len,
                uint32_t *out, size_t cap) {
   if (!split || !bpe || (!s && len) || (!out && cap))
     return -1;
-  for (size_t p = 0, next; p < len;) {
-    uint64_t block;
-    if (len - p >= sizeof(block)) {
-      memcpy(&block, s + p, sizeof(block));
-      if (!(block & UINT64_C(0x8080808080808080))) {
-        p += sizeof(block);
-        continue;
-      }
-    }
-    uint32_t cp;
-    if (decode(s, len, p, &cp, &next) || (ink_class(cp) & (UINT32_C(1) << 31)))
-      return -2;
-    p = next;
-  }
+  invalid_scalar = 0;
   size_t pos = 0, count = 0;
   while (pos < len) {
     size_t start = pos, next, word = pos;
     uint32_t cp, flags;
     flags = at_class(s, len, pos, &cp, &next);
-    size_t prefix = pos + (s[pos] == ' ' && pos + 1 < len);
-    size_t stop = prefix;
-    while (stop < len && s[stop] >= 'a' && s[stop] <= 'z')
-      ++stop;
+    size_t prefix = pos;
+    if (s[pos] < 128 && !(flags & (L | N)) && cp != '\n' && cp != '\r' &&
+        next < len)
+      prefix = next;
+    size_t stop = letter_run(s, len, prefix, 0);
+    stop = letter_run(s, len, stop, 1);
     size_t end;
     if (stop > prefix && (stop == len || s[stop] < 0x80)) {
       word = prefix;
@@ -200,5 +225,7 @@ int encode_doc(void *split, void *bpe, const unsigned char *s, size_t len,
       return -1;
     count += (size_t)n;
   }
-  return (int)count;
+  return invalid_scalar ? -2 : (int)count;
 }
+
+void *split_pinned(void) { return split_new(pattern); }

@@ -1,0 +1,36 @@
+{
+  "sources": [
+    "datasets/wikimedia/wikipedia@b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.ar/train-00000-of-00007.parquet",
+    "datasets/wikimedia/wikipedia@b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.ja/train-00000-of-00015.parquet",
+    "datasets/wikimedia/wikipedia@b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.fr/train-00000-of-00017.parquet"
+  ],
+  "rows": 6151,
+  "unique": 6150,
+  "sha256": "3b19c8cbf9626524a154ff3eb010baf27cb7270974ee8e9841da190af9ec9a39",
+  "results": [
+    {
+      "output_rows": 3946,
+      "output_tokens": 16132194,
+      "content_sha256": "943139b9ce1f7ac2852525fe5498c4359efaa9f9688a418e58f5d8ee317959e8",
+      "total_s": 37.899,
+      "output_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "side": "base",
+      "columnar_dispatched": false
+    },
+    {
+      "output_rows": 3946,
+      "output_tokens": 16132194,
+      "content_sha256": "943139b9ce1f7ac2852525fe5498c4359efaa9f9688a418e58f5d8ee317959e8",
+      "total_s": 12.71,
+      "output_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "side": "head",
+      "columnar_dispatched": true
+    }
+  ]
+}

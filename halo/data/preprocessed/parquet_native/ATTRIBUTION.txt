@@ -1,0 +1,13 @@
+Prototype adapted from the public Himanshu748 Halo fork at commit
+18de91a85344bd4046154f2a4745b32491c0d30c:
+https://github.com/himanshu748/halo/tree/18de91a85344bd4046154f2a4745b32491c0d30c/halo/data/sources
+
+The source submission credits Raunak2007's published one-pass Parquet
+string-page decoder and populated read-only mapping:
+https://github.com/raunak2007/halo/tree/d2f14adffce3a597940b24aacce6d45dfad14197
+
+The included Halo License and Apache 2.0 text govern the inherited sources;
+inspect applicable rights and notices before redistribution. This prototype
+removes the foreign prebuilt extension and early-tokenization hooks, and builds
+parquet_pages_native.c from source into a temporary directory. It does not copy
+or include either project's prebuilt binaries.

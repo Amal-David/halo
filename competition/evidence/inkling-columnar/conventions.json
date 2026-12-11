@@ -1,0 +1,39 @@
+{
+  "shards": [
+    {
+      "shard": 1,
+      "base_summary": "1 failed, 159 passed, 18 warnings, 74 subtests passed in 69.85s (0:01:09)",
+      "candidate_summary": "2 failed, 158 passed, 18 warnings, 76 subtests passed in 46.79s"
+    },
+    {
+      "shard": 2,
+      "base_summary": "8 failed, 110 passed, 19 warnings, 2976 subtests passed in 125.78s (0:02:05)",
+      "candidate_summary": "8 failed, 110 passed, 19 warnings, 3006 subtests passed in 113.35s (0:01:53)"
+    },
+    {
+      "shard": 3,
+      "base_summary": "83 passed, 18 warnings, 11 errors, 158 subtests passed in 155.27s (0:02:35)",
+      "candidate_summary": "83 passed, 18 warnings, 11 errors, 162 subtests passed in 224.61s (0:03:44)"
+    },
+    {
+      "shard": 4,
+      "base_summary": "2 failed, 202 passed, 24 warnings, 1065 subtests passed in 136.75s (0:02:16)",
+      "candidate_summary": "3 failed, 201 passed, 24 warnings, 1076 subtests passed in 143.55s (0:02:23)"
+    },
+    {
+      "shard": 5,
+      "base_summary": "9 failed, 95 passed, 4 skipped, 30 warnings, 4 errors, 4 subtests passed in 149.74s (0:02:29)",
+      "candidate_summary": "10 failed, 94 passed, 4 skipped, 30 warnings, 4 errors, 4 subtests passed in 100.01s (0:01:40)"
+    },
+    {
+      "shard": 6,
+      "base_summary": "6 failed, 107 passed, 19 warnings, 4 errors in 178.42s (0:02:58)",
+      "candidate_summary": "6 failed, 107 passed, 19 warnings, 4 errors in 162.40s (0:02:42)"
+    }
+  ],
+  "candidate_findings": [
+    "Cross-module import of _available_memory",
+    "Lazy first-party import of apply_tokenizer_overrides",
+    "Module cycle through prepare_dataset_tool"
+  ]
+}

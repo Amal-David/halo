@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+from functools import lru_cache
 from pathlib import Path
 
 import multiprocess
@@ -117,8 +118,15 @@ def native_source_hash():
     ).hexdigest()
 
 
-def tokenize_native_batch(batch, *, text_field, eos):
+@lru_cache(maxsize=1)
+def _all_ones():
+    """Immutable Arrow mask storage can be shared across separately encoded record batches."""
+    return np.frombuffer(bytes([1]) * (1024 * 1024), dtype=np.int8)
+
+
+def tokenize_native_batch(batch, *, text_field, eos, context=None):
     """Encode Arrow strings; rows with added-token markers retain the HF implementation."""
+    context = _context if context is None else context
     column = batch[text_field]
     array = column.chunk(0) if column.num_chunks == 1 else column.combine_chunks()
     n = len(array)
@@ -134,9 +142,9 @@ def tokenize_native_batch(batch, *, text_field, eos):
     ids = np.empty(end - start + n, dtype=np.uint32)
     out = np.empty(n + 1, dtype=np.int32)
     fallback = np.empty(n, dtype=np.uint8)
-    status = _context._lib.encode_rows(
-        _context._split,
-        _context._bpe,
+    status = context._lib.encode_rows(
+        context._split,
+        context._bpe,
         address,
         end - start,
         offsets.ctypes.data,
@@ -153,7 +161,7 @@ def tokenize_native_batch(batch, *, text_field, eos):
     ids = ids[: out[-1]]
     if len(misses):
         strings = [array[int(i)].as_py() for i in misses]
-        rows = _context.encode_fallback(strings)
+        rows = context.encode_fallback(strings)
         lengths = np.diff(out).astype(np.int64)
         parts, last = [], 0
         for i, row in zip(misses, rows, strict=True):
@@ -177,7 +185,10 @@ def tokenize_native_batch(batch, *, text_field, eos):
         raise OverflowError("Native tokenizer output exceeds Arrow's int32 list offset")
     offsets = pa.array(out, type=pa.int32())
     values = pa.ListArray.from_arrays(offsets, pa.array(ids.view(np.int32)))
-    mask_values = np.ones(len(ids), dtype=np.int8)
-    mask_values[out[empty_rows]] = 0
+    if not len(empty_rows) and len(ids) <= 1024 * 1024:
+        mask_values = _all_ones()[: len(ids)]
+    else:
+        mask_values = np.ones(len(ids), dtype=np.int8)
+        mask_values[out[empty_rows]] = 0
     masks = pa.ListArray.from_arrays(offsets, pa.array(mask_values))
     return pa.table({"input_ids": values, "attention_mask": masks})

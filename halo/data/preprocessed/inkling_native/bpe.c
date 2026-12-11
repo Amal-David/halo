@@ -1,4 +1,3 @@
-#include <stdatomic.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
@@ -13,13 +12,20 @@ typedef struct {
   int used;
 } Slot;
 typedef struct {
+  uint64_t bytes;
+  uint32_t id, length;
+} ShortWord;
+typedef struct {
   unsigned char *vocab;
   uint32_t *offsets, *ids;
   size_t count, vcap, pcap;
-  uint64_t generation;
   Slot *vslots;
+  ShortWord *short_words;
+  size_t short_cap;
   Pair *pairs;
   uint32_t byte_ids[256];
+  uint32_t two_byte[65536];
+  uint32_t digits[1000];
   unsigned char have_byte[256];
 } BPE;
 typedef struct {
@@ -29,17 +35,6 @@ typedef struct {
 typedef struct {
   uint32_t rank, left, right, lv, rv, result;
 } Item;
-
-/* Cache only within one tokenizer generation. Equality checks include every
- * input byte. */
-typedef struct {
-  uint64_t generation;
-  uint8_t length, count;
-  unsigned char text[32];
-  uint32_t ids[8];
-} CachedPiece;
-static _Atomic uint64_t next_generation = 1;
-static _Thread_local CachedPiece recent[4096];
 
 static uint64_t hash_bytes(const unsigned char *p, size_t n) {
   uint64_t h = UINT64_C(1469598103934665603);
@@ -55,6 +50,11 @@ static uint64_t hash_pair(uint64_t x) {
   x ^= x >> 27;
   x *= UINT64_C(0x94d049bb133111eb);
   return x ^ (x >> 31);
+}
+static uint64_t short_key(const unsigned char *p, size_t n) {
+  uint64_t key = 0;
+  memcpy(&key, p, n);
+  return key;
 }
 static size_t table_size(size_t count) {
   size_t n = 8;
@@ -75,6 +75,7 @@ void bpe_free(void *ptr) {
   free(c->offsets);
   free(c->ids);
   free(c->vslots);
+  free(c->short_words);
   free(c->pairs);
   free(c);
 }
@@ -94,8 +95,14 @@ void *bpe_new(const unsigned char *vocab, const uint32_t *offsets,
   c->vocab = malloc(offsets[count] ? offsets[count] : 1);
   c->offsets = malloc((count + 1) * sizeof(uint32_t));
   c->ids = malloc((count ? count : 1) * sizeof(uint32_t));
+  size_t short_count = 0;
+  for (size_t i = 0; i < count; i++)
+    if (offsets[i + 1] - offsets[i] <= 8)
+      short_count++;
+  c->short_cap = table_size(short_count);
+  c->short_words = calloc(c->short_cap, sizeof(ShortWord));
   c->vslots = calloc(cap, sizeof(Slot));
-  if (!c->vocab || !c->offsets || !c->ids || !c->vslots) {
+  if (!c->vocab || !c->offsets || !c->ids || !c->vslots || !c->short_words) {
     bpe_free(c);
     return NULL;
   }
@@ -107,6 +114,19 @@ void *bpe_new(const unsigned char *vocab, const uint32_t *offsets,
   for (size_t i = 0; i < count; ++i) {
     size_t n = offsets[i + 1] - offsets[i];
     const unsigned char *p = vocab + offsets[i];
+    if (n == 2 && ids[i] < UINT32_MAX)
+      c->two_byte[((unsigned)p[0] << 8) | p[1]] = ids[i] + 1;
+    if (n == 3 && p[0] >= '0' && p[0] <= '9' && p[1] >= '0' && p[1] <= '9' &&
+        p[2] >= '0' && p[2] <= '9' && ids[i] < UINT32_MAX)
+      c->digits[100 * (p[0] - '0') + 10 * (p[1] - '0') + p[2] - '0'] =
+          ids[i] + 1;
+    if (n && n <= 8) {
+      uint64_t key = short_key(p, n);
+      size_t pos = hash_pair(key ^ ((uint64_t)n << 56)) & (c->short_cap - 1);
+      while (c->short_words[pos].length)
+        pos = (pos + 1) & (c->short_cap - 1);
+      c->short_words[pos] = (ShortWord){key, ids[i], (uint32_t)n};
+    }
     size_t s = hash_bytes(p, n) & (cap - 1);
     while (c->vslots[s].used) {
       size_t j = c->vslots[s].index;
@@ -150,7 +170,6 @@ int bpe_pairs(void *ptr, const uint32_t *left, const uint32_t *right,
   free(c->pairs);
   c->pairs = pairs;
   c->pcap = cap;
-  c->generation = atomic_fetch_add(&next_generation, 1);
   return 0;
 }
 static Pair *lookup(BPE *c, uint32_t a, uint32_t b) {
@@ -205,26 +224,95 @@ static void add(BPE *c, Node *nodes, uint32_t a, Item *heap, size_t *size) {
   push(heap, size,
        (Item){p->rank, a, b, nodes[a].version, nodes[b].version, p->value});
 }
-static int encode_piece(void *ptr, const unsigned char *p, size_t n,
-                        uint32_t *out, size_t capacity, uint64_t hash) {
+int bpe_piece(void *ptr, const unsigned char *p, size_t n, uint32_t *out,
+              size_t capacity) {
   BPE *c = ptr;
   if (!c || (!p && n) || (!out && capacity))
     return -1;
   if (!n)
     return 0;
-  size_t s = hash & (c->vcap - 1);
-  while (c->vslots[s].used) {
-    size_t i = c->vslots[s].index, len = c->offsets[i + 1] - c->offsets[i];
-    if (len == n && !memcmp(c->vocab + c->offsets[i], p, n)) {
-      if (!capacity)
-        return -1;
-      out[0] = c->ids[i];
-      return 1;
+  if (n == 1 && c->have_byte[p[0]]) {
+    if (!capacity)
+      return -1;
+    out[0] = c->byte_ids[p[0]];
+    return 1;
+  }
+  uint32_t direct = 0;
+  if (n == 2)
+    direct = c->two_byte[((unsigned)p[0] << 8) | p[1]];
+  if (n == 3 && (unsigned)(p[0] - '0') < 10 && (unsigned)(p[1] - '0') < 10 &&
+      (unsigned)(p[2] - '0') < 10)
+    direct = c->digits[100 * (p[0] - '0') + 10 * (p[1] - '0') + p[2] - '0'];
+  if (direct) {
+    if (!capacity)
+      return -1;
+    out[0] = direct - 1;
+    return 1;
+  }
+  if (n <= 8) {
+    uint64_t key = short_key(p, n);
+    size_t pos = hash_pair(key ^ ((uint64_t)n << 56)) & (c->short_cap - 1);
+    while (c->short_words[pos].length) {
+      if (c->short_words[pos].bytes == key && c->short_words[pos].length == n) {
+        if (!capacity)
+          return -1;
+        out[0] = c->short_words[pos].id;
+        return 1;
+      }
+      pos = (pos + 1) & (c->short_cap - 1);
     }
-    s = (s + 1) & (c->vcap - 1);
+  } else {
+    size_t s = hash_bytes(p, n) & (c->vcap - 1);
+    while (c->vslots[s].used) {
+      size_t i = c->vslots[s].index, len = c->offsets[i + 1] - c->offsets[i];
+      if (len == n && !memcmp(c->vocab + c->offsets[i], p, n)) {
+        if (!capacity)
+          return -1;
+        out[0] = c->ids[i];
+        return 1;
+      }
+      s = (s + 1) & (c->vcap - 1);
+    }
   }
   if (n > 65536 || !c->pairs)
     return -2;
+  /* Short pieces need at most n - 1 merges. Scanning cached edge ranks avoids
+   * heap allocations. */
+  if (n <= 32) {
+    uint32_t ids[32];
+    Pair *edges[31];
+    for (size_t i = 0; i < n; ++i) {
+      if (!c->have_byte[p[i]])
+        return -2;
+      ids[i] = c->byte_ids[p[i]];
+      if (i)
+        edges[i - 1] = lookup(c, ids[i - 1], ids[i]);
+    }
+    size_t length = n;
+    while (length > 1) {
+      size_t best = length;
+      for (size_t i = 0; i + 1 < length; ++i)
+        if (edges[i] && (best == length || edges[i]->rank < edges[best]->rank))
+          best = i;
+      if (best == length)
+        break;
+      ids[best] = edges[best]->value;
+      size_t tail = length - best - 2;
+      memmove(ids + best + 1, ids + best + 2, tail * sizeof(*ids));
+      if (tail > 1)
+        memmove(edges + best + 1, edges + best + 2,
+                (tail - 1) * sizeof(*edges));
+      --length;
+      if (best)
+        edges[best - 1] = lookup(c, ids[best - 1], ids[best]);
+      if (best + 1 < length)
+        edges[best] = lookup(c, ids[best], ids[best + 1]);
+    }
+    if (length > capacity)
+      return -1;
+    memcpy(out, ids, length * sizeof(*out));
+    return (int)length;
+  }
   Node *nodes = malloc(n * sizeof(Node));
   uint32_t *prev = malloc(n * sizeof(uint32_t));
   Item *heap = malloc((3 * n) * sizeof(Item));
@@ -274,33 +362,4 @@ static int encode_piece(void *ptr, const unsigned char *p, size_t n,
   free(prev);
   free(heap);
   return count > capacity ? -1 : (int)count;
-}
-
-int bpe_piece(void *ptr, const unsigned char *p, size_t n, uint32_t *out,
-              size_t capacity) {
-  BPE *model = ptr;
-  if (!model || (!p && n) || (!out && capacity))
-    return -1;
-  if (!n)
-    return 0;
-  uint64_t hash = hash_bytes(p, n);
-  if (n > sizeof(recent[0].text) || !model->generation)
-    return encode_piece(ptr, p, n, out, capacity, hash);
-  CachedPiece *entry = &recent[hash & 4095];
-  if (entry->generation == model->generation && entry->length == n &&
-      memcmp(entry->text, p, n) == 0) {
-    if (entry->count > capacity)
-      return -1;
-    memcpy(out, entry->ids, entry->count * sizeof(*out));
-    return entry->count;
-  }
-  int count = encode_piece(ptr, p, n, out, capacity, hash);
-  if (count > 0 && count <= 8) {
-    memcpy(entry->text, p, n);
-    memcpy(entry->ids, out, (size_t)count * sizeof(*out));
-    entry->generation = model->generation;
-    entry->length = (uint8_t)n;
-    entry->count = (uint8_t)count;
-  }
-  return count;
 }

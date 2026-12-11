@@ -1,0 +1,42 @@
+{
+  "inkling": {
+    "source_sha256": {
+      "bpe.c": "b14d4ec4e8350f1c5f099260c7e5de0f5c8a6015e690bc9166d474098cfc7870",
+      "unicode.c": "338e12f3b504bfbc4def7ff40a8993fdf8b7c4e611480076c01f9e3606cc6a91",
+      "parallel.c": "5512580d0b3a8454e3ee0398dda87024e2fed274c1005c93ef23ec3fa7eb33aa",
+      "unicode_table.h": "18be6acd4d274d5ada3a7eb5c67d307e677ffaf1370b370fd9e5ef5092396d2f"
+    },
+    "library_sha256": "d5fd3f8b47826f1f3f1dacbc264e828935c2dcae828d8ca579f074280844bdf3",
+    "command": [
+      "cc",
+      "-O3",
+      "-std=c11",
+      "-shared",
+      "-fPIC",
+      "-Wl,--build-id=none",
+      "bpe.c",
+      "unicode.c",
+      "parallel.c",
+      "-o",
+      "inkling.so"
+    ]
+  },
+  "pages": {
+    "source_sha256": {
+      "parquet_pages_native.c": "50b59c2b0ae1e6432071b9eee3331854c0224d6826b7ccb1dfa14758c4e12789"
+    },
+    "library_sha256": "f617e01dcb526f4f239368254eba19e2bb4f7597d356d8d16b289d6d612c0006",
+    "command": [
+      "cc",
+      "-O1",
+      "-pthread",
+      "-std=c11",
+      "-shared",
+      "-fPIC",
+      "-Wl,--build-id=none",
+      "parquet_pages_native.c",
+      "-o",
+      "pages.so"
+    ]
+  }
+}
