@@ -5,7 +5,7 @@ from collections.abc import Callable
 from typing import Any
 
 import numpy as np
-from transformers import PreTrainedTokenizer
+from transformers import PreTrainedTokenizer, PreTrainedTokenizerFast
 
 from halo.data.chat_render import (
     render_chat_template,
@@ -198,31 +198,57 @@ def build_chat_row_processor(
     return process_row
 
 
+def _encode_documents(tokenizer: PreTrainedTokenizer, documents: list[str]) -> list[list[int]]:
+    # Raw text needs no offset mappings. A model-specific wrapper may change its input or output.
+    if type(tokenizer) is PreTrainedTokenizerFast:
+        backend = tokenizer.backend_tokenizer
+        if (
+            backend.padding is None
+            and backend.truncation is None
+            and backend.encode_special_tokens == tokenizer.split_special_tokens
+        ):
+            return [enc.ids for enc in backend.encode_batch_fast(documents, add_special_tokens=False)]
+    return tokenizer(documents, add_special_tokens=False, truncation=False)["input_ids"]
+
+
+def _finish_document(ids: list[int], *, eos_id: int | None, cap: int | None) -> dict[str, list[int]]:
+    if cap is not None and len(ids) > cap:
+        ids = ids[:cap]
+    if eos_id is not None:
+        ids = ids + [eos_id]
+    return {"input_ids": ids, "attention_mask": [1] * len(ids)}
+
+
 def build_text_row_processor(
     tokenizer: PreTrainedTokenizer,
     max_length: int,
     text_field: str = "text",
     append_eos: bool = True,
     truncate: bool = True,
+    batched: bool = False,
 ) -> Callable[[dict[str, Any]], dict[str, Any]]:
     """Row map for raw-text (pretraining) documents: a trailing EOS per document so packing keeps boundaries, the typed
     rejection row for empty text. ``truncate=False`` when packing leaves the overflow to the strategy (``bfd_split``
     keeps it, ``bfd`` drops it)."""
-    eos_id = tokenizer.eos_token_id
+    eos_id = tokenizer.eos_token_id if append_eos else None
+    cap = max_length - int(eos_id is not None) if truncate else None
+    # Bound arguments enter the coordinated map's cache key, including whether an EOS slot is reserved.
+    finish = functools.partial(_finish_document, eos_id=eos_id, cap=cap)
 
     def process_row(row: dict[str, Any]) -> dict[str, Any]:
         text = row.get(text_field)
         if not isinstance(text, str) or not text:
             return build_rejection_row()
-        ids = tokenizer(text, add_special_tokens=False, truncation=False)["input_ids"]
-        add_eos = append_eos and eos_id is not None
-        # Reserve the last slot for EOS before appending, so an at/over-max_length doc keeps its EOS.
-        if truncate:
-            cap = max_length - 1 if add_eos else max_length
-            if len(ids) > cap:
-                ids = ids[:cap]
-        if add_eos:
-            ids = ids + [eos_id]
-        return {"input_ids": ids, "attention_mask": [1] * len(ids)}
+        return finish(tokenizer(text, add_special_tokens=False, truncation=False)["input_ids"])
 
-    return process_row
+    def process_batch(batch: dict[str, Any]) -> dict[str, Any]:
+        texts = batch.get(text_field)
+        if texts is None:
+            texts = [None] * len(next(iter(batch.values())))
+        valid = [isinstance(text, str) and bool(text) for text in texts]
+        documents = [text for text, keep in zip(texts, valid, strict=True) if keep]
+        ids = iter(_encode_documents(tokenizer, documents)) if documents else iter(())
+        rows = [finish(next(ids)) if keep else build_rejection_row() for keep in valid]
+        return {name: [row[name] for row in rows] for name in ("input_ids", "attention_mask")}
+
+    return process_batch if batched else process_row

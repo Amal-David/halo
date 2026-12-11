@@ -1,0 +1,91 @@
+{
+  "affected_suites": [
+    "tests/cpu/data/test_preprocessing.py",
+    "tests/cpu/data/test_vlm_preprocessing.py",
+    "tests/cpu/data/test_rejection_sentinels.py"
+  ],
+  "affected_result": "101 passed, 77 warnings in 107.39s (0:01:47)",
+  "conventions": {
+    "1": {
+      "same_failures_as_baseline": [
+        "test_the_peak_follows_an_allocation_and_restarts_on_a_reset"
+      ],
+      "base_summary": "1 failed, 159 passed, 18 warnings, 74 subtests passed in 69.85s (0:01:09)",
+      "candidate_summary": "1 failed, 159 passed, 18 warnings, 74 subtests passed in 74.48s (0:01:14)"
+    },
+    "2": {
+      "same_failures_as_baseline": [
+        "test_a_rank_held_writing_its_stderr_still_reports_its_stacks",
+        "test_a_rank_whose_main_thread_waits_on_the_host_still_reports_its_stacks",
+        "test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them[caller_export-one_rank]",
+        "test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them[caller_export-two_ranks]",
+        "test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them[torchrun_default-one_rank]",
+        "test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them[torchrun_default-two_ranks]",
+        "test_ranks_waiting_on_a_peer_that_polls_without_end_are_killed_at_the_stall_bound",
+        "test_the_store_outlives_the_first_rank_to_exit"
+      ],
+      "base_summary": "8 failed, 110 passed, 19 warnings, 2976 subtests passed in 125.78s (0:02:05)",
+      "candidate_summary": "8 failed, 110 passed, 19 warnings, 2976 subtests passed in 124.83s (0:02:04)"
+    },
+    "3": {
+      "same_failures_as_baseline": [
+        "test_a_hand_sliced_parameter_is_gathered_over_the_tp_group",
+        "test_a_parameter_left_out_of_the_capture_fails_dense_coverage[gpt_oss]",
+        "test_a_parameter_left_out_of_the_capture_fails_dense_coverage[qwen3_moe]",
+        "test_a_parameter_without_its_gradient_raises[gpt_oss]",
+        "test_a_parameter_without_its_gradient_raises[qwen3_moe]",
+        "test_every_dense_parameter_is_captured_whole_and_no_plain_routed_one[gpt_oss]",
+        "test_every_dense_parameter_is_captured_whole_and_no_plain_routed_one[qwen3_moe]",
+        "test_the_captured_gradient_is_the_references[gpt_oss]",
+        "test_the_captured_gradient_is_the_references[qwen3_moe]",
+        "test_the_layout_holds_plain_replicas_and_plain_routed_params[gpt_oss]",
+        "test_the_layout_holds_plain_replicas_and_plain_routed_params[qwen3_moe]"
+      ],
+      "base_summary": "83 passed, 18 warnings, 11 errors, 158 subtests passed in 155.27s (0:02:35)",
+      "candidate_summary": "83 passed, 18 warnings, 11 errors, 158 subtests passed in 199.74s (0:03:19)"
+    },
+    "4": {
+      "same_failures_as_baseline": [
+        "test_routing_pinned_on_its_own_picks_changes_nothing[gpt_oss]",
+        "test_the_recorder_catches_a_backward_through_an_in_place_collective"
+      ],
+      "base_summary": "2 failed, 202 passed, 24 warnings, 1065 subtests passed in 136.75s (0:02:16)",
+      "candidate_summary": "2 failed, 202 passed, 24 warnings, 1065 subtests passed in 114.32s (0:01:54)"
+    },
+    "5": {
+      "same_failures_as_baseline": [
+        "test_a_healthy_run_steps_every_tensor_and_moves_the_movable_ones",
+        "test_a_listening_port_is_never_handed_out",
+        "test_a_port_in_time_wait_is_never_handed_out",
+        "test_a_scan_that_raises_on_rank_zero_raises_on_every_rank",
+        "test_a_zero_learning_rate_fails_the_movable_tensors",
+        "test_concurrent_xdist_workers_never_share_a_port",
+        "test_every_rank_collates_rank_zeros_kl_rows",
+        "test_group_max_abs_diff_reads_identity_difference_and_nan",
+        "test_kl_rows_of_a_tied_moe_clear_on_the_doubled_head_the_check_compares",
+        "test_norms_the_optimizer_never_steps_fail[no_decay_group_unstepped]",
+        "test_norms_the_optimizer_never_steps_fail[norm_gradients_dropped]",
+        "test_ports_lie_below_the_ephemeral_range",
+        "test_sessions_that_share_a_pid_draw_apart"
+      ],
+      "base_summary": "9 failed, 95 passed, 4 skipped, 30 warnings, 4 errors, 4 subtests passed in 149.74s (0:02:29)",
+      "candidate_summary": "9 failed, 95 passed, 4 skipped, 30 warnings, 4 errors, 4 subtests passed in 88.26s (0:01:28)"
+    },
+    "6": {
+      "same_failures_as_baseline": [
+        "test_a_dropped_expert_tp_reduce_fails_the_outputs_a_clear_factor_past",
+        "test_a_family_one_tree_lacks_never_reaches_its_families[cp_equivalence-checkout]",
+        "test_a_family_one_tree_lacks_never_reaches_its_families[cp_equivalence-head]",
+        "test_a_halved_combine_fails_the_outputs_and_the_gradients_a_clear_factor_past[ep1]",
+        "test_a_halved_combine_fails_the_outputs_and_the_gradients_a_clear_factor_past[etp2]",
+        "test_a_step_with_nothing_recorded_or_pinned_fails_by_name",
+        "test_a_token_naming_one_expert_twice_fails_by_name",
+        "test_an_uncompared_router_or_an_expert_zero_on_one_side_fails",
+        "test_the_clean_path_passes_every_routed_check_a_clear_factor_inside[ep1]",
+        "test_the_clean_path_passes_every_routed_check_a_clear_factor_inside[etp2]"
+      ],
+      "base_summary": "6 failed, 107 passed, 19 warnings, 4 errors in 178.42s (0:02:58)",
+      "candidate_summary": "6 failed, 107 passed, 19 warnings, 4 errors in 174.82s (0:02:54)"
+    }
+  }
+}

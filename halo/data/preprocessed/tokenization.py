@@ -5,6 +5,8 @@ import logging
 from collections.abc import Callable
 from typing import Any
 
+import pyarrow as pa
+import pyarrow.compute as pc
 import torch
 from datasets import Dataset, Features
 from jinja2 import TemplateError
@@ -104,6 +106,32 @@ def resolve_label_eos_token_ids(config: PreprocessingConfig, tokenizer: PreTrain
     return resolve_eos_token_ids(tokenizer, hf_config, generation_config)
 
 
+def _all_rows_have_tokens(dataset: Dataset) -> bool:
+    """Prove every physical row passes is_valid_example without decoding token lists into Python.
+    A leading zero can be left padding, so an inconclusive check goes through the ordinary filter.
+    """
+    if dataset.format["type"] is not None:
+        return False
+    for name in ("input_ids", "attention_mask"):
+        if name not in dataset.format["columns"]:
+            return False
+        column = dataset.data.column(name)
+        if not (pa.types.is_list(column.type) or pa.types.is_large_list(column.type)):
+            return False
+        if not pa.types.is_integer(column.type.value_type):
+            return False
+        for chunk in column.chunks:
+            if not len(chunk):
+                continue
+            if chunk.null_count or pc.min(pc.list_value_length(chunk)).as_py() == 0:
+                return False
+            if name == "attention_mask":
+                first = pc.list_element(chunk, 0)
+                if first.null_count or not pc.all(pc.not_equal(first, 0)).as_py():
+                    return False
+    return True
+
+
 def _drop_rejected_rows(
     tokenized: Dataset,
     config: PreprocessingConfig,
@@ -115,6 +143,9 @@ def _drop_rejected_rows(
 ) -> Dataset:
     """Refuses a split that lost every row: a config error, and ``cause`` names the ones that apply to ``stage``."""
     original_len = len(tokenized)
+    if _all_rows_have_tokens(tokenized):
+        report_rejected_rows(original_len, original_len, context)
+        return tokenized
     tokenized = coordinated_filter(
         tokenized,
         is_valid_example,
@@ -154,7 +185,11 @@ def _reject_fully_masked_labels(tokenized: Dataset, split_name: str) -> None:
 
 
 def _row_processor(
-    config: PreprocessingConfig, tokenizer: PreTrainedTokenizer, eos_token_ids: frozenset[int] | None
+    config: PreprocessingConfig,
+    tokenizer: PreTrainedTokenizer,
+    eos_token_ids: frozenset[int] | None,
+    *,
+    batched: bool = False,
 ) -> Callable:
     """A packed raw-text artifact leaves the overflow to the strategy."""
     if config.mode == "text":
@@ -164,6 +199,7 @@ def _row_processor(
             text_field=config.text_field,
             append_eos=config.append_eos,
             truncate=not config.pack_sequences,
+            batched=batched,
         )
     return build_chat_row_processor(
         tokenizer=tokenizer,
@@ -232,9 +268,11 @@ def tokenize_dataset(
         eos_token_ids = resolve_label_eos_token_ids(config, tokenizer)
 
     logger.info(f"Tokenizing {split_name} split ({len(dataset)} examples)...")
+    batched = config.mode == "text" and config.tokenizer_backend == "hf" and getattr(tokenizer, "is_fast", False)
     tokenized = coordinated_map(
         dataset,
-        _row_processor(config, tokenizer, eos_token_ids),
+        _row_processor(config, tokenizer, eos_token_ids, batched=batched),
+        **({"batched": True, "batch_size": 64} if batched else {}),
         desc=f"tokenizing {split_name}",
         num_proc=resolve_map_num_proc(config.num_proc),
         # Every source column goes, as at runtime: a source `labels` column would otherwise be baked as targets.

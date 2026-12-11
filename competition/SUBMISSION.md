@@ -1,45 +1,21 @@
-# Submission
+# Faster offline tokenization for Inkling 2
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+Track **opt-inkling**, category **tokenization**. Team lead: @Amal-David. The official row **inkling2-small-tokenization-cpu16** uses thinkingmachines/Inkling-2-Small and also covers Mini, which shares its tokenizer. The proposed public branch is opt-inkling-token-filter.
 
-## Track
+## Change
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
-
-## What changed and why
-
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+Halo tokenizes batches of raw documents and preserves the original document order, truncation and EOS handling. For a plain Hugging Face fast tokenizer with compatible settings, the bake reads IDs from its existing Rust backend without computing offsets. It checks Arrow list lengths and the first mask element before building a filtered dataset. Ambiguous masks, including left padding, go through the existing filter.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+Throughput rose from 4.232M to 6.422M text tokens per second, or 1.518× the baseline rate. The comparison used the organizer's 100,000 FineWeb-Edu documents on 16 pinned CPU workers on a Modal H200 host. All three scored runs on each side passed the kit's input, output-digest, cold-launch and whole-launch checks. The result applies to offline tokenization.
 
-## How to reproduce
+    python scripts/benchmarks/reference/compare.py measure inkling2-small-tokenization-cpu16
 
-```bash
-# the one command from run.command in submission.yaml
-```
+## Platforms used
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
-
-## What it builds on
-
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
-
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
+Modal hosted baseline and candidate in the Halo 1.3.1 image. Two discarded warm-ups and six measured launches produced the primary result. The same command ran separately from fresh baseline and candidate trees. [Official result](evidence/inkling-tokenization/native/result.json) · [Cold reproductions](evidence/inkling-tokenization/reproduction.json)
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @Amal-David, 2026-12-08

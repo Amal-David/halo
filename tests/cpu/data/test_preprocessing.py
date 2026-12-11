@@ -11,6 +11,7 @@ from datasets import Dataset, load_from_disk
 from huggingface_hub.errors import EntryNotFoundError
 
 from halo.data.chat_render import resolve_final_turn_closers
+from halo.data.pipeline.text_rows import build_text_row_processor
 from halo.data.preprocessed import metadata as mod
 from halo.data.preprocessed.metadata import (
     _RENDER_CHECKED_FIELDS,
@@ -25,12 +26,13 @@ from halo.data.preprocessed.shard_index import (
     ShardInfo,
     write_stamped_sidecar,
 )
-from halo.data.preprocessed.tokenization import tokenize_dataset
+from halo.data.preprocessed.tokenization import _drop_rejected_rows, tokenize_dataset
 from halo.data.sources.paths import hub_repo_id
 from halo.data.turn_markers import resolve_eos_token_ids
 from tests.common.effort_templates import LEVEL_LINES, QWEN3_6_EFFORT_TEMPLATE
 from tests.common.models import QWEN3_0_6B
 from tests.common.open_turn_templates import GLM_ANSWER_CLOSER, load_open_turn_tokenizer
+from tests.common.tiny_models import word_level_tokenizer
 from tests.common.tokenizers import load_cached_tokenizer, resolve_cached_eos_token_ids
 
 
@@ -109,6 +111,37 @@ def test_tokenize_dataset():
     assert len(row["input_ids"]) == len(row["attention_mask"])
 
     print("  tokenize_dataset: PASSED")
+
+
+@pytest.mark.parametrize("append_eos,truncate", [(False, True), (True, True), (True, False)])
+def test_batched_text_keeps_scalar_ids_masks_and_rejections(append_eos, truncate):
+    tokenizer = word_level_tokenizer(["a", "document", "two", "words"])
+    kwargs = {"max_length": 8, "append_eos": append_eos, "truncate": truncate}
+    scalar = build_text_row_processor(tokenizer, **kwargs)
+    batch = build_text_row_processor(tokenizer, batched=True, **kwargs)
+    texts = [None, "", "  ", "a document " * 32, "two words", 17]
+    expected = [scalar({"text": text}) for text in texts]
+    assert batch({"text": texts}) == {k: [row[k] for row in expected] for k in expected[0]}
+    assert batch({"other": [1, 2]}) == {"input_ids": [[0], [0]], "attention_mask": [[0], [0]]}
+
+
+def test_bake_reuses_valid_rows_and_preserves_left_padding():
+    config = PreprocessingConfig(model_name_or_path="unused", mode="text", num_proc=1)
+
+    def filtered(rows):
+        return _drop_rejected_rows(rows, config, "train", stage="tokenization", cause="empty text", context="test")
+
+    rows = Dataset.from_dict({"input_ids": [[1], [2, 3]], "attention_mask": [[1], [1, 0]]})
+    assert filtered(rows) is rows
+
+    mixed = Dataset.from_dict({"input_ids": [[4, 5], [], [0], [6]], "attention_mask": [[0, 1], [], [0], [1]]})
+    assert list(filtered(mixed)["input_ids"]) == [[4, 5], [6]]
+
+    def mask_all(batch):
+        return {**batch, "attention_mask": [[0] for _ in batch["input_ids"]]}
+
+    with pytest.raises(ValueError, match="Every example"):
+        filtered(rows.with_transform(mask_all))
 
 
 def test_the_bake_renders_each_rows_level():
