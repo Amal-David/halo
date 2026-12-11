@@ -118,6 +118,10 @@ def test_scratch_packing_preserves_bfd_batches_and_declines_unbounded_inputs(doc
         assert result is not None and not result.cache_files
         assert result.features == reference.features and result.format == reference.format
         assert _rows(result) == _rows(reference)
+        shorter = try_pack_scratch_text(source, _SEQ_LENGTH // 2, "bfd", 1, 2**30)
+        assert shorter._fingerprint != result._fingerprint
+        changed = try_pack_scratch_text(source.select(range(100)), _SEQ_LENGTH, "bfd", 1, 2**30)
+        assert changed._fingerprint != result._fingerprint
         assert try_pack_scratch_text(source, _SEQ_LENGTH, "bfd", 4, 1) is None
         assert try_pack_scratch_text(source.select([1, 0, 1]), _SEQ_LENGTH, "bfd", 4, 2**30) is None
 

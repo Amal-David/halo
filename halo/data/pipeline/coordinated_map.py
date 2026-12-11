@@ -5,6 +5,7 @@ import contextlib
 import copy
 import dataclasses
 import functools
+import hashlib
 import inspect
 import logging
 import os
@@ -602,7 +603,10 @@ def try_pack_scratch_text(
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         table = pa.concat_tables(list(pool.map(pack, starts)))
-    return Dataset(table)
+    # The input fingerprint already covers the text and tokenizer. Include the
+    # grouping policy so a different pack layout never reuses a downstream map.
+    identity = f"scratch-bfd-v1/{dataset._fingerprint}/{seq_length}/{_PACK_BATCH_ROWS}"
+    return Dataset(table, fingerprint=hashlib.sha256(identity.encode()).hexdigest()[:16])
 
 
 def coordinated_pack(
