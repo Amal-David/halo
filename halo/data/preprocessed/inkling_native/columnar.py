@@ -20,6 +20,7 @@ from datasets import Dataset
 from transformers import AutoTokenizer
 
 from halo.data.pipeline.coordinated_map import PACK_BATCH_ROWS, can_pack_scratch_text, pack_text_batch
+from halo.data.pipeline.rejected_rows import report_rejected_rows
 from halo.data.preprocessed.arrow_input import available_memory
 from halo.data.preprocessed.inkling_native.batch import tokenize_native_batch
 from halo.data.preprocessed.inkling_native.library import prebuilt
@@ -179,8 +180,6 @@ class RawTextTokenizer:
         if pack and (
             not can_pack_scratch_text()
             or self.config.packing_strategy != "bfd"
-            or column.null_count
-            or pc.min(pc.binary_length(column)).as_py() == 0
             or 24 * column.nbytes + 64 * len(dataset) > ram
         ):
             return None
@@ -203,8 +202,15 @@ class RawTextTokenizer:
                 return pack_text_batch(encoded.select(["input_ids"]), self.config.max_length)
             return encoded
 
-        # Empty rows require rejection before grouping. The guard above leaves them to the regular bake.
         if pack:
+            # The native raw-text encoder emits a zero mask only for null or empty strings.
+            # Remove them before fixing the 1,000-row boundaries, retaining whitespace.
+            lengths = pc.binary_length(column)
+            if column.null_count or pc.min(lengths).as_py() == 0:
+                column = pc.filter(column, pc.greater(lengths, 0))
+                if not len(column):
+                    return None
+            report_rejected_rows(len(dataset), len(column), "raw text tokenization")
             batches = [column.slice(start, PACK_BATCH_ROWS) for start in range(0, len(column), PACK_BATCH_ROWS)]
         else:
             batches = [
@@ -218,7 +224,7 @@ class RawTextTokenizer:
         if pack:
             sig += f"/bfd-v1/{self.config.max_length}/{PACK_BATCH_ROWS}"
         logger.info(
-            "Encoded %d raw documents with the columnar Inkling C encoder on %d CPU workers", len(dataset), workers
+            "Encoded %d raw documents with the columnar Inkling C encoder on %d CPU workers", len(column), workers
         )
         return Dataset(table, split=dataset.split, fingerprint=hashlib.sha256(sig.encode()).hexdigest()[:16])
 

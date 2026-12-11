@@ -1,13 +1,20 @@
 """The native map retains the text tokenizer's rows and rejection behavior."""
 
+from pathlib import Path
+
 import pytest
 from datasets import Dataset
+from huggingface_hub import hf_hub_download
+from huggingface_hub.errors import LocalEntryNotFoundError
 
+from halo.data.pipeline.coordinated_map import coordinated_pack, scratch_dataset_maps
 from halo.data.preprocessed import tokenization
 from halo.data.preprocessed.inkling_native.batch import prepare_native_tokenizer
+from halo.data.preprocessed.inkling_native.columnar import try_tokenizer
 from halo.data.preprocessed.metadata import PreprocessingConfig
 from tests.common.tiny_models import word_level_tokenizer
 from tests.common.tokenizers import load_cached_tokenizer
+
 
 def test_native_map_matches_hf_in_workers(monkeypatch):
     model = "thinkingmachines/Inkling-2-Small"
@@ -24,6 +31,41 @@ def test_native_map_matches_hf_in_workers(monkeypatch):
     actual = tokenization.tokenize_dataset(dataset, tokenizer, config, "native")
     assert actual["input_ids"] == expected["input_ids"]
     assert actual["attention_mask"] == expected["attention_mask"]
+
+
+def test_empty_rows_are_removed_before_bfd_groups(monkeypatch, tmp_path):
+    try:
+        file = hf_hub_download(
+            "thinkingmachines/Inkling-2-Small",
+            "tokenizer.json",
+            revision="885d78bfca61a7e9a498e33cfa7ad35850533b8c",
+            local_files_only=True,
+        )
+    except LocalEntryNotFoundError:
+        pytest.skip("Needs the Inkling tokenizer snapshot")
+    monkeypatch.setenv("HALO_INKLING_COLUMNAR", "1")
+    monkeypatch.setenv("HALO_COLUMNAR_MEMORY_MIB", "512")
+    config = PreprocessingConfig(
+        model_name_or_path=str(Path(file).parent),
+        append_eos=True,
+        tokenizer_backend="hf",
+        mode="text",
+        pack_sequences=True,
+        max_length=64,
+        num_proc=1,
+    )
+    tokenizer = try_tokenizer(config)
+    if tokenizer is None:
+        pytest.skip("Requires the pinned Linux tokenizer backend")
+    texts = ["line " + str(i) for i in range(1007)]
+    texts[998:1001] = ["", None, " "]
+    with scratch_dataset_maps(str(tmp_path / "scratch")):
+        source = Dataset.from_dict({"text": texts})
+        actual = tokenizer.encode_dataset(source, 2, pack=True)
+        cleaned = Dataset.from_dict({"text": [text for text in texts if text]})
+        reference = coordinated_pack(tokenizer.encode_dataset(cleaned, 1), 64, num_proc=1)
+        assert actual[:] == reference[:]
+        assert tokenizer.encode_dataset(Dataset.from_dict({"text": ["", None]}), 1, pack=True) is None
 
 
 def test_native_rejects_unrecognized_tokenizer():
