@@ -276,7 +276,9 @@ A map's callable is pickled once per map, not per worker task (`_PickledOnceCall
 rows and 50 s as packed text.
 
 The pack normally runs on the `--num_proc` workers too. The opt-in Inkling columnar path
-packs in one process when its tokenized rows reside in memory, so each worker avoids copying the table.
+packs in one process when its tokenized rows reside in memory. For a single-rank scratch bake with
+best-fit-decreasing packing, up to four threads read the same Arrow table and return packed groups
+in input order. This path requires an available memory budget of eight times the input table size.
 TRL packs each 1000-row batch on its own, so every worker
 packs whole batches and the artifact holds the same rows at any worker count. Packed rows store no
 `attention_mask` (the packing collator builds its own and drops it), so a packed full-sequence text artifact

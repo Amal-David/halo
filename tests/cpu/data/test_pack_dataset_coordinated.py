@@ -14,7 +14,12 @@ import pytest
 from datasets import Dataset
 from trl.data_utils import pack_dataset
 
-from halo.data.pipeline.coordinated_map import _TRL_PACKERS, coordinated_pack
+from halo.data.pipeline.coordinated_map import (
+    _TRL_PACKERS,
+    coordinated_pack,
+    scratch_dataset_maps,
+    try_pack_scratch_text,
+)
 from halo.data.pipeline.map_cache_key import _RENDER_LIBRARY_VERSIONS, rank_stable_dataset_id, stamp_cache_key
 from halo.data.preprocessed.metadata import _PackingStrategy
 
@@ -102,6 +107,19 @@ def documents(tmp_path, monkeypatch) -> Dataset:
 
 def _rows(dataset: Dataset) -> list[dict]:
     return dataset.with_format(None)[:]
+
+
+def test_scratch_packing_preserves_bfd_batches_and_declines_unbounded_inputs(documents, tmp_path):
+    ids = [row or [1] for row in documents["input_ids"]]
+    source = Dataset.from_dict({"input_ids": ids, "attention_mask": [[1] * len(row) for row in ids]})
+    with scratch_dataset_maps(str(tmp_path / "scratch")):
+        reference = coordinated_pack(source, _SEQ_LENGTH, "bfd", num_proc=1)
+        result = try_pack_scratch_text(source, _SEQ_LENGTH, "bfd", 4, 8 * source.data.nbytes)
+        assert result is not None and not result.cache_files
+        assert result.features == reference.features and result.format == reference.format
+        assert _rows(result) == _rows(reference)
+        assert try_pack_scratch_text(source, _SEQ_LENGTH, "bfd", 4, 1) is None
+        assert try_pack_scratch_text(source.select([1, 0, 1]), _SEQ_LENGTH, "bfd", 4, 2**30) is None
 
 
 @pytest.mark.parametrize("strategy", get_args(_PackingStrategy))

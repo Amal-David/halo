@@ -8,7 +8,8 @@ from typing import Any
 from datasets import Dataset, DatasetDict
 
 from halo.data.chat_render import resolve_final_turn_closers
-from halo.data.pipeline.coordinated_map import coordinated_pack, resolve_map_num_proc
+from halo.data.pipeline.coordinated_map import coordinated_pack, resolve_map_num_proc, try_pack_scratch_text
+from halo.data.preprocessed.arrow_input import available_memory
 from halo.data.preprocessed.inkling_native.columnar import RawTextTokenizer
 from halo.data.preprocessed.metadata import PreprocessedDatasetMetadata, PreprocessingConfig, is_chat_bake
 from halo.data.preprocessed.shard_index import SHARD_INDEX_FILE, ShardIndex, ShardInfo, write_stamped_sidecar
@@ -134,6 +135,12 @@ def _tokenize_splits(
         if config.pack_sequences:
             workers = resolve_map_num_proc(config.num_proc)
             if isinstance(tokenizer_or_processor, RawTextTokenizer) and not rows.cache_files:
+                packed = try_pack_scratch_text(
+                    rows, config.max_length, config.packing_strategy, workers, available_memory()
+                )
+                if packed is not None:
+                    tokenized[split] = packed
+                    continue
                 # Forked pack workers each deserialize the entire in-memory Arrow input.
                 workers = 1
             rows = coordinated_pack(

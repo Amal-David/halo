@@ -11,7 +11,10 @@ import os
 import shutil
 import types
 import uuid
+from bisect import bisect_left
+from collections import deque
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 import datasets
@@ -44,7 +47,7 @@ from halo.hardware import available_cpu_count
 from halo.runtime.collectives import broadcast_from_rank0
 from halo.runtime.consensus import store_join_recorded_failure
 from halo.runtime.filesystem import fs_aware_makedirs, is_fs_load_rank
-from halo.runtime.ranks import get_global_rank, get_local_world_size, is_local_main_process
+from halo.runtime.ranks import get_global_rank, get_local_world_size, is_local_main_process, launcher_global_world_size
 
 logger = logging.getLogger(__name__)
 
@@ -525,6 +528,81 @@ def _pack_batches(batch_starts: pa.Table, rows: Dataset, seq_length: int, strate
     packer = _TRL_PACKERS[strategy]
     starts = batch_starts.column("batch_start").to_pylist()
     return pa.concat_tables([packer(rows[start : start + _PACK_BATCH_ROWS], seq_length) for start in starts])
+
+
+def _pack_text_batch(table: pa.Table, seq_length: int) -> pa.Table:
+    """TRL best-fit decreasing for nonempty int32 text lists, with FIFO ties at each remaining capacity."""
+    column = table.column("input_ids").combine_chunks()
+    lengths = pc.list_value_length(column)
+    if pc.min(lengths).as_py() < 1 or not pa.types.is_list(column.type):
+        return _TRL_PACKERS["bfd"](table, seq_length)
+    if pc.max(lengths).as_py() > seq_length:
+        column = pc.list_slice(column, 0, seq_length)
+        lengths = pc.list_value_length(column)
+    order = pc.make_struct(lengths, np.arange(len(column))).sort("descending", by=0)
+    capacities = []
+    queues = {}
+    bins = []
+    for size, index in zip(order.field(0).to_pylist(), order.field(1).to_pylist(), strict=True):
+        pos = bisect_left(capacities, size)
+        if pos == len(capacities):
+            group = []
+            bins.append(group)
+            space = seq_length
+        else:
+            space = capacities[pos]
+            group = queues[space].popleft()
+            if not queues[space]:
+                del queues[space]
+                capacities.pop(pos)
+        group.append(index)
+        remaining = space - size
+        if remaining:
+            if remaining not in queues:
+                capacities.insert(bisect_left(capacities, remaining), remaining)
+                queues[remaining] = deque()
+            queues[remaining].append(group)
+    indices = pa.array([i for group in bins for i in group], type=pa.int32())
+    offsets = np.cumsum([0] + [len(group) for group in bins], dtype=np.int32)
+    sorted_rows = pc.take(column, indices)
+    token_offsets = sorted_rows.offsets.to_numpy()[offsets]
+    return pa.table(
+        {
+            "input_ids": pa.ListArray.from_arrays(token_offsets, sorted_rows.values),
+            "seq_lengths": pa.ListArray.from_arrays(offsets, pc.take(lengths, indices)),
+        }
+    )
+
+
+def try_pack_scratch_text(
+    dataset: Dataset, seq_length: int, strategy: str, num_proc: int, memory: int | None
+) -> Dataset | None:
+    """Pack bounded, unformatted text in the bake process. Other ranks and durable caches use coordinated_pack."""
+    if (
+        _scratch_cache_dir is None
+        or launcher_global_world_size() != 1
+        or strategy != "bfd"
+        or not len(dataset)
+        or memory is None
+        or dataset.data.nbytes * 8 > memory
+        or dataset.column_names != ["input_ids", "attention_mask"]
+        or dataset.format["type"] is not None
+        or dataset.format["columns"] != dataset.column_names
+        or dataset.format["output_all_columns"]
+        or dataset._indices is not None
+        or dataset.cache_files
+    ):
+        return None
+    documents = dataset.select_columns(["input_ids"]).with_format("arrow")
+    starts = range(0, len(documents), _PACK_BATCH_ROWS)
+    workers = min(len(starts), num_proc, available_cpu_count(), 4)
+
+    def pack(start):
+        return _pack_text_batch(documents[start : start + _PACK_BATCH_ROWS], seq_length)
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        table = pa.concat_tables(list(pool.map(pack, starts)))
+    return Dataset(table)
 
 
 def coordinated_pack(
