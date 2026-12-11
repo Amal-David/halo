@@ -19,9 +19,10 @@ import tokenizers
 from datasets import Dataset
 from transformers import AutoTokenizer
 
-from halo.data.preprocessed.arrow_input import _available_memory
+from halo.data.preprocessed.arrow_input import available_memory
 from halo.data.preprocessed.inkling_native.batch import tokenize_native_batch
 from halo.data.preprocessed.inkling_native.library import prebuilt
+from halo.data.preprocessed.metadata import apply_tokenizer_overrides
 from halo.env import env_flag
 from halo.hardware import available_cpu_count
 
@@ -142,8 +143,6 @@ class RawTextTokenizer:
 
     def original(self):
         if self.hf is None:
-            from halo.data.preprocessed.prepare_dataset_tool import apply_tokenizer_overrides  # noqa: PLC0415 - break loader cycle
-
             self.hf = AutoTokenizer.from_pretrained(str(self.folder), local_files_only=True)
             apply_tokenizer_overrides(self.hf, self.config)
         return self.hf
@@ -173,7 +172,7 @@ class RawTextTokenizer:
         column = dataset.data.column(col)
         if not (pa.types.is_string(column.type) or pa.types.is_large_string(column.type)):
             return None
-        ram = _available_memory()
+        ram = available_memory()
         if ram is None or 10 * column.nbytes + 16 * len(dataset) > ram // 2:
             return None
         try:

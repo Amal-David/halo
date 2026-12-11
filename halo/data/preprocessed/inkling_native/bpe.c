@@ -23,6 +23,7 @@ typedef struct {
   ShortWord *short_words;
   size_t short_cap;
   Pair *pairs;
+  size_t initial_edge[65536];
   uint32_t byte_ids[256];
   uint32_t two_byte[65536];
   uint32_t digits[1000];
@@ -170,6 +171,17 @@ int bpe_pairs(void *ptr, const uint32_t *left, const uint32_t *right,
   free(c->pairs);
   c->pairs = pairs;
   c->pcap = cap;
+  /* The first merge candidates are always adjacent raw bytes. Keep their
+   * slots in a dense model-derived table for short out-of-vocabulary pieces. */
+  for (unsigned a = 0; a < 256; ++a) {
+    for (unsigned b = 0; b < 256; ++b) {
+      uint64_t key = ((uint64_t)c->byte_ids[a] << 32) | c->byte_ids[b];
+      size_t slot = hash_pair(key) & (cap - 1);
+      while (pairs[slot].used && pairs[slot].key != key)
+        slot = (slot + 1) & (cap - 1);
+      c->initial_edge[(a << 8) | b] = pairs[slot].used ? slot + 1 : 0;
+    }
+  }
   return 0;
 }
 static Pair *lookup(BPE *c, uint32_t a, uint32_t b) {
@@ -285,8 +297,10 @@ int bpe_piece(void *ptr, const unsigned char *p, size_t n, uint32_t *out,
       if (!c->have_byte[p[i]])
         return -2;
       ids[i] = c->byte_ids[p[i]];
-      if (i)
-        edges[i - 1] = lookup(c, ids[i - 1], ids[i]);
+      if (i) {
+        size_t entry = c->initial_edge[((unsigned)p[i - 1] << 8) | p[i]];
+        edges[i - 1] = entry ? &c->pairs[entry - 1] : NULL;
+      }
     }
     size_t length = n;
     while (length > 1) {

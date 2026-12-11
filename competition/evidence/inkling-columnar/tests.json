@@ -7,9 +7,12 @@
     "tests/cpu/data/test_columnar_parquet.py",
     "tests/cpu/data/test_public_parquet_reader.py",
     "tests/cpu/data/test_parquet_native_threads.py",
+    "tests/cpu/data/test_prepare_dataset_publish.py",
+    "tests/cpu/data/test_preprocessed_chat_template.py",
+    "tests/cpu/data/test_preprocess_terminator_resolution.py",
     "tests/cpu/conventions/test_test_conventions.py::test_every_cpu_test_file_ends_in_its_pytest_main_entry",
     "tests/cpu/conventions/test_test_conventions.py::test_no_cpu_test_redeclares_the_path_applied_marker",
     "tests/cpu/conventions/test_env_var_catalogue.py"
   ],
-  "summary": "125 passed, 89 warnings, 134 subtests passed in 142.36s (0:02:22)"
+  "summary": "177 passed, 6 skipped, 89 warnings, 134 subtests passed in 827.86s (0:13:47)"
 }

@@ -22,7 +22,7 @@ from halo.data.conversation import TEMPLATE_COLUMN_KNOBS
 from halo.data.pipeline.coordinated_map import dataset_num_proc_override, ensure_cache_dir, scratch_dataset_maps
 from halo.data.preprocessed.arrow_input import try_local_parquet
 from halo.data.preprocessed.inkling_native.columnar import try_tokenizer
-from halo.data.preprocessed.metadata import PreprocessingConfig
+from halo.data.preprocessed.metadata import PreprocessingConfig, apply_tokenizer_overrides
 from halo.data.preprocessed.preparation import preprocess_dataset
 from halo.data.render_columns import reject_missing_render_column
 from halo.data.sources.loading import load_dataset_from_source, split_train_test
@@ -31,7 +31,7 @@ from halo.data.sources.s3_client import S3Client
 from halo.data.vlm_render import apply_image_pixel_bounds
 from halo.env import env_flag
 from halo.hardware import available_cpu_count
-from halo.model_loading.tokenizer_setup import adopt_tokenizer_chat_template, resolve_tokenizer, set_run_chat_template
+from halo.model_loading.tokenizer_setup import adopt_tokenizer_chat_template, resolve_tokenizer
 
 logger = logging.getLogger(__name__)
 
@@ -67,21 +67,6 @@ def bake_num_proc() -> int:
     the training default's share and cap would idle most of a large one."""
     override = dataset_num_proc_override()
     return override if override is not None else max(1, available_cpu_count() - _BAKE_RESERVED_CPUS)
-
-
-def apply_tokenizer_overrides(tokenizer, config: PreprocessingConfig) -> None:
-    """Apply recorded pad/eos/bos/chat-template overrides, then guarantee a pad token; both load paths share it."""
-    if config.pad_token:
-        tokenizer.pad_token = config.pad_token
-    if config.eos_token:
-        tokenizer.eos_token = config.eos_token
-    if config.bos_token:
-        tokenizer.bos_token = config.bos_token
-    if config.chat_template:
-        set_run_chat_template(tokenizer, config.chat_template)
-
-    if tokenizer.pad_token is None:
-        tokenizer.pad_token = tokenizer.eos_token
 
 
 def load_tokenizer(config: PreprocessingConfig) -> PreTrainedTokenizer:

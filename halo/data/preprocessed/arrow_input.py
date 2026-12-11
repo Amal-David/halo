@@ -43,7 +43,7 @@ def _detected_memory():
     return None
 
 
-def _available_memory():
+def available_memory():
     """An explicit operator budget is useful on containers that hide cgroup memory counters."""
     explicit_mib = env_int("HALO_COLUMNAR_MEMORY_MIB", 0)
     detected = _detected_memory()
@@ -80,7 +80,7 @@ def try_local_parquet(path):
         return None
     if not stat.S_ISREG(before.st_mode) or source_path.suffix.lower() != ".parquet":
         return None
-    available = _available_memory()
+    available = available_memory()
     if available is None or available <= 0:
         return None
 

@@ -1,0 +1,46 @@
+{
+  "shards": [
+    {
+      "index": 1,
+      "summary": "1 failed, 159 passed, 18 warnings, 76 subtests passed in 56.49s"
+    },
+    {
+      "index": 2,
+      "summary": "11 failed, 109 passed, 19 warnings, 3004 subtests passed in 110.29s (0:01:50)"
+    },
+    {
+      "index": 3,
+      "summary": "83 passed, 18 warnings, 11 errors, 162 subtests passed in 227.75s (0:03:47)"
+    },
+    {
+      "index": 4,
+      "summary": "2 failed, 202 passed, 24 warnings, 1076 subtests passed in 136.37s (0:02:16)"
+    },
+    {
+      "index": 5,
+      "summary": "9 failed, 95 passed, 4 skipped, 30 warnings, 4 errors, 4 subtests passed in 135.34s (0:02:15)"
+    },
+    {
+      "index": 6,
+      "summary": "6 failed, 107 passed, 19 warnings, 4 errors in 182.63s (0:03:02)"
+    }
+  ],
+  "follow_up": "Three convention failures reported for the predecessor cleared. Two test modules then imported a moved helper through its old path. Only those test imports changed after the timing run.",
+  "references_after_import_updates": {
+    "summary": "5 passed, 2983 subtests passed in 45.29s",
+    "skips": []
+  },
+  "core_after_import_updates": {
+    "summary": "125 passed, 89 warnings, 134 subtests passed in 126.73s (0:02:06)",
+    "skips": []
+  },
+  "expanded_before_import_updates": {
+    "summary": "177 passed, 6 skipped, 89 warnings, 134 subtests passed in 827.86s (0:13:47)",
+    "skips": [
+      "SKIPPED [3] tests/common/tokenizers.py:47: processor Qwen/Qwen3.5-9B is not in the local HF cache",
+      "SKIPPED [2] tests/common/tokenizers.py:47: tokenizer openai/gpt-oss-20b is not in the local HF cache",
+      "SKIPPED [1] tests/common/tokenizers.py:47: tokenizer google/gemma-4-26B-A4B-it is not in the local HF cache"
+    ]
+  },
+  "expanded_combined_rerun": "A second combined run including the reference tests timed out after 1000 seconds. The core suite and reference checks were run separately on the final test imports."
+}

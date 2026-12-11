@@ -12,7 +12,7 @@
       "output_rows": 3946,
       "output_tokens": 16132194,
       "content_sha256": "943139b9ce1f7ac2852525fe5498c4359efaa9f9688a418e58f5d8ee317959e8",
-      "total_s": 37.899,
+      "total_s": 42.054,
       "output_columns": [
         "input_ids",
         "seq_lengths"
@@ -24,7 +24,7 @@
       "output_rows": 3946,
       "output_tokens": 16132194,
       "content_sha256": "943139b9ce1f7ac2852525fe5498c4359efaa9f9688a418e58f5d8ee317959e8",
-      "total_s": 12.71,
+      "total_s": 16.583,
       "output_columns": [
         "input_ids",
         "seq_lengths"

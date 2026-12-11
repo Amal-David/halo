@@ -59,7 +59,7 @@ run:
   config: "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: 1.17
+  minutes: 1.79
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -72,21 +72,21 @@ result:
   metric: text-tokens per second over the whole pinned text sample, on 16 pinned CPUs
   unit: text-tokens/s
   repeats: 3
-  baseline: 4278214.1
-  value: 118383782.6
+  baseline: 4668926.1
+  value: 128021063.1
   seed: null
   conditions: 'reference row inkling2-small-tokenization-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16 map
     workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 3 interleaved
-    repeats per side, base f46dfdbb0bd1217101ed308fd449485d0602d01e, gain 27.6713 (+2667.13%): the geometric mean of the speedups
+    repeats per side, base f46dfdbb0bd1217101ed308fd449485d0602d01e, gain 27.4198 (+2641.98%): the geometric mean of the speedups
     of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every
     repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the
-    head''s warm-up launch: whole sample 44.4/20.1, 20.1. Seconds the head''s median saves in the clock and from launch to
-    exit: whole sample 24.9/24.3. The head''s warm-up launch in the clock over its measured median: whole sample 1.01. CPU
+    head''s warm-up launch: whole sample 42.1/19.3, 19.0. Seconds the head''s median saves in the clock and from launch to
+    exit: whole sample 22.8/22.8. The head''s warm-up launch in the clock over its measured median: whole sample 0.95. CPU
     seconds in the clock per pinned CPU and second, the median base/head: whole sample 0.72/0.77 by process tree, -/- by cgroup.'
   points:
   - label: whole sample
-    baseline: 4278214.1
-    value: 118383782.6
+    baseline: 4668926.1
+    value: 128021063.1
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)

@@ -28,7 +28,7 @@ from halo.data.sources.paths import (
 )
 from halo.data.sources.s3_dataset_store import read_control_json_with_cache
 from halo.model_loading.tokenizer_backend import TokenizerBackend
-from halo.model_loading.tokenizer_setup import load_chat_template, resolve_tokenizer
+from halo.model_loading.tokenizer_setup import load_chat_template, resolve_tokenizer, set_run_chat_template
 
 logger = logging.getLogger(__name__)
 
@@ -233,6 +233,21 @@ class PreprocessingConfig:
 _RENDER_CHECKED_FIELDS = tuple(
     f.name for f in dataclass_fields(PreprocessingConfig) if f.name not in _UNCOMPARED_FIELDS
 )
+
+
+def apply_tokenizer_overrides(tokenizer, config: PreprocessingConfig) -> None:
+    """Apply recorded pad/eos/bos/chat-template overrides, then guarantee a pad token; both load paths share it."""
+    if config.pad_token:
+        tokenizer.pad_token = config.pad_token
+    if config.eos_token:
+        tokenizer.eos_token = config.eos_token
+    if config.bos_token:
+        tokenizer.bos_token = config.bos_token
+    if config.chat_template:
+        set_run_chat_template(tokenizer, config.chat_template)
+
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = tokenizer.eos_token
 
 
 def is_chat_bake(mode: str, is_vlm: bool) -> bool:

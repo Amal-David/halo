@@ -9,7 +9,7 @@ from halo.data.preprocessed import arrow_input
 
 
 def test_matches_hf_with_nulls_and_multiple_row_groups(tmp_path, monkeypatch):
-    monkeypatch.setattr(arrow_input, "_available_memory", lambda: 4 * 1024**3)
+    monkeypatch.setattr(arrow_input, "available_memory", lambda: 4 * 1024**3)
     monkeypatch.setenv("HF_DATASETS_OFFLINE", "1")
     path = tmp_path / "sample.parquet"
     table = pa.table(
@@ -25,7 +25,7 @@ def test_matches_hf_with_nulls_and_multiple_row_groups(tmp_path, monkeypatch):
 
 
 def test_fingerprint_changes_with_content(tmp_path, monkeypatch):
-    monkeypatch.setattr(arrow_input, "_available_memory", lambda: 4 * 1024**3)
+    monkeypatch.setattr(arrow_input, "available_memory", lambda: 4 * 1024**3)
     path = tmp_path / "sample.parquet"
     pq.write_table(pa.table({"text": ["first"]}), path)
     first = arrow_input.try_local_parquet(path)._fingerprint
@@ -36,20 +36,20 @@ def test_fingerprint_changes_with_content(tmp_path, monkeypatch):
 def test_declines_metadata_remote_and_low_memory(tmp_path, monkeypatch):
     path = tmp_path / "sample.parquet"
     pq.write_table(pa.table({"text": ["a"]}).replace_schema_metadata({b"huggingface": b"{}"}), path)
-    monkeypatch.setattr(arrow_input, "_available_memory", lambda: 4 * 1024**3)
+    monkeypatch.setattr(arrow_input, "available_memory", lambda: 4 * 1024**3)
     assert arrow_input.try_local_parquet(path) is None
     assert arrow_input.try_local_parquet("s3://bucket/sample.parquet") is None
     pq.write_table(pa.table({"text": ["a"]}), path)
-    monkeypatch.setattr(arrow_input, "_available_memory", lambda: 1)
+    monkeypatch.setattr(arrow_input, "available_memory", lambda: 1)
     assert arrow_input.try_local_parquet(path) is None
-    monkeypatch.setattr(arrow_input, "_available_memory", lambda: None)
+    monkeypatch.setattr(arrow_input, "available_memory", lambda: None)
     assert arrow_input.try_local_parquet(path) is None
 
 
 def test_declines_file_changed_during_read(tmp_path, monkeypatch):
     path = tmp_path / "sample.parquet"
     pq.write_table(pa.table({"text": ["one"]}), path)
-    monkeypatch.setattr(arrow_input, "_available_memory", lambda: 4 * 1024**3)
+    monkeypatch.setattr(arrow_input, "available_memory", lambda: 4 * 1024**3)
     real_digest = arrow_input._digest
     calls = 0
 
