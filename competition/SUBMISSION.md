@@ -1,16 +1,16 @@
 # Faster packed training data for Inkling 2
 
-Thinking Machines optimization track (`opt-inkling`), category `data-processing`. Model: `thinkingmachines/Inkling-2-Small`. Inkling 2 Mini shares this tokenizer. Proposed public branch: `opt-inkling-grouped`.
+Thinking Machines optimization track (`opt-inkling`), category `data-processing`. Model: `thinkingmachines/Inkling-2-Small`. Inkling 2 Mini shares this tokenizer. Proposed public branch: `opt-inkling-river`.
 
-The offline raw-text bake reads compatible Parquet columns into Arrow and encodes ordered chunks on multiple CPU threads. Each worker encodes and packs an independent group of up to 1,000 documents. Empty and null text are removed before grouping. For short pieces the encoder stores each merge rank with its resulting token ID. The C packer uses binary search to find the tightest fit, inserts equal capacities in arrival order, and writes the packed tokens and boundaries directly into Arrow buffers. On long documents the encoder finishes the piece containing the last retained token, then discards the suffix. It reads EOS from each supported checkpoint’s configuration.
+The Parquet reader sends groups of up to 1,000 documents to encoder threads while it decodes the next pages. Workers preserve the original token IDs, document order and packing boundaries. Once the loader validates the input, completed groups stream to a staged Arrow file in order. The tool checks the row count before publication. If filtering changes group boundaries or the loader switches readers, it discards partial work and packs the accepted rows.
 
-**27.838× full bake throughput** on 100,000 FineWeb-Edu documents in a clean checkout of `be4eb9ef`, from 3,535.7 to 98,425.2 input rows/s. Median process time fell from 47.2 to 20.3 seconds. All three cold repeats per side passed the input and output checks.
+**32.160× full bake throughput** on 100,000 FineWeb-Edu documents in a clean checkout of `0302f0a9`, from 3,557.7 to 114,416.5 input rows/s. Median process time fell from 47.7 to 21.6 seconds. All three cold repeats per side passed the input and output checks.
 
     HALO_INKLING_COLUMNAR=1 HALO_COLUMNAR_MEMORY_MIB=16384 python scripts/benchmarks/reference/compare.py measure inkling2-small-data-processing-cpu16
 
 ## Platforms used
 
-Modal supplied an H200 host with 16 pinned CPUs and the public Halo 1.3.1 image. Separate fresh-tree measurements downloaded the public inputs and reproduced the same batch digest. [Reference report](evidence/inkling-pipeline/grouped/report.txt) · [Clean reproduction](evidence/inkling-pipeline/grouped/reproduction.json)
+Modal supplied an H200 host with 16 pinned CPUs and the public Halo 1.3.1 image. Separate fresh-tree measurements downloaded the public inputs and reproduced the same batch digest. [Reference report](evidence/inkling-pipeline/streaming/report.txt) · [Clean reproduction](evidence/inkling-pipeline/streaming/reproduction.json)
 
 ## Attribution and scope
 

@@ -1,0 +1,72 @@
+{
+  "sources": [
+    "datasets/wikimedia/wikipedia@b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.it/train-00000-of-00010.parquet",
+    "datasets/wikimedia/wikipedia@b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.ko/train-00000-of-00003.parquet",
+    "datasets/wikimedia/wikipedia@b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.pt/train-00000-of-00006.parquet"
+  ],
+  "rows": 3079,
+  "unique": 3078,
+  "sha256": "08b5e75cbfc4254e48feaaeabcb370109d26438391dca6824cf6b2cb616a7b23",
+  "results": [
+    {
+      "output_rows": 2582,
+      "output_tokens": 2630133,
+      "content_sha256": "789f2311bc04a587eeedb73bca22d756e6edd7ebbe710b9d7fd03a4a7118ef38",
+      "total_s": 19.101,
+      "output_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "side": "base",
+      "columnar_dispatched": false
+    },
+    {
+      "output_rows": 2582,
+      "output_tokens": 2630133,
+      "content_sha256": "789f2311bc04a587eeedb73bca22d756e6edd7ebbe710b9d7fd03a4a7118ef38",
+      "total_s": 0.299,
+      "output_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "side": "incumbent",
+      "columnar_dispatched": true
+    },
+    {
+      "output_rows": 2582,
+      "output_tokens": 2630133,
+      "content_sha256": "789f2311bc04a587eeedb73bca22d756e6edd7ebbe710b9d7fd03a4a7118ef38",
+      "total_s": 0.293,
+      "output_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "side": "grouped",
+      "columnar_dispatched": true
+    },
+    {
+      "output_rows": 2582,
+      "output_tokens": 2630133,
+      "content_sha256": "789f2311bc04a587eeedb73bca22d756e6edd7ebbe710b9d7fd03a4a7118ef38",
+      "total_s": 0.305,
+      "output_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "side": "grouped",
+      "columnar_dispatched": true
+    },
+    {
+      "output_rows": 2582,
+      "output_tokens": 2630133,
+      "content_sha256": "789f2311bc04a587eeedb73bca22d756e6edd7ebbe710b9d7fd03a4a7118ef38",
+      "total_s": 0.332,
+      "output_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "side": "incumbent",
+      "columnar_dispatched": true
+    }
+  ]
+}
