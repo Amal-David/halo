@@ -125,6 +125,39 @@ def _all_ones():
     return np.frombuffer(bytes([1]) * (1024 * 1024), dtype=np.int8)
 
 
+def pack_native_rows(lib, ids: np.ndarray, out: np.ndarray, limit: int) -> pa.Table:
+    """Pack a group of raw token lists into the Arrow columns used by Halo's BFD collator."""
+    if ids.dtype != np.uint32 or ids.ndim != 1 or not ids.flags.c_contiguous or out.ndim != 1:
+        raise ValueError("Native packing requires flat contiguous uint32 tokens and one-dimensional offsets")
+    n = len(out) - 1
+    if not 0 < limit <= np.iinfo(np.int32).max or max(n, len(ids)) > np.iinfo(np.int32).max:
+        raise ValueError("Native packing requires int32 lengths")
+    out = np.ascontiguousarray(out, dtype=np.int32)
+    packed = np.empty(len(ids), dtype=np.int32)
+    ends = np.empty(n + 1, dtype=np.int32)
+    lengths = np.empty(n, dtype=np.int32)
+    groups = np.empty(n + 1, dtype=np.int32)
+    bins = lib.pack_rows(
+        ctypes.c_void_p(ids.ctypes.data),
+        len(ids),
+        ctypes.c_void_p(out.ctypes.data),
+        n,
+        limit,
+        ctypes.c_void_p(packed.ctypes.data),
+        ctypes.c_void_p(ends.ctypes.data),
+        ctypes.c_void_p(lengths.ctypes.data),
+        ctypes.c_void_p(groups.ctypes.data),
+    )
+    if bins < 1 or bins > n or groups[bins] != n:
+        raise RuntimeError("Native document packing failed")
+    return pa.table(
+        {
+            "input_ids": pa.ListArray.from_arrays(ends[: bins + 1], packed[: ends[bins]]),
+            "seq_lengths": pa.ListArray.from_arrays(groups[: bins + 1], lengths),
+        }
+    )
+
+
 def tokenize_native_batch(batch, *, text_field, eos, context=None, limit=0):
     """Encode Arrow strings; rows with added-token markers retain the HF implementation."""
     context = _context if context is None else context
@@ -185,6 +218,12 @@ def tokenize_native_batch(batch, *, text_field, eos, context=None, limit=0):
         out = np.insert(np.cumsum(lengths), 0, 0)
     if len(ids) > np.iinfo(np.int32).max:
         raise OverflowError("Native tokenizer output exceeds Arrow's int32 list offset")
+    if limit:
+        # Only the fused BFD bake supplies a limit. Rejected rows have already
+        # been removed and the packed artifact stores no attention masks.
+        if len(empty_rows):
+            raise ValueError("Empty text must be filtered before packing")
+        return pack_native_rows(context._lib, ids, out, limit)
     offsets = pa.array(out, type=pa.int32())
     values = pa.ListArray.from_arrays(offsets, pa.array(ids.view(np.int32)))
     if not len(empty_rows) and len(ids) <= 1024 * 1024:

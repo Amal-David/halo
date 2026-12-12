@@ -19,7 +19,7 @@ import tokenizers
 from datasets import Dataset
 from transformers import AutoTokenizer
 
-from halo.data.pipeline.coordinated_map import PACK_BATCH_ROWS, can_pack_scratch_text, pack_text_batch
+from halo.data.pipeline.coordinated_map import PACK_BATCH_ROWS, can_pack_scratch_text
 from halo.data.pipeline.rejected_rows import report_rejected_rows
 from halo.data.preprocessed.arrow_input import available_memory
 from halo.data.preprocessed.inkling_native.batch import tokenize_native_batch
@@ -181,6 +181,7 @@ class RawTextTokenizer:
         if pack and (
             not can_pack_scratch_text()
             or self.config.packing_strategy != "bfd"
+            or not 0 < self.config.max_length <= np.iinfo(np.int32).max
             or 24 * column.nbytes + 64 * len(dataset) > ram
         ):
             return None
@@ -196,16 +197,13 @@ class RawTextTokenizer:
         def encode(array):
             if array.null_count:
                 array = pc.fill_null(array, "")
-            encoded = tokenize_native_batch(
+            return tokenize_native_batch(
                 pa.table({col: array}),
                 text_field=col,
                 eos=self.eos_token_id,
                 context=engine,
                 limit=self.config.max_length if pack else 0,
             )
-            if pack:
-                return pack_text_batch(encoded.select(["input_ids"]), self.config.max_length)
-            return encoded
 
         if pack:
             # The native raw-text encoder emits a zero mask only for null or empty strings.

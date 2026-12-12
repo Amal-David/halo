@@ -11,8 +11,6 @@ import os
 import shutil
 import types
 import uuid
-from bisect import bisect_left
-from collections import deque
 from collections.abc import Callable
 from typing import Any
 
@@ -527,50 +525,6 @@ def _pack_batches(batch_starts: pa.Table, rows: Dataset, seq_length: int, strate
     packer = _TRL_PACKERS[strategy]
     starts = batch_starts.column("batch_start").to_pylist()
     return pa.concat_tables([packer(rows[start : start + PACK_BATCH_ROWS], seq_length) for start in starts])
-
-
-def pack_text_batch(table: pa.Table, seq_length: int) -> pa.Table:
-    """TRL best-fit decreasing for nonempty int32 text lists, with FIFO ties at each remaining capacity."""
-    column = table.column("input_ids").combine_chunks()
-    lengths = pc.list_value_length(column)
-    if pc.min(lengths).as_py() < 1 or not pa.types.is_list(column.type):
-        return _TRL_PACKERS["bfd"](table, seq_length)
-    if pc.max(lengths).as_py() > seq_length:
-        column = pc.list_slice(column, 0, seq_length)
-        lengths = pc.list_value_length(column)
-    order = pc.make_struct(lengths, np.arange(len(column))).sort("descending", by=0)
-    capacities = []
-    queues = {}
-    bins = []
-    for size, index in zip(order.field(0).to_pylist(), order.field(1).to_pylist(), strict=True):
-        pos = bisect_left(capacities, size)
-        if pos == len(capacities):
-            group = []
-            bins.append(group)
-            space = seq_length
-        else:
-            space = capacities[pos]
-            group = queues[space].popleft()
-            if not queues[space]:
-                del queues[space]
-                capacities.pop(pos)
-        group.append(index)
-        remaining = space - size
-        if remaining:
-            if remaining not in queues:
-                capacities.insert(bisect_left(capacities, remaining), remaining)
-                queues[remaining] = deque()
-            queues[remaining].append(group)
-    indices = pa.array([i for group in bins for i in group], type=pa.int32())
-    offsets = np.cumsum([0] + [len(group) for group in bins], dtype=np.int32)
-    sorted_rows = pc.take(column, indices)
-    token_offsets = sorted_rows.offsets.to_numpy()[offsets]
-    return pa.table(
-        {
-            "input_ids": pa.ListArray.from_arrays(token_offsets, sorted_rows.values),
-            "seq_lengths": pa.ListArray.from_arrays(offsets, pc.take(lengths, indices)),
-        }
-    )
 
 
 def can_pack_scratch_text() -> bool:

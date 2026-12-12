@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import os
 import tempfile
+from pathlib import Path
 from typing import get_args
 
 import numpy as np
@@ -17,9 +18,10 @@ from trl.data_utils import pack_dataset
 from halo.data.pipeline.coordinated_map import (
     _TRL_PACKERS,
     coordinated_pack,
-    pack_text_batch,
 )
 from halo.data.pipeline.map_cache_key import _RENDER_LIBRARY_VERSIONS, rank_stable_dataset_id, stamp_cache_key
+from halo.data.preprocessed.inkling_native.batch import pack_native_rows
+from halo.data.preprocessed.inkling_native.library import prebuilt
 from halo.data.preprocessed.metadata import _PackingStrategy
 
 # Not a multiple of the 1000-row batch, so any contiguous worker split lands inside a batch.
@@ -110,10 +112,15 @@ def _rows(dataset: Dataset) -> list[dict]:
 
 def test_text_packing_matches_trl_with_fifo_ties_and_overflow():
     lengths = [35, 35, 29, 28, 128, 15, 15, 12, 11, 3]
-    docs = Dataset.from_dict({"input_ids": [[i] * size for i, size in enumerate(lengths)]})
+    docs = Dataset.from_dict({"input_ids": [[np.int32(i)] * size for i, size in enumerate(lengths)]})
     source = docs.with_format("arrow")[:]
     expected = _TRL_PACKERS["bfd"](source, _SEQ_LENGTH)
-    assert pack_text_batch(source, _SEQ_LENGTH).equals(expected)
+    lib = prebuilt("inkling", Path(__file__).resolve().parents[3] / "halo/data/preprocessed/inkling_native")
+    if lib is None:
+        pytest.skip("The shipped native encoder requires Linux x86-64")
+    ids = np.repeat(np.arange(len(lengths), dtype=np.uint32), lengths)
+    offsets = np.cumsum([0] + lengths, dtype=np.int32)
+    assert pack_native_rows(lib, ids, offsets, _SEQ_LENGTH).equals(expected)
 
 
 @pytest.mark.parametrize("strategy", get_args(_PackingStrategy))

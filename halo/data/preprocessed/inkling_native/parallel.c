@@ -1,6 +1,7 @@
 #include <limits.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <stdlib.h>
 
 #include <string.h>
 
@@ -60,4 +61,102 @@ int encode_rows(void *split, void *bpe, const uint8_t *data, size_t bytes,
     outoffs[i + 1] = (int32_t)written;
   }
   return 0;
+}
+
+
+typedef struct {
+  int32_t length, row;
+} Document;
+
+typedef struct {
+  int32_t remaining, bin;
+} OpenBin;
+
+static int descending_length(const void *a, const void *b) {
+  const Document *left = a, *right = b;
+  if (left->length != right->length)
+    return right->length - left->length;
+  return left->row - right->row;
+}
+
+/* Insert after all equal capacities and consume the first fit, so ties follow
+ * the order in which bins became available at this capacity. */
+static int bound(const OpenBin *bins, int count, int size, int after_equal) {
+  int low = 0;
+  while (low < count) {
+    int mid = low + (count - low) / 2;
+    int remaining = bins[mid].remaining;
+    if (remaining < size || (after_equal && remaining == size))
+      low = mid + 1;
+    else
+      count = mid;
+  }
+  return low;
+}
+
+int pack_rows(const uint32_t *tokens, int count, const int32_t *offsets,
+              int rows, int limit, uint32_t *packed, int32_t *ends,
+              int32_t *lengths, int32_t *groups) {
+  if (rows <= 0 || count <= 0 || limit <= 0 || offsets[0] || offsets[rows] != count)
+    return -1;
+  Document *docs = malloc((size_t)rows * sizeof(*docs));
+  OpenBin *open = malloc((size_t)rows * sizeof(*open));
+  int *next = malloc((size_t)rows * sizeof(*next));
+  int *last = malloc((size_t)rows * sizeof(*last));
+  int result = -1;
+  if (!docs || !open || !next || !last)
+    goto done;
+  for (int i = 0; i < rows; ++i) {
+    if (offsets[i + 1] <= offsets[i] || offsets[i + 1] > count)
+      goto done;
+    int n = offsets[i + 1] - offsets[i];
+    docs[i] = (Document){n < limit ? n : limit, i};
+    next[i] = -1;
+  }
+  qsort(docs, rows, sizeof(*docs), descending_length);
+  int bins = 0, active = 0;
+  for (int i = 0; i < rows; ++i) {
+    int size = docs[i].length;
+    int pos = bound(open, active, size, 0);
+    int bin, space;
+    if (pos == active) {
+      bin = bins++;
+      space = limit;
+      groups[bin] = i;
+    } else {
+      bin = open[pos].bin;
+      space = open[pos].remaining;
+      next[last[bin]] = i;
+      --active;
+      memmove(open + pos, open + pos + 1, (active - pos) * sizeof(*open));
+    }
+    last[bin] = i;
+    if (space > size) {
+      pos = bound(open, active, space - size, 1);
+      memmove(open + pos + 1, open + pos, (active - pos) * sizeof(*open));
+      open[pos] = (OpenBin){space - size, bin};
+      ++active;
+    }
+  }
+  int written = 0, used = 0;
+  for (int bin = 0; bin < bins; ++bin) {
+    int i = groups[bin];
+    groups[bin] = used;
+    ends[bin] = written;
+    for (; i >= 0; i = next[i]) {
+      int n = docs[i].length;
+      memcpy(packed + written, tokens + offsets[docs[i].row], n * sizeof(*tokens));
+      written += n;
+      lengths[used++] = n;
+    }
+  }
+  ends[bins] = written;
+  groups[bins] = used;
+  result = bins;
+done:
+  free(last);
+  free(next);
+  free(open);
+  free(docs);
+  return result;
 }
