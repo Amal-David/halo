@@ -23,7 +23,7 @@ typedef struct {
   ShortWord *short_words;
   size_t short_cap;
   Pair *pairs;
-  size_t initial_edge[65536];
+  uint64_t initial_edge[65536];
   uint32_t byte_ids[256];
   uint32_t two_byte[65536];
   uint32_t digits[1000];
@@ -56,6 +56,16 @@ static uint64_t short_key(const unsigned char *p, size_t n) {
   uint64_t key = 0;
   memcpy(&key, p, n);
   return key;
+}
+static size_t short_slot(const BPE *c, uint64_t key, size_t length) {
+  /* short_cap is a power of two. Take the high bits after mixing the length. */
+  uint64_t mixed = (key ^ ((uint64_t)length << 51)) * UINT64_C(11400714819323198485);
+  return mixed >> __builtin_clzll(c->short_cap - 1);
+}
+
+static uint64_t edge_code(const Pair *pair) {
+  /* Valid ranks stop at UINT32_MAX - 1, leaving the maximum for a missing edge. */
+  return pair ? ((uint64_t)pair->rank << 32) | pair->value : UINT64_MAX;
 }
 static size_t table_size(size_t count) {
   size_t n = 8;
@@ -123,7 +133,7 @@ void *bpe_new(const unsigned char *vocab, const uint32_t *offsets,
           ids[i] + 1;
     if (n && n <= 8) {
       uint64_t key = short_key(p, n);
-      size_t pos = hash_pair(key ^ ((uint64_t)n << 56)) & (c->short_cap - 1);
+      size_t pos = short_slot(c, key, n);
       while (c->short_words[pos].length)
         pos = (pos + 1) & (c->short_cap - 1);
       c->short_words[pos] = (ShortWord){key, ids[i], (uint32_t)n};
@@ -171,15 +181,14 @@ int bpe_pairs(void *ptr, const uint32_t *left, const uint32_t *right,
   free(c->pairs);
   c->pairs = pairs;
   c->pcap = cap;
-  /* The first merge candidates are always adjacent raw bytes. Keep their
-   * slots in a dense model-derived table for short out-of-vocabulary pieces. */
+  /* Initial edges depend only on adjacent raw bytes. */
   for (unsigned a = 0; a < 256; ++a) {
     for (unsigned b = 0; b < 256; ++b) {
       uint64_t key = ((uint64_t)c->byte_ids[a] << 32) | c->byte_ids[b];
       size_t slot = hash_pair(key) & (cap - 1);
       while (pairs[slot].used && pairs[slot].key != key)
         slot = (slot + 1) & (cap - 1);
-      c->initial_edge[(a << 8) | b] = pairs[slot].used ? slot + 1 : 0;
+      c->initial_edge[(a << 8) | b] = edge_code(pairs[slot].used ? &pairs[slot] : NULL);
     }
   }
   return 0;
@@ -263,7 +272,7 @@ int bpe_piece(void *ptr, const unsigned char *p, size_t n, uint32_t *out,
   }
   if (n <= 8) {
     uint64_t key = short_key(p, n);
-    size_t pos = hash_pair(key ^ ((uint64_t)n << 56)) & (c->short_cap - 1);
+    size_t pos = short_slot(c, key, n);
     while (c->short_words[pos].length) {
       if (c->short_words[pos].bytes == key && c->short_words[pos].length == n) {
         if (!capacity)
@@ -292,25 +301,28 @@ int bpe_piece(void *ptr, const unsigned char *p, size_t n, uint32_t *out,
    * heap allocations. */
   if (n <= 32) {
     uint32_t ids[32];
-    Pair *edges[31];
+    uint64_t edges[31];
     for (size_t i = 0; i < n; ++i) {
       if (!c->have_byte[p[i]])
         return -2;
       ids[i] = c->byte_ids[p[i]];
-      if (i) {
-        size_t entry = c->initial_edge[((unsigned)p[i - 1] << 8) | p[i]];
-        edges[i - 1] = entry ? &c->pairs[entry - 1] : NULL;
-      }
+      if (i)
+        edges[i - 1] = c->initial_edge[((unsigned)p[i - 1] << 8) | p[i]];
     }
     size_t length = n;
     while (length > 1) {
       size_t best = length;
-      for (size_t i = 0; i + 1 < length; ++i)
-        if (edges[i] && (best == length || edges[i]->rank < edges[best]->rank))
+      uint32_t rank = UINT32_MAX;
+      for (size_t i = 0; i + 1 < length; ++i) {
+        uint32_t candidate = edges[i] >> 32;
+        if (candidate < rank) {
+          rank = candidate;
           best = i;
+        }
+      }
       if (best == length)
         break;
-      ids[best] = edges[best]->value;
+      ids[best] = (uint32_t)edges[best];
       size_t tail = length - best - 2;
       memmove(ids + best + 1, ids + best + 2, tail * sizeof(*ids));
       if (tail > 1)
@@ -318,9 +330,9 @@ int bpe_piece(void *ptr, const unsigned char *p, size_t n, uint32_t *out,
                 (tail - 1) * sizeof(*edges));
       --length;
       if (best)
-        edges[best - 1] = lookup(c, ids[best - 1], ids[best]);
+        edges[best - 1] = edge_code(lookup(c, ids[best - 1], ids[best]));
       if (best + 1 < length)
-        edges[best] = lookup(c, ids[best], ids[best + 1]);
+        edges[best] = edge_code(lookup(c, ids[best], ids[best + 1]));
     }
     if (length > capacity)
       return -1;
