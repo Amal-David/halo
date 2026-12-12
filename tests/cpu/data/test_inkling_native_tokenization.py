@@ -1,9 +1,11 @@
 """The native map retains the text tokenizer's rows and rejection behavior."""
 
 from pathlib import Path
+from threading import Event
+from unittest.mock import patch
 
 import pytest
-from datasets import Dataset, load_from_disk
+from datasets import Dataset, concatenate_datasets, load_from_disk
 from huggingface_hub import hf_hub_download
 from huggingface_hub.errors import LocalEntryNotFoundError
 
@@ -66,11 +68,23 @@ def test_empty_rows_are_removed_before_bfd_groups(monkeypatch, tmp_path):
         cleaned = Dataset.from_dict({"text": [text for text in texts if text]})
         reference = coordinated_pack(tokenizer.encode_dataset(cleaned, 1), 64, num_proc=1)
         assert actual[:] == reference[:]
-        with tokenizer.pack_while_reading(2) as feed:
-            for chunk in cleaned.data.column("text").chunks:
-                feed(chunk)
+        chunks = concatenate_datasets([cleaned.select(range(997)), cleaned.select(range(997, len(cleaned)))])
+        started = Event()
+        encode = tokenizer._encode
+
+        def track(array, pack):
+            started.set()
+            return encode(array, pack)
+
+        with patch.object(tokenizer, "_encode", side_effect=track) as calls, tokenizer.pack_while_reading(2) as feed:
+            first, last = chunks.data.column("text").chunks
+            feed(first)
+            assert not started.is_set()
+            feed(last)
+            assert started.wait(5)
             dest = tmp_path / "staged"
-            materialized = tokenizer.encode_dataset(cleaned, 2, pack=True, train_output=str(dest))
+            materialized = tokenizer.encode_dataset(chunks, 2, pack=True, train_output=str(dest))
+            assert calls.call_count == 2
             loaded = load_from_disk(str(dest))["train"]
             assert loaded[:] == materialized[:] == reference[:]
             assert loaded.features == reference.features

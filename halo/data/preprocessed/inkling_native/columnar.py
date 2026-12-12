@@ -153,10 +153,10 @@ def _assemble_groups(tables, split, fingerprint, output_dir):
     result.info.write_to_directory(str(target))
     state = {
         "_fingerprint": fingerprint,
-        "_format_columns": None,
-        "_format_kwargs": {},
-        "_format_type": None,
-        "_output_all_columns": False,
+        "_format_columns": result._format_columns,
+        "_format_kwargs": result._format_kwargs,
+        "_format_type": result._format_type,
+        "_output_all_columns": result._output_all_columns,
         "_split": str(split) if split is not None else None,
         "_data_files": [{"filename": shard}],
     }
@@ -208,20 +208,23 @@ class RawTextTokenizer:
             limit=self.config.max_length if pack else 0,
         )
 
+    def _supports_packing(self):
+        return self.config.packing_strategy == "bfd" and 0 < self.config.max_length <= np.iinfo(np.int32).max
+
+    @staticmethod
+    def _packing_bytes(column):
+        return 24 * column.nbytes + 64 * len(column)
+
     @contextmanager
     def pack_while_reading(self, workers):
         """Submit complete document groups as Parquet pages arrive, for one unsplit bake."""
         budget = available_memory()
-        if (
-            not budget
-            or self.config.packing_strategy != "bfd"
-            or not 0 < self.config.max_length <= np.iinfo(np.int32).max
-        ):
+        if not budget or not self._supports_packing():
             yield None
             return
         chunks, futures = [], []
         tail = []
-        with ThreadPoolExecutor(max_workers=min(workers, available_cpu_count())) as pool:
+        with ThreadPoolExecutor(max_workers=max(1, min(workers, available_cpu_count()))) as pool:
 
             def discard():
                 self.pending = None
@@ -234,7 +237,7 @@ class RawTextTokenizer:
                 nonlocal budget, tail
                 if budget < 0:
                     return
-                budget -= 24 * chunk.nbytes + 64 * len(chunk)
+                budget -= self._packing_bytes(chunk)
                 if budget < 0 or chunk.null_count or pc.min(pc.binary_length(chunk)).as_py() == 0:
                     # Filtering can shift every later group boundary.
                     budget = -1
@@ -269,6 +272,9 @@ class RawTextTokenizer:
             self.pending = finish
             try:
                 yield feed
+            except BaseException:
+                discard()
+                raise
             finally:
                 self.pending = None
 
@@ -289,12 +295,7 @@ class RawTextTokenizer:
         ram = available_memory()
         if ram is None or 10 * column.nbytes + 16 * len(dataset) > ram // 2:
             return None
-        if pack and (
-            not can_pack_scratch_text()
-            or self.config.packing_strategy != "bfd"
-            or not 0 < self.config.max_length <= np.iinfo(np.int32).max
-            or 24 * column.nbytes + 64 * len(dataset) > ram
-        ):
+        if pack and (not can_pack_scratch_text() or not self._supports_packing() or self._packing_bytes(column) > ram):
             return None
         return column
 
@@ -317,7 +318,7 @@ class RawTextTokenizer:
         workers = max(1, min(workers, available_cpu_count()))
 
         tables = self.pending(column) if pack and self.pending is not None else None
-        if pack:
+        if pack and tables is None:
             # The native raw-text encoder emits a zero mask only for null or empty strings.
             # Remove them before fixing the 1,000-row boundaries, retaining whitespace.
             lengths = pc.binary_length(column)
@@ -325,9 +326,8 @@ class RawTextTokenizer:
                 column = pc.filter(column, pc.greater(lengths, 0))
                 if not len(column):
                     return None
-            report_rejected_rows(len(dataset), len(column), "raw text tokenization")
             batches = (column.slice(start, PACK_BATCH_ROWS) for start in range(0, len(column), PACK_BATCH_ROWS))
-        else:
+        elif not pack:
             batches = [
                 chunk.slice(start, min(512, len(chunk) - start))
                 for chunk in column.chunks
@@ -335,6 +335,7 @@ class RawTextTokenizer:
             ]
         sig = f"inkling-columnar-1/{dataset._fingerprint}/{MODEL}/{col}/{self.eos_token_id}"
         if pack:
+            report_rejected_rows(len(dataset), len(column), "raw text tokenization")
             sig += f"/bfd-v1/{self.config.max_length}/{PACK_BATCH_ROWS}"
         fingerprint = hashlib.sha256(sig.encode()).hexdigest()[:16]
         if tables is None:

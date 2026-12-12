@@ -175,10 +175,10 @@ def _has_pixel_values(tokenized: dict[str, Dataset], config: PreprocessingConfig
     return has_pixels
 
 
-def _write_artifact(
-    splits: dict[str, Dataset], metadata: PreprocessedDatasetMetadata, config: PreprocessingConfig, output_dir: str
+def _write_splits(
+    splits: dict[str, Dataset], config: PreprocessingConfig, output_dir: str
 ) -> dict[str, ShardIndex] | None:
-    """Save the splits, sharded at ``num_shards > 1``, then the stamp; returns a sharded artifact's shard indices."""
+    """Save the splits and return the shard indices for a sharded artifact."""
     os.makedirs(output_dir, exist_ok=True)
     shard_indices = None
     if config.num_shards > 1:
@@ -193,8 +193,6 @@ def _write_artifact(
         # No shard index: every rank loads the whole dataset and its DataLoader splits by DP rank, at any DP size.
         DatasetDict(splits).save_to_disk(output_dir)
 
-    write_stamped_sidecar(os.path.join(output_dir, METADATA_FILE), metadata)
-    logger.info(f"Saved metadata to {os.path.join(output_dir, METADATA_FILE)}")
     return shard_indices
 
 
@@ -248,10 +246,12 @@ def preprocess_dataset(
         config=asdict(config),
     )
     result = {**tokenized, "metadata": metadata}
-    if written:
-        write_stamped_sidecar(os.path.join(output_dir, METADATA_FILE), metadata)
-    elif output_dir is not None:
-        shard_indices = _write_artifact(tokenized, metadata, config, output_dir)
-        if shard_indices is not None:
-            result["shard_indices"] = shard_indices
+    if output_dir is not None:
+        if not written:
+            shard_indices = _write_splits(tokenized, config, output_dir)
+            if shard_indices is not None:
+                result["shard_indices"] = shard_indices
+        metadata_path = os.path.join(output_dir, METADATA_FILE)
+        write_stamped_sidecar(metadata_path, metadata)
+        logger.info("Saved metadata to %s", metadata_path)
     return result
