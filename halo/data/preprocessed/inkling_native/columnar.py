@@ -190,6 +190,13 @@ class RawTextTokenizer:
         tail = []
         with ThreadPoolExecutor(max_workers=min(workers, available_cpu_count())) as pool:
 
+            def discard():
+                self.pending = None
+                pool.shutdown(wait=True, cancel_futures=True)
+                chunks.clear()
+                futures.clear()
+                tail.clear()
+
             def feed(chunk):
                 nonlocal budget, tail
                 if budget < 0:
@@ -198,6 +205,7 @@ class RawTextTokenizer:
                 if budget < 0 or chunk.null_count or pc.min(pc.binary_length(chunk)).as_py() == 0:
                     # Filtering can shift every later group boundary.
                     budget = -1
+                    discard()
                     return
                 chunks.append(chunk)
                 pending = pa.chunked_array([*tail, chunk])
@@ -211,19 +219,14 @@ class RawTextTokenizer:
                 # A decoder or file-identity check can decline the input after submitting
                 # the first pages. Accept work only for the exact arrays the loader kept.
                 if (
-                    budget < 0
+                    column is None
                     or len(chunks) != column.num_chunks
                     or any(
                         chunk.offset != actual.offset or not chunk.equals(actual)
                         for chunk, actual in zip(chunks, column.chunks, strict=True)
                     )
                 ):
-                    for task in futures:
-                        task.cancel()
-                    pool.shutdown(wait=True)
-                    futures.clear()
-                    chunks.clear()
-                    tail.clear()
+                    discard()
                     return None
                 if tail:
                     futures.append(pool.submit(self._encode, pa.chunked_array(tail), True))
@@ -236,7 +239,7 @@ class RawTextTokenizer:
             finally:
                 self.pending = None
 
-    def encode_dataset(self, dataset, workers, *, pack=False):
+    def _eligible_column(self, dataset, pack):
         col = self.config.text_field
         if (
             col not in dataset.column_names
@@ -260,9 +263,20 @@ class RawTextTokenizer:
             or 24 * column.nbytes + 64 * len(dataset) > ram
         ):
             return None
+        return column
+
+    def encode_dataset(self, dataset, workers, *, pack=False):
+        col = self.config.text_field
+        column = self._eligible_column(dataset, pack)
+        if column is None:
+            if self.pending is not None:
+                self.pending(None)
+            return None
         try:
             self.future.result()
         except (OSError, subprocess.CalledProcessError) as exc:
+            if self.pending is not None:
+                self.pending(None)
             logger.warning("Native compilation unavailable: %s", exc)
             return None
         finally:

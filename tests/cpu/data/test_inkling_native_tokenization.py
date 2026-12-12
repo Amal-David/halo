@@ -78,6 +78,13 @@ def test_empty_rows_are_removed_before_bfd_groups(monkeypatch, tmp_path):
             for chunk in source.data.column("text").chunks:
                 feed(chunk)
             assert tokenizer.encode_dataset(source, 2, pack=True)[:] == reference[:]
+        # A late memory rejection must drain previously submitted groups before retry.
+        with tokenizer.pack_while_reading(2) as feed:
+            larger = Dataset.from_dict({"text": ["x" * 50] * 1001})
+            feed(larger.data.column("text").chunk(0))
+            monkeypatch.setenv("HALO_COLUMNAR_MEMORY_MIB", "1")
+            assert tokenizer.encode_dataset(larger, 2, pack=True) is None
+            assert tokenizer.pending is None
         assert tokenizer.encode_dataset(Dataset.from_dict({"text": ["", None]}), 1, pack=True) is None
 
 
