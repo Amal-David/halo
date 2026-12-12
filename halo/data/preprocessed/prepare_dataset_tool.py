@@ -19,9 +19,14 @@ from transformers import AutoConfig, AutoProcessor, AutoTokenizer, PreTrainedTok
 from halo.checkpoint.atomic import DISPLACED_SUFFIX, clear_staging_path
 from halo.data.collators.collator_rules import reject_unpackable_family
 from halo.data.conversation import TEMPLATE_COLUMN_KNOBS
-from halo.data.pipeline.coordinated_map import dataset_num_proc_override, ensure_cache_dir, scratch_dataset_maps
+from halo.data.pipeline.coordinated_map import (
+    dataset_num_proc_override,
+    ensure_cache_dir,
+    resolve_map_num_proc,
+    scratch_dataset_maps,
+)
 from halo.data.preprocessed.arrow_input import try_local_parquet
-from halo.data.preprocessed.inkling_native.columnar import try_tokenizer
+from halo.data.preprocessed.inkling_native.columnar import RawTextTokenizer, try_tokenizer
 from halo.data.preprocessed.metadata import PreprocessingConfig, apply_tokenizer_overrides
 from halo.data.preprocessed.preparation import preprocess_dataset
 from halo.data.render_columns import reject_missing_render_column
@@ -99,11 +104,15 @@ def load_vlm_processor(config: PreprocessingConfig):
     return processor
 
 
-def load_input_dataset(args: PrepareDatasetArguments) -> DatasetDict:
+def load_input_dataset(args: PrepareDatasetArguments, *, text_field=None, on_chunk=None) -> DatasetDict:
     """A DatasetDict with a ``train`` split, its test split cut by ``test_size`` when set."""
     logger.info(f"Loading dataset from {args.input}")
 
-    dataset = try_local_parquet(args.input) if env_flag("HALO_INKLING_COLUMNAR", False) else None
+    dataset = (
+        try_local_parquet(args.input, text_field=text_field, on_chunk=on_chunk)
+        if env_flag("HALO_INKLING_COLUMNAR", False)
+        else None
+    )
     if dataset is None:
         dataset = load_dataset_from_source(args.input)
 
@@ -339,10 +348,17 @@ def run_dataset_preparation(args: PrepareDatasetArguments, config: Preprocessing
         else:
             staged = stage_remote_output(output_type, output_key, scratch, args)
         tokenizer_or_processor = load_vlm_processor(config) if config.is_vlm else load_tokenizer(config)
-        dataset = load_input_dataset(args)
-        require_declared_columns(dataset, config, args.input)
         try:
-            bake(dataset, tokenizer_or_processor, config, staged, scratch)
+            with contextlib.ExitStack() as stack:
+                if isinstance(tokenizer_or_processor, RawTextTokenizer) and not args.test_size:
+                    feed = stack.enter_context(
+                        tokenizer_or_processor.pack_while_reading(resolve_map_num_proc(config.num_proc))
+                    )
+                    dataset = load_input_dataset(args, text_field=config.text_field, on_chunk=feed)
+                else:
+                    dataset = load_input_dataset(args)
+                require_declared_columns(dataset, config, args.input)
+                bake(dataset, tokenizer_or_processor, config, staged, scratch)
             if output_type == "local":
                 publish_local_output(staged, destination)
         except BaseException:

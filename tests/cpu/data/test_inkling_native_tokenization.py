@@ -66,6 +66,18 @@ def test_empty_rows_are_removed_before_bfd_groups(monkeypatch, tmp_path):
         cleaned = Dataset.from_dict({"text": [text for text in texts if text]})
         reference = coordinated_pack(tokenizer.encode_dataset(cleaned, 1), 64, num_proc=1)
         assert actual[:] == reference[:]
+        with tokenizer.pack_while_reading(2) as feed:
+            for chunk in cleaned.data.column("text").chunks:
+                feed(chunk)
+            assert tokenizer.encode_dataset(cleaned, 2, pack=True)[:] == reference[:]
+        # A declined read can leave jobs in flight for a different source with the same row count.
+        with tokenizer.pack_while_reading(2) as feed:
+            feed(Dataset.from_dict({"text": ["other"] * len(cleaned)}).data.column("text").chunk(0))
+            assert tokenizer.encode_dataset(cleaned, 2, pack=True)[:] == reference[:]
+        with tokenizer.pack_while_reading(2) as feed:
+            for chunk in source.data.column("text").chunks:
+                feed(chunk)
+            assert tokenizer.encode_dataset(source, 2, pack=True)[:] == reference[:]
         assert tokenizer.encode_dataset(Dataset.from_dict({"text": ["", None]}), 1, pack=True) is None
 
 

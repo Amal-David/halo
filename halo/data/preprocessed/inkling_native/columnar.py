@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -138,6 +139,7 @@ class RawTextTokenizer:
         self.config = cfg
         self.folder = folder
         self.hf = None
+        self.pending = None
         marker_ids = {v["content"]: int(k) for k, v in metadata["added_tokens_decoder"].items()}
         self.eos_token_id = marker_ids[metadata["eos_token"]]
         self.vocab_size = max(marker_ids.values()) + 1
@@ -160,6 +162,79 @@ class RawTextTokenizer:
 
     def __call__(self, *args, **kwargs):
         return self.original()(*args, **kwargs)
+
+    def _encode(self, array, pack):
+        col = self.config.text_field
+        if array.null_count:
+            array = pc.fill_null(array, "")
+        return tokenize_native_batch(
+            pa.table({col: array}),
+            text_field=col,
+            eos=self.eos_token_id,
+            context=self.future.result(),
+            limit=self.config.max_length if pack else 0,
+        )
+
+    @contextmanager
+    def pack_while_reading(self, workers):
+        """Submit complete document groups as Parquet pages arrive, for one unsplit bake."""
+        budget = available_memory()
+        if (
+            not budget
+            or self.config.packing_strategy != "bfd"
+            or not 0 < self.config.max_length <= np.iinfo(np.int32).max
+        ):
+            yield None
+            return
+        chunks, futures = [], []
+        tail = []
+        with ThreadPoolExecutor(max_workers=min(workers, available_cpu_count())) as pool:
+
+            def feed(chunk):
+                nonlocal budget, tail
+                if budget < 0:
+                    return
+                budget -= 24 * chunk.nbytes + 64 * len(chunk)
+                if budget < 0 or chunk.null_count or pc.min(pc.binary_length(chunk)).as_py() == 0:
+                    # Filtering can shift every later group boundary.
+                    budget = -1
+                    return
+                chunks.append(chunk)
+                pending = pa.chunked_array([*tail, chunk])
+                end = len(pending) // PACK_BATCH_ROWS * PACK_BATCH_ROWS
+                for start in range(0, end, PACK_BATCH_ROWS):
+                    futures.append(pool.submit(self._encode, pending.slice(start, PACK_BATCH_ROWS), True))
+                tail = pending.slice(end).chunks if end < len(pending) else []
+
+            def finish(column):
+                self.pending = None
+                # A decoder or file-identity check can decline the input after submitting
+                # the first pages. Accept work only for the exact arrays the loader kept.
+                if (
+                    budget < 0
+                    or len(chunks) != column.num_chunks
+                    or any(
+                        chunk.offset != actual.offset or not chunk.equals(actual)
+                        for chunk, actual in zip(chunks, column.chunks, strict=True)
+                    )
+                ):
+                    for task in futures:
+                        task.cancel()
+                    pool.shutdown(wait=True)
+                    futures.clear()
+                    chunks.clear()
+                    tail.clear()
+                    return None
+                if tail:
+                    futures.append(pool.submit(self._encode, pa.chunked_array(tail), True))
+                logger.info("Packing %d decoded text groups during Parquet loading", len(futures))
+                return pa.concat_tables([f.result() for f in futures])
+
+            self.pending = finish
+            try:
+                yield feed
+            finally:
+                self.pending = None
 
     def encode_dataset(self, dataset, workers, *, pack=False):
         col = self.config.text_field
@@ -186,7 +261,7 @@ class RawTextTokenizer:
         ):
             return None
         try:
-            engine = self.future.result()
+            self.future.result()
         except (OSError, subprocess.CalledProcessError) as exc:
             logger.warning("Native compilation unavailable: %s", exc)
             return None
@@ -194,17 +269,7 @@ class RawTextTokenizer:
             self.pool.shutdown(wait=True)
         workers = max(1, min(workers, available_cpu_count()))
 
-        def encode(array):
-            if array.null_count:
-                array = pc.fill_null(array, "")
-            return tokenize_native_batch(
-                pa.table({col: array}),
-                text_field=col,
-                eos=self.eos_token_id,
-                context=engine,
-                limit=self.config.max_length if pack else 0,
-            )
-
+        table = self.pending(column) if pack and self.pending is not None else None
         if pack:
             # The native raw-text encoder emits a zero mask only for null or empty strings.
             # Remove them before fixing the 1,000-row boundaries, retaining whitespace.
@@ -214,15 +279,16 @@ class RawTextTokenizer:
                 if not len(column):
                     return None
             report_rejected_rows(len(dataset), len(column), "raw text tokenization")
-            batches = [column.slice(start, PACK_BATCH_ROWS) for start in range(0, len(column), PACK_BATCH_ROWS)]
+            batches = (column.slice(start, PACK_BATCH_ROWS) for start in range(0, len(column), PACK_BATCH_ROWS))
         else:
             batches = [
                 chunk.slice(start, min(512, len(chunk) - start))
                 for chunk in column.chunks
                 for start in range(0, len(chunk), 512)
             ]
-        with ThreadPoolExecutor(max_workers=workers, thread_name_prefix="inkling-text") as pool:
-            table = pa.concat_tables(list(pool.map(encode, batches)))
+        if table is None:
+            with ThreadPoolExecutor(max_workers=workers, thread_name_prefix="inkling-text") as pool:
+                table = pa.concat_tables(list(pool.map(lambda batch: self._encode(batch, pack), batches)))
         sig = f"inkling-columnar-1/{dataset._fingerprint}/{MODEL}/{col}/{self.eos_token_id}"
         if pack:
             sig += f"/bfd-v1/{self.config.max_length}/{PACK_BATCH_ROWS}"

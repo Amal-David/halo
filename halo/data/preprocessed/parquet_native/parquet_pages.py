@@ -523,7 +523,7 @@ def _decode_native_pages(
     return chunks
 
 
-def _decode_fast_column(path: str, plan: dict, lib: ctypes.CDLL, workers: int) -> pa.ChunkedArray:
+def _decode_fast_column(path: str, plan: dict, lib: ctypes.CDLL, workers: int, on_chunk=None) -> pa.ChunkedArray:
     pages = plan["pages"]
 
     prefix = None
@@ -553,7 +553,7 @@ def _decode_fast_column(path: str, plan: dict, lib: ctypes.CDLL, workers: int) -
                 return pa.py_buffer(compressed.tobytes())
             return pa.Codec(codec.name).decompress(compressed, decompressed_size=uncompressed_size)
 
-        group_count = min(8, len(plan["pages"]))
+        group_count = min(workers if on_chunk else 8, len(plan["pages"]))
         group_rows = sum(_page_rows(page) for page in plan["pages"])
         target = max(1, (group_rows + group_count - 1) // group_count)
         groups = []
@@ -586,6 +586,10 @@ def _decode_fast_column(path: str, plan: dict, lib: ctypes.CDLL, workers: int) -
                         contiguous = []
                         contiguous_failed = True
                         continue
+                    if on_chunk is not None:
+                        if not contiguous and prefix is not None:
+                            on_chunk(prefix)
+                        on_chunk(group)
                     contiguous.append(group)
         finally:
             for compressed, _ in payloads:
@@ -651,7 +655,9 @@ def _combine_string_chunks_fast(column: pa.ChunkedArray, workers: int) -> pa.Str
     return pa.Array.from_buffers(pa.string(), rows, [None, offset_buffer, value_buffer], null_count=0)
 
 
-def read_simple_string_parquet(path: str, workers: int, single_chunk: bool = False) -> pa.Table | None:
+def read_simple_string_parquet(
+    path: str, workers: int, single_chunk: bool = False, *, text_field=None, on_chunk=None
+) -> pa.Table | None:
     """Read a one-row-group local Parquet table, decoding large simple string columns page-parallel.
 
     The fast path is deliberately narrow: version-1 data pages, flat optional UTF-8 columns, dictionary-encoded
@@ -700,7 +706,14 @@ def read_simple_string_parquet(path: str, workers: int, single_chunk: bool = Fal
                 return max(1, min(2, workers)) if total < 32 << 20 else workers
 
             decode_futures = {
-                index: executor.submit(_decode_fast_column, path, plan, lib, plan_workers(plan))
+                index: executor.submit(
+                    _decode_fast_column,
+                    path,
+                    plan,
+                    lib,
+                    plan_workers(plan),
+                    on_chunk if plan["name"] == text_field else None,
+                )
                 for index, plan in sorted(planned.items())
             }
             decoded = {index: future.result() for index, future in decode_futures.items()}

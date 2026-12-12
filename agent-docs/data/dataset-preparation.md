@@ -279,6 +279,8 @@ The pack normally runs on the `--num_proc` workers too. In a single-rank scratch
 the opt-in Inkling columnar path can encode and pack nonempty raw text in the same worker.
 It requires best-fit-decreasing packing and enough memory for the tokenized groups.
 Inputs with missing or empty text go through rejection filtering before packing.
+For unsplit local Parquet input the loader submits complete groups as it decodes text pages.
+If a page needs row filtering or the loader switches readers, packing restarts on the accepted input.
 For best-fit-decreasing packing, the native encoder can stop at the first complete
 piece reaching the document length limit. It keeps the same token prefix and appends
 EOS only when it fits. The tokenizer configuration selects the EOS for each supported

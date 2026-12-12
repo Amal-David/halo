@@ -62,7 +62,7 @@ def _digest(source, size):
     return xxhash.xxh3_128_hexdigest(memoryview(source.read_buffer(size)))
 
 
-def try_local_parquet(path):
+def try_local_parquet(path, *, text_field=None, on_chunk=None):
     """Return a Dataset for a supported local Parquet file, else None.
 
     Callers opt in by invoking this function. I/O failures after a file is opened
@@ -113,7 +113,7 @@ def try_local_parquet(path):
             return None
         digest = _digest(source, before.st_size)
         workers = min(available_cpu_count(), resolve_map_num_proc(None))
-        table = read_simple_string_parquet(str(source_path), workers)
+        table = read_simple_string_parquet(str(source_path), workers, text_field=text_field, on_chunk=on_chunk)
         if table is None:
             table = parquet.read(use_threads=True)
         if _identity(source_path.stat()) != _identity(before):
