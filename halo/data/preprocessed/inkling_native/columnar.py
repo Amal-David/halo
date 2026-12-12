@@ -18,6 +18,8 @@ import pyarrow as pa
 import pyarrow.compute as pc
 import tokenizers
 from datasets import Dataset
+from datasets import config as datasets_config
+from datasets.arrow_writer import ArrowWriter
 from transformers import AutoTokenizer
 
 from halo.data.pipeline.coordinated_map import PACK_BATCH_ROWS, can_pack_scratch_text
@@ -132,6 +134,37 @@ class ChunkEncoder:
         return output
 
 
+def _assemble_groups(tables, split, fingerprint, output_dir):
+    """Stream ordered groups to the staged train shard while later groups are still encoding."""
+    if output_dir is None:
+        return Dataset(pa.concat_tables(list(tables)), split=split, fingerprint=fingerprint)
+    target = Path(output_dir) / "train"
+    target.mkdir(parents=True, exist_ok=True)
+    shard = "data-00000-of-00001.arrow"
+    parts = []
+    with ArrowWriter(path=str(target / shard)) as writer:
+        for table in tables:
+            writer.write_table(table)
+            parts.append(table)
+        count, _ = writer.finalize()
+    result = Dataset(pa.concat_tables(parts), split=split, fingerprint=fingerprint)
+    if len(result) != count:
+        raise RuntimeError("The staged Arrow shard has an unexpected row count")
+    result.info.write_to_directory(str(target))
+    state = {
+        "_fingerprint": fingerprint,
+        "_format_columns": None,
+        "_format_kwargs": {},
+        "_format_type": None,
+        "_output_all_columns": False,
+        "_split": str(split) if split is not None else None,
+        "_data_files": [{"filename": shard}],
+    }
+    (target / datasets_config.DATASET_STATE_JSON_FILENAME).write_text(json.dumps(state))
+    (target.parent / datasets_config.DATASETDICT_JSON_FILENAME).write_text(json.dumps({"splits": ["train"]}))
+    return result
+
+
 class RawTextTokenizer:
     """Native encoder for raw document baking; other tokenizer operations use the original HF implementation."""
 
@@ -231,7 +264,7 @@ class RawTextTokenizer:
                 if tail:
                     futures.append(pool.submit(self._encode, pa.chunked_array(tail), True))
                 logger.info("Packing %d decoded text groups during Parquet loading", len(futures))
-                return pa.concat_tables([f.result() for f in futures])
+                return (f.result() for f in futures)
 
             self.pending = finish
             try:
@@ -265,7 +298,7 @@ class RawTextTokenizer:
             return None
         return column
 
-    def encode_dataset(self, dataset, workers, *, pack=False):
+    def encode_dataset(self, dataset, workers, *, pack=False, train_output=None):
         col = self.config.text_field
         column = self._eligible_column(dataset, pack)
         if column is None:
@@ -283,7 +316,7 @@ class RawTextTokenizer:
             self.pool.shutdown(wait=True)
         workers = max(1, min(workers, available_cpu_count()))
 
-        table = self.pending(column) if pack and self.pending is not None else None
+        tables = self.pending(column) if pack and self.pending is not None else None
         if pack:
             # The native raw-text encoder emits a zero mask only for null or empty strings.
             # Remove them before fixing the 1,000-row boundaries, retaining whitespace.
@@ -300,16 +333,20 @@ class RawTextTokenizer:
                 for chunk in column.chunks
                 for start in range(0, len(chunk), 512)
             ]
-        if table is None:
-            with ThreadPoolExecutor(max_workers=workers, thread_name_prefix="inkling-text") as pool:
-                table = pa.concat_tables(list(pool.map(lambda batch: self._encode(batch, pack), batches)))
         sig = f"inkling-columnar-1/{dataset._fingerprint}/{MODEL}/{col}/{self.eos_token_id}"
         if pack:
             sig += f"/bfd-v1/{self.config.max_length}/{PACK_BATCH_ROWS}"
+        fingerprint = hashlib.sha256(sig.encode()).hexdigest()[:16]
+        if tables is None:
+            with ThreadPoolExecutor(max_workers=workers, thread_name_prefix="inkling-text") as pool:
+                tables = pool.map(lambda batch: self._encode(batch, pack), batches)
+                result = _assemble_groups(tables, dataset.split, fingerprint, train_output)
+        else:
+            result = _assemble_groups(tables, dataset.split, fingerprint, train_output)
         logger.info(
             "Encoded %d raw documents with the columnar Inkling C encoder on %d CPU workers", len(column), workers
         )
-        return Dataset(table, split=dataset.split, fingerprint=hashlib.sha256(sig.encode()).hexdigest()[:16])
+        return result
 
 
 def try_tokenizer(cfg):

@@ -281,6 +281,9 @@ It requires best-fit-decreasing packing and enough memory for the tokenized grou
 Inputs with missing or empty text go through rejection filtering before packing.
 For unsplit local Parquet input the loader submits complete groups as it decodes text pages.
 If a page needs row filtering or the loader switches readers, packing restarts on the accepted input.
+For a train-only, unsharded bake, the worker results are written in order to a staged
+Arrow stream while later groups are still encoding. The tool verifies the row count
+before publishing the dataset. Other splits and sharding layouts use the usual writer.
 For best-fit-decreasing packing, the native encoder can stop at the first complete
 piece reaching the document length limit. It keeps the same token prefix and appends
 EOS only when it fits. The tokenizer configuration selects the EOS for each supported

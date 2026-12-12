@@ -124,17 +124,20 @@ def _tokenize_splits(
     tokenizer_or_processor: Any,
     config: PreprocessingConfig,
     eos_token_ids: frozenset[int] | None,
-) -> dict[str, Dataset]:
+    train_output: str | None,
+) -> tuple[dict[str, Dataset], bool]:
     tokenize = tokenize_vlm_dataset if config.is_vlm else tokenize_dataset
     tokenized = {}
+    written = False
     for split, split_data in splits.items():
         if split_data is None:
             continue
         if config.pack_sequences and isinstance(tokenizer_or_processor, RawTextTokenizer):
             packed = tokenizer_or_processor.encode_dataset(
-                split_data, resolve_map_num_proc(config.num_proc), pack=True
+                split_data, resolve_map_num_proc(config.num_proc), pack=True, train_output=train_output
             )
             if packed is not None:
+                written = train_output is not None
                 tokenized[split] = packed
                 continue
         rows = tokenize(split_data, tokenizer_or_processor, config, split, eos_token_ids=eos_token_ids)
@@ -151,7 +154,7 @@ def _tokenize_splits(
                 num_proc=workers,
             )
         tokenized[split] = rows
-    return tokenized
+    return tokenized, written
 
 
 def _has_pixel_values(tokenized: dict[str, Dataset], config: PreprocessingConfig) -> bool:
@@ -220,7 +223,8 @@ def preprocess_dataset(
         resolve_label_eos_token_ids(config, tokenizer) if is_chat_bake(config.mode, config.is_vlm) else None
     )
     splits = {"train": train_data, "test": test_data}
-    tokenized = _tokenize_splits(splits, tokenizer_or_processor, config, eos_token_ids)
+    train_output = output_dir if train_data is not None and test_data is None and config.num_shards == 1 else None
+    tokenized, written = _tokenize_splits(splits, tokenizer_or_processor, config, eos_token_ids, train_output)
     metadata = PreprocessedDatasetMetadata(
         model_name=config.model_name_or_path,
         tokenizer_vocab_size=len(tokenizer),
@@ -244,7 +248,9 @@ def preprocess_dataset(
         config=asdict(config),
     )
     result = {**tokenized, "metadata": metadata}
-    if output_dir is not None:
+    if written:
+        write_stamped_sidecar(os.path.join(output_dir, METADATA_FILE), metadata)
+    elif output_dir is not None:
         shard_indices = _write_artifact(tokenized, metadata, config, output_dir)
         if shard_indices is not None:
             result["shard_indices"] = shard_indices

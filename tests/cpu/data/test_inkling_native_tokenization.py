@@ -3,7 +3,7 @@
 from pathlib import Path
 
 import pytest
-from datasets import Dataset
+from datasets import Dataset, load_from_disk
 from huggingface_hub import hf_hub_download
 from huggingface_hub.errors import LocalEntryNotFoundError
 
@@ -69,7 +69,12 @@ def test_empty_rows_are_removed_before_bfd_groups(monkeypatch, tmp_path):
         with tokenizer.pack_while_reading(2) as feed:
             for chunk in cleaned.data.column("text").chunks:
                 feed(chunk)
-            assert tokenizer.encode_dataset(cleaned, 2, pack=True)[:] == reference[:]
+            dest = tmp_path / "staged"
+            materialized = tokenizer.encode_dataset(cleaned, 2, pack=True, train_output=str(dest))
+            loaded = load_from_disk(str(dest))["train"]
+            assert loaded[:] == materialized[:] == reference[:]
+            assert loaded.features == reference.features
+            assert loaded.format == reference.format
         # A declined read can leave jobs in flight for a different source with the same row count.
         with tokenizer.pack_while_reading(2) as feed:
             feed(Dataset.from_dict({"text": ["other"] * len(cleaned)}).data.column("text").chunk(0))
