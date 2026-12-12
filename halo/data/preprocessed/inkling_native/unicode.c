@@ -6,7 +6,8 @@
 
 #include "unicode_table.h"
 
-extern int bpe_piece(void *, const unsigned char *, size_t, uint32_t *, size_t);
+extern int bpe_piece(void *, const unsigned char *, size_t, uint32_t *, size_t,
+                     size_t);
 
 #if defined(__SSE2__)
 #include <emmintrin.h>
@@ -220,7 +221,7 @@ int encode_doc_prefix(void *split, void *bpe, const unsigned char *s, size_t len
         return -2;
     }
     int n = bpe_piece(bpe, s + start, pos - start, out ? out + count : NULL,
-                      cap - count);
+                      cap - count, len - start);
     if (n < 0 || (size_t)n > cap - count || (size_t)n > INT_MAX - count)
       return -1;
     count += (size_t)n;

@@ -245,10 +245,15 @@ static void add(BPE *c, Node *nodes, uint32_t a, Item *heap, size_t *size) {
   push(heap, size,
        (Item){p->rank, a, b, nodes[a].version, nodes[b].version, p->value});
 }
+/* Keep merge scratch space off the direct vocabulary lookup path. */
+static __attribute__((noinline)) int merge_piece(BPE *c, const unsigned char *p,
+                                                 size_t n, uint32_t *out,
+                                                 size_t capacity);
+
 int bpe_piece(void *ptr, const unsigned char *p, size_t n, uint32_t *out,
-              size_t capacity) {
+              size_t capacity, size_t remaining) {
   BPE *c = ptr;
-  if (!c || (!p && n) || (!out && capacity))
+  if (!c || (!p && n) || (!out && capacity) || n > remaining)
     return -1;
   if (!n)
     return 0;
@@ -271,7 +276,15 @@ int bpe_piece(void *ptr, const unsigned char *p, size_t n, uint32_t *out,
     return 1;
   }
   if (n <= 8) {
-    uint64_t key = short_key(p, n);
+    uint64_t key;
+    /* Read a word only when all eight bytes belong to this document. */
+#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+    if (remaining >= sizeof(key)) {
+      memcpy(&key, p, sizeof(key));
+      key &= UINT64_MAX >> (8 * (sizeof(key) - n));
+    } else
+#endif
+      key = short_key(p, n);
     size_t pos = short_slot(c, key, n);
     while (c->short_words[pos].length) {
       if (c->short_words[pos].bytes == key && c->short_words[pos].length == n) {
@@ -295,6 +308,11 @@ int bpe_piece(void *ptr, const unsigned char *p, size_t n, uint32_t *out,
       s = (s + 1) & (c->vcap - 1);
     }
   }
+  return merge_piece(c, p, n, out, capacity);
+}
+
+static int merge_piece(BPE *c, const unsigned char *p, size_t n, uint32_t *out,
+                       size_t capacity) {
   if (n > 65536 || !c->pairs)
     return -2;
   /* Short pieces need at most n - 1 merges. Scanning cached edge ranks avoids
