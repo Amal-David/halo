@@ -1,0 +1,69 @@
+{
+  "sources": [
+    {
+      "package": "scipy",
+      "version": "1.17.1",
+      "file_count": 461,
+      "files_sha256": "293c3cc74fbdae37eec50381da4789e0efb50ac3fa9c10304efb0e7fbd185312"
+    },
+    {
+      "package": "sympy",
+      "version": "1.14.0",
+      "file_count": 512,
+      "files_sha256": "9dad275654b2129377d6761bb20bb802ef7955fdc307d1948629a68c046fc8d3"
+    }
+  ],
+  "rows": 11622,
+  "unique": 11622,
+  "sha256": "3bd91c54e8fe26e87aa48aeb32d5c93f111776162db50ab62e09dd8470c3c007",
+  "results": [
+    {
+      "output_rows": 1790,
+      "output_tokens": 7271811,
+      "content_sha256": "62f81ff63da2c6de68c8c72ab38990e5cd13cedbe3aa973d83e5de98f296ab09",
+      "total_s": 9.361,
+      "output_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "side": "stock",
+      "columnar_dispatched": false
+    },
+    {
+      "output_rows": 1790,
+      "output_tokens": 7271811,
+      "content_sha256": "62f81ff63da2c6de68c8c72ab38990e5cd13cedbe3aa973d83e5de98f296ab09",
+      "total_s": 0.283,
+      "output_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "side": "head",
+      "columnar_dispatched": true
+    },
+    {
+      "output_rows": 1790,
+      "output_tokens": 7271811,
+      "content_sha256": "62f81ff63da2c6de68c8c72ab38990e5cd13cedbe3aa973d83e5de98f296ab09",
+      "total_s": 0.269,
+      "output_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "side": "head",
+      "columnar_dispatched": true
+    },
+    {
+      "output_rows": 1790,
+      "output_tokens": 7271811,
+      "content_sha256": "62f81ff63da2c6de68c8c72ab38990e5cd13cedbe3aa973d83e5de98f296ab09",
+      "total_s": 9.021,
+      "output_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "side": "stock",
+      "columnar_dispatched": false
+    }
+  ]
+}

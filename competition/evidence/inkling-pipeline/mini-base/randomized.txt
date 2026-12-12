@@ -1,0 +1,4 @@
+totals: {'empty': 1, 'edge': 9, 'repeated': 60, 'long': 3, 'special': 180, 'random_ascii': 5000, 'random_unicode': 5000}
+mismatches: {}
+fallbacks: {'empty': 0, 'empty_numpy': 0, 'edge': 0, 'edge_numpy': 0, 'repeated': 5, 'repeated_numpy': 5, 'long': 1, 'long_numpy': 1, 'special': 180, 'special_numpy': 180, 'random_ascii': 0, 'random_ascii_numpy': 0, 'random_unicode': 0, 'random_unicode_numpy': 0}
+normal text native exercised: True

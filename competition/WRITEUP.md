@@ -1,16 +1,16 @@
 # Faster packed training data for Inkling 2
 
-Thinking Machines optimization track (`opt-inkling`), category `data-processing`. Model: `thinkingmachines/Inkling-2-Small`. Inkling 2 Mini shares this tokenizer. Proposed public branch: `opt-inkling-ordered-bake`.
+Thinking Machines optimization track (`opt-inkling`), category `data-processing`. Model: `thinkingmachines/Inkling-2-Small`. Inkling 2 Mini shares this tokenizer. Proposed public branch: `opt-inkling-packed-ranks`.
 
-The offline raw-text bake reads compatible Parquet columns into Arrow and encodes ordered chunks on multiple CPU threads. Each worker encodes and packs an independent group of up to 1,000 documents. Empty and null text are removed before grouping. Sorted remaining capacities locate the tightest fit and queues preserve TRL’s tie order. Other dataset paths retain their original worker selection.
+The offline raw-text bake reads compatible Parquet columns into Arrow and encodes ordered chunks on multiple CPU threads. Each worker encodes and packs an independent group of up to 1,000 documents. Empty and null text are removed before grouping. For short pieces the encoder stores each merge rank with its resulting token ID. Sorted remaining capacities locate the tightest fit and queues preserve TRL’s tie order. On long documents the encoder finishes the piece containing the last retained token, then discards the suffix. It reads EOS from each supported checkpoint’s configuration.
 
-**23.548× full bake throughput** on 100,000 FineWeb-Edu documents in a clean checkout of `c2a90623`, from 3,449.7 to 81,234.8 input rows/s. Median process time fell from 52.5 to 22.2 seconds. All three cold repeats per side passed the input and output checks.
+**23.951× full bake throughput** on 100,000 FineWeb-Edu documents in a clean checkout of `a5fe7265`, from 3,909.3 to 93,633.0 input rows/s. Median process time fell from 44.6 to 19.8 seconds. All three cold repeats per side passed the input and output checks.
 
     HALO_INKLING_COLUMNAR=1 HALO_COLUMNAR_MEMORY_MIB=16384 python scripts/benchmarks/reference/compare.py measure inkling2-small-data-processing-cpu16
 
 ## Platforms used
 
-Modal supplied an H200 host with 16 pinned CPUs and the public Halo 1.3.1 image. Separate fresh-tree measurements downloaded the public inputs and reproduced the same batch digest. [Reference report](evidence/inkling-pipeline/shared-packing/report.txt) · [Clean reproduction](evidence/inkling-pipeline/shared-packing/reproduction.json)
+Modal supplied an H200 host with 16 pinned CPUs and the public Halo 1.3.1 image. Separate fresh-tree measurements downloaded the public inputs and reproduced the same batch digest. [Reference report](evidence/inkling-pipeline/mini-base/ranks/report.txt) · [Clean reproduction](evidence/inkling-pipeline/mini-base/ranks/reproduction.json)
 
 ## Attribution and scope
 
@@ -32,7 +32,7 @@ The previous clean version spent about 2.5 seconds packing in one launch. Keepin
 
 Each row had its own stock comparison. The previous pipeline measured [7.554× from a clean checkout](evidence/inkling-pipeline/final-reproduction/report.txt) and [8.178× during development](evidence/inkling-pipeline/combined/report.txt). The ordered version was selected for its handling of missing and empty text. Those rows previously sent the entire split through the slower route.
 
-## Independent workloads
+## Earlier independent workloads
 
 On a second set of SciPy and SymPy files the ordered version ran 1.62× faster than the previous pipeline, with all 7,271,800 tokens and sequence boundaries preserved. The separate panel with null, empty, whitespace, Unicode and special-token controls ran 9.44× faster and matched all 6,941,568 tokens. Each comparison used two cold runs per side on four CPU workers. These are engineering checks on sample files from the Halo image. [Source versions and timings](evidence/inkling-pipeline/packing-trials/ordered/clean-code.json) · [Mixed panel](evidence/inkling-pipeline/packing-trials/ordered/paired-transfer.json)
 
@@ -44,4 +44,30 @@ In a separate paired comparison, the input-derived fingerprint version ran 2.778
 
 The mixed-input panel includes deliberately empty and null documents. Early filtering avoids a slower fallback on these rows, which explains the larger improvement on this panel. Fully empty splits still use the original rejection path. The measurements cover preprocessing and saving the artifact. They exclude downstream training.
 
-Compiler trials using link-time optimization alone and with loop unrolling took longer on the same encoded workload. The submitted implementation keeps the earlier compiler settings. [Trial timings](evidence/inkling-pipeline/packing-trials/ordered/compiler.json)
+Compiler trials using link-time optimization alone and with loop unrolling took longer on the same encoded workload. This implementation keeps the earlier compiler settings. [Trial timings](evidence/inkling-pipeline/packing-trials/ordered/compiler.json)
+
+## Document limits and Mini Base
+
+The previous clean version measured 23.548×. [Previous result](evidence/inkling-pipeline/shared-packing/report.txt)
+
+The prefix experiment measured 23.999× against stock. A separate CPU-only comparison with the previous pipeline scored 1.000× after the kit’s noise adjustment. [Stock comparison](evidence/inkling-pipeline/mini-base/prefix/report.txt) · [Paired comparison](evidence/inkling-pipeline/mini-base/prefix/paired.json)
+
+With Mini Base, the four-CPU custom bake took 9.361 and 9.021 seconds for stock and 0.283 and 0.269 seconds for this variant. Both sides produced identical token and sequence-length digests. [Transfer](evidence/inkling-pipeline/mini-base/prefix/base-transfer.json)
+
+The ranks experiment measured 23.951× against stock. A separate CPU-only comparison with the previous pipeline scored 1.000× after the kit’s noise adjustment. [Stock comparison](evidence/inkling-pipeline/mini-base/ranks/report.txt) · [Paired comparison](evidence/inkling-pipeline/mini-base/ranks/paired.json)
+
+With Mini Base, the four-CPU custom bake took 11.364 and 11.357 seconds for stock and 0.267 and 0.282 seconds for this variant. Both sides produced identical token and sequence-length digests. [Transfer](evidence/inkling-pipeline/mini-base/ranks/base-transfer.json)
+
+The separate workload uses the tokenizer files from thinkingmachines/Inkling-2-Mini-Base at b733a3f3232b24bf3f8015d80ca16705d972d40a, 973 SciPy and SymPy files, and seven controls. These runs measure raw-text preparation only.
+
+### Transfer at a shorter sequence length
+
+We took the first 1,024 records from the first training shard of each of the German, Hindi and Spanish editions of Wikimedia Wikipedia (20231101, revision b04c8d1ceb2f5cd4588862100d08de323dccfbaa) and added seven controls. On four CPUs with a 1,024-token limit, Halo took 26.16 seconds in one stock run. The prior pipeline took 1.373 and 1.338 seconds. The cutoff alone took 0.422 and 0.412 seconds, and the combined version took 0.403 and 0.383 seconds. Each run produced the same 2,520,105 tokens and sequence lengths. This workload rewards early truncation more than the official 4,096-token row. [Source revisions, controls and results](evidence/inkling-pipeline/mini-base/transfer.json)
+
+### Selection
+
+The two clean 16-CPU comparisons produced similar ratios against their own stock baselines. Both initial three-repeat comparisons with the previous pipeline fell within the reference noise margin. The combined version includes Mini Base support and had the lowest paired time on the shorter multilingual workload. The official row measures Inkling 2 Small's tokenizer, shared by Mini. The Base transfer runs use the Base checkpoint's own end-of-text token and measure preprocessing alone.
+
+### Five-repeat confirmation
+
+On a single H200 host the earlier build (`ae831449`) reached 78,369.9 rows/s and this build (`a5fe7265`) reached 91,575.1 rows/s. Halo scored the difference at 1.168× after noise adjustment. Median process time went from 21.8 to 21.7 seconds. The ten timed launches and two warm-ups produced identical outputs. [Paired results](evidence/inkling-pipeline/mini-base/ranks/five-pairs.json)

@@ -1,0 +1,37 @@
+[
+  {
+    "shard": 0,
+    "summary": "18 passed, 70 warnings in 42.92s",
+    "candidate_only": []
+  },
+  {
+    "shard": 1,
+    "summary": "1 failed, 159 passed, 18 warnings, 76 subtests passed in 64.65s (0:01:04)",
+    "candidate_only": []
+  },
+  {
+    "shard": 2,
+    "summary": "8 failed, 110 passed, 19 warnings, 3006 subtests passed in 112.50s (0:01:52)",
+    "candidate_only": []
+  },
+  {
+    "shard": 3,
+    "summary": "83 passed, 18 warnings, 11 errors, 162 subtests passed in 176.81s (0:02:56)",
+    "candidate_only": []
+  },
+  {
+    "shard": 4,
+    "summary": "2 failed, 202 passed, 24 warnings, 1076 subtests passed in 96.91s (0:01:36)",
+    "candidate_only": []
+  },
+  {
+    "shard": 5,
+    "summary": "9 failed, 95 passed, 4 skipped, 30 warnings, 4 errors, 4 subtests passed in 113.93s (0:01:53)",
+    "candidate_only": []
+  },
+  {
+    "shard": 6,
+    "summary": "6 failed, 107 passed, 19 warnings, 4 errors in 178.11s (0:02:58)",
+    "candidate_only": []
+  }
+]

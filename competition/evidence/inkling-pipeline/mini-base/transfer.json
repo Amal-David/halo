@@ -1,0 +1,96 @@
+{
+  "sources": [
+    "datasets/wikimedia/wikipedia@b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.de/train-00000-of-00020.parquet",
+    "datasets/wikimedia/wikipedia@b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.hi/train-00000-of-00002.parquet",
+    "datasets/wikimedia/wikipedia@b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.es/train-00000-of-00013.parquet"
+  ],
+  "rows": 3079,
+  "unique": 3078,
+  "sha256": "7b22f5905fad5541cafcf67fbcfeaeffd83c24dad1cd68b68c014be46ca3c0f3",
+  "results": [
+    {
+      "output_rows": 2467,
+      "output_tokens": 2520105,
+      "content_sha256": "3d014b24d8bdc562a2f8db56d256b861da7628c81a4b480ec4e750a395529758",
+      "total_s": 26.16,
+      "output_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "side": "base",
+      "columnar_dispatched": false
+    },
+    {
+      "output_rows": 2467,
+      "output_tokens": 2520105,
+      "content_sha256": "3d014b24d8bdc562a2f8db56d256b861da7628c81a4b480ec4e750a395529758",
+      "total_s": 1.373,
+      "output_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "side": "incumbent",
+      "columnar_dispatched": true
+    },
+    {
+      "output_rows": 2467,
+      "output_tokens": 2520105,
+      "content_sha256": "3d014b24d8bdc562a2f8db56d256b861da7628c81a4b480ec4e750a395529758",
+      "total_s": 0.422,
+      "output_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "side": "prefix",
+      "columnar_dispatched": true
+    },
+    {
+      "output_rows": 2467,
+      "output_tokens": 2520105,
+      "content_sha256": "3d014b24d8bdc562a2f8db56d256b861da7628c81a4b480ec4e750a395529758",
+      "total_s": 0.403,
+      "output_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "side": "ranks",
+      "columnar_dispatched": true
+    },
+    {
+      "output_rows": 2467,
+      "output_tokens": 2520105,
+      "content_sha256": "3d014b24d8bdc562a2f8db56d256b861da7628c81a4b480ec4e750a395529758",
+      "total_s": 0.383,
+      "output_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "side": "ranks",
+      "columnar_dispatched": true
+    },
+    {
+      "output_rows": 2467,
+      "output_tokens": 2520105,
+      "content_sha256": "3d014b24d8bdc562a2f8db56d256b861da7628c81a4b480ec4e750a395529758",
+      "total_s": 0.412,
+      "output_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "side": "prefix",
+      "columnar_dispatched": true
+    },
+    {
+      "output_rows": 2467,
+      "output_tokens": 2520105,
+      "content_sha256": "3d014b24d8bdc562a2f8db56d256b861da7628c81a4b480ec4e750a395529758",
+      "total_s": 1.338,
+      "output_columns": [
+        "input_ids",
+        "seq_lengths"
+      ],
+      "side": "incumbent",
+      "columnar_dispatched": true
+    }
+  ]
+}
