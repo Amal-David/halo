@@ -279,6 +279,10 @@ The pack normally runs on the `--num_proc` workers too. In a single-rank scratch
 the opt-in Inkling columnar path can encode and pack nonempty raw text in the same worker.
 It requires best-fit-decreasing packing and enough memory for the tokenized groups.
 Inputs with missing or empty text go through rejection filtering before packing.
+For best-fit-decreasing packing, the native encoder can stop at the first complete
+piece reaching the document length limit. It keeps the same token prefix and appends
+EOS only when it fits. The tokenizer configuration selects the EOS for each supported
+Inkling release, including Mini Base. Added-token rows retain the full fallback path.
 TRL packs each 1000-row batch on its own, so every worker
 packs whole batches and the artifact holds the same rows at any worker count. Packed rows store no
 `attention_mask` (the packing collator builds its own and drops it), so a packed full-sequence text artifact

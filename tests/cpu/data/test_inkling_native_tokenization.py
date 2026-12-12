@@ -58,6 +58,7 @@ def test_empty_rows_are_removed_before_bfd_groups(monkeypatch, tmp_path):
     if tokenizer is None:
         pytest.skip("Requires the pinned Linux tokenizer backend")
     texts = ["line " + str(i) for i in range(1007)]
+    texts[:6] = [" a" * n for n in (62, 63, 64, 65)] + ["中文🙂" * 128, "hello <|endoftext|>" * 80]
     texts[998:1001] = ["", None, " "]
     with scratch_dataset_maps(str(tmp_path / "scratch")):
         source = Dataset.from_dict({"text": texts})

@@ -4,13 +4,13 @@
 
 #include <string.h>
 
-extern int encode_doc(void *, void *, const unsigned char *, size_t, uint32_t *,
-                      size_t);
+extern int encode_doc_prefix(void *, void *, const unsigned char *, size_t,
+                             uint32_t *, size_t, size_t);
 
 int encode_rows(void *split, void *bpe, const uint8_t *data, size_t bytes,
                 const int64_t *offsets, size_t rows, uint32_t eos,
                 uint32_t *out, size_t cap, int32_t *outoffs,
-                uint8_t *fallback) {
+                uint8_t *fallback, size_t limit) {
   if (!split || !bpe || !offsets || !outoffs || (bytes && !data) ||
       (rows && !fallback) || rows > INT64_MAX || bytes > SIZE_MAX - rows ||
       bytes + rows > SIZE_MAX / sizeof(uint32_t) || cap < bytes + rows ||
@@ -44,7 +44,8 @@ int encode_rows(void *split, void *bpe, const uint8_t *data, size_t bytes,
       cursor = marker + 1;
     }
     if (length && !fallback[i]) {
-      int count = encode_doc(split, bpe, begin, length, out + written, length);
+      int count = encode_doc_prefix(split, bpe, begin, length, out + written,
+                                    length, limit);
       if (count < 0)
         fallback[i] = 1;
       else {
@@ -52,7 +53,8 @@ int encode_rows(void *split, void *bpe, const uint8_t *data, size_t bytes,
             (size_t)count >= (size_t)INT32_MAX - written)
           return -1;
         written += (size_t)count;
-        out[written++] = eos;
+        if (!limit || (size_t)count < limit)
+          out[written++] = eos;
       }
     }
     outoffs[i + 1] = (int32_t)written;

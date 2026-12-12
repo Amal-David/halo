@@ -32,6 +32,7 @@ logger = logging.getLogger(__name__)
 HERE = Path(__file__).parent
 MODEL = "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6"
 CONFIG = "bf09342d285139fd37ce10c70878af1d52cb390e9901e10248654293a80ee636"
+MINI_BASE_CONFIG = "6be7fc24fd1262ca149adc1fa8d7c1e34f91c5d74e62ee91d9ce6b56c985c193"
 BINARY = "4b1458a379296762a034d3bc89299c0c35b4eefb0577acca922f481b262c65a1"
 TABLES = "a962b5a0989c82dab51a24767edc2eb5631cdaaadce587e914859c423a34d15a"
 
@@ -91,7 +92,7 @@ class ChunkEncoder:
         lib.split_free.argtypes = [ptr]
         lib.split_pinned.argtypes = []
         lib.split_pinned.restype = ptr
-        lib.encode_rows.argtypes = [ptr, ptr, ptr, sz, ptr, sz, ctypes.c_uint32, ptr, sz, ptr, ptr]
+        lib.encode_rows.argtypes = [ptr, ptr, ptr, sz, ptr, sz, ctypes.c_uint32, ptr, sz, ptr, ptr, sz]
         lib.encode_doc.argtypes = [ptr, ptr, ctypes.c_char_p, sz, ptr, sz]
         self._bpe = lib.bpe_new(address(20), address(pos), address(pos + 4 * (n + 1)), n)
         if not self._bpe:
@@ -196,7 +197,11 @@ class RawTextTokenizer:
             if array.null_count:
                 array = pc.fill_null(array, "")
             encoded = tokenize_native_batch(
-                pa.table({col: array}), text_field=col, eos=self.eos_token_id, context=engine
+                pa.table({col: array}),
+                text_field=col,
+                eos=self.eos_token_id,
+                context=engine,
+                limit=self.config.max_length if pack else 0,
             )
             if pack:
                 return pack_text_batch(encoded.select(["input_ids"]), self.config.max_length)
@@ -248,6 +253,8 @@ def try_tokenizer(cfg):
         return None
     if tokenizers.__version__ != "0.23.3" or file_digest(Path(tokenizers.tokenizers.__file__)) != BINARY:
         return None
-    if file_digest(folder / "tokenizer.json") != MODEL or file_digest(folder / "tokenizer_config.json") != CONFIG:
+    if file_digest(folder / "tokenizer.json") != MODEL:
+        return None
+    if file_digest(folder / "tokenizer_config.json") not in (CONFIG, MINI_BASE_CONFIG):
         return None
     return RawTextTokenizer(cfg, folder, json.loads((folder / "tokenizer_config.json").read_bytes()))

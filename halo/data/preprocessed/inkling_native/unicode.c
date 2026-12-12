@@ -134,8 +134,8 @@ void *split_new(const char *input) {
 
 void split_free(void *split) { free(split); }
 
-int encode_doc(void *split, void *bpe, const unsigned char *s, size_t len,
-               uint32_t *out, size_t cap) {
+int encode_doc_prefix(void *split, void *bpe, const unsigned char *s, size_t len,
+                      uint32_t *out, size_t cap, size_t limit) {
   if (!split || !bpe || (!s && len) || (!out && cap))
     return -1;
   invalid_scalar = 0;
@@ -224,8 +224,16 @@ int encode_doc(void *split, void *bpe, const unsigned char *s, size_t len,
     if (n < 0 || (size_t)n > cap - count || (size_t)n > INT_MAX - count)
       return -1;
     count += (size_t)n;
+    /* A piece's merges depend on the whole piece. Only cut after resolving it. */
+    if (limit && count >= limit)
+      return invalid_scalar ? -2 : (int)limit;
   }
   return invalid_scalar ? -2 : (int)count;
+}
+
+int encode_doc(void *split, void *bpe, const unsigned char *s, size_t len,
+               uint32_t *out, size_t cap) {
+  return encode_doc_prefix(split, bpe, s, len, out, cap, 0);
 }
 
 void *split_pinned(void) { return split_new(pattern); }

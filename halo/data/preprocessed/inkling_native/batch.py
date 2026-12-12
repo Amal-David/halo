@@ -101,6 +101,7 @@ def prepare_native_tokenizer(tokenizer, dataset, config):
                 ctypes.c_size_t,
                 ptr,
                 ptr,
+                ctypes.c_size_t,
             ]
             fn.restype = ctypes.c_int
             _context = native
@@ -124,7 +125,7 @@ def _all_ones():
     return np.frombuffer(bytes([1]) * (1024 * 1024), dtype=np.int8)
 
 
-def tokenize_native_batch(batch, *, text_field, eos, context=None):
+def tokenize_native_batch(batch, *, text_field, eos, context=None, limit=0):
     """Encode Arrow strings; rows with added-token markers retain the HF implementation."""
     context = _context if context is None else context
     column = batch[text_field]
@@ -154,6 +155,7 @@ def tokenize_native_batch(batch, *, text_field, eos, context=None):
         len(ids),
         out.ctypes.data,
         fallback.ctypes.data,
+        limit,
     )
     if status:
         raise RuntimeError(f"Native Inkling tokenization failed: {status}")
