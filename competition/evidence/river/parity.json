@@ -1,0 +1,23 @@
+[
+  {
+    "length": 79,
+    "workers": 1,
+    "docs": 2030,
+    "packed": 268,
+    "sha256": "4f1ba1adab0e1995f462330ed65b46d0ee09d34880d3540879cc50846d4db9bf"
+  },
+  {
+    "length": 257,
+    "workers": 3,
+    "docs": 2030,
+    "packed": 84,
+    "sha256": "784dc745569c824a2fb54cb56c76b051dadb3d9c015facd871eec6e715651749"
+  },
+  {
+    "length": 4096,
+    "workers": 4,
+    "docs": 2030,
+    "packed": 8,
+    "sha256": "1d730f0e0fc1faf27e10815dd84ff2d1ab1b5d176ed0f4c64352cae3079b966a"
+  }
+]

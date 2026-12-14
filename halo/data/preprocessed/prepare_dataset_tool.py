@@ -7,6 +7,7 @@ import logging
 import os
 import shutil
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
 from accelerate import PartialState
@@ -27,6 +28,7 @@ from halo.data.sources.loading import load_dataset_from_source, split_train_test
 from halo.data.sources.paths import EVAL_SPLIT_NAMES, METADATA_FILE, parse_dataset_destination, parse_s3_uri
 from halo.data.sources.s3_client import S3Client
 from halo.data.vlm_render import apply_image_pixel_bounds
+from halo.env import env_flag
 from halo.hardware import available_cpu_count
 from halo.model_loading.tokenizer_setup import adopt_tokenizer_chat_template, resolve_tokenizer, set_run_chat_template
 
@@ -344,8 +346,24 @@ def run_dataset_preparation(args: PrepareDatasetArguments, config: Preprocessing
             staged = stage_local_output(destination, args.overwrite)
         else:
             staged = stage_remote_output(output_type, output_key, scratch, args)
-        tokenizer_or_processor = load_vlm_processor(config) if config.is_vlm else load_tokenizer(config)
-        dataset = load_input_dataset(args)
+        if (
+            config.mode == "text"
+            and config.pack_sequences
+            and not config.is_vlm
+            and env_flag("HALO_FUSED_TEXT_PACK", False)
+            and os.path.isfile(args.input)
+            and args.input.endswith(".parquet")
+            and os.path.isdir(config.model_name_or_path)
+            and not config.trust_remote_code
+        ):
+            # Both local reads are independent. Join before changing the global scratch cache.
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                pending = pool.submit(load_input_dataset, args)
+                tokenizer_or_processor = load_tokenizer(config)
+                dataset = pending.result()
+        else:
+            tokenizer_or_processor = load_vlm_processor(config) if config.is_vlm else load_tokenizer(config)
+            dataset = load_input_dataset(args)
         require_declared_columns(dataset, config, args.input)
         try:
             bake(dataset, tokenizer_or_processor, config, staged, scratch)
