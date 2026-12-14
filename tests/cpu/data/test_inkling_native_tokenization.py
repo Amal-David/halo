@@ -23,6 +23,8 @@ def test_native_map_matches_hf_in_workers(monkeypatch):
     tokenizer = load_cached_tokenizer(model, revision="885d78bfca61a7e9a498e33cfa7ad35850533b8c")
     config = PreprocessingConfig(model_name_or_path=model, mode="text", pack_sequences=True, num_proc=2)
     texts = ["", "simple text", "café 中文 🙂", "<|message_user|> hello", "a" * 1000] * 16
+    # Exercise cache hits and collisions. Equal-length pieces with the same ends share a slot.
+    texts += [" nodeaahead nodeaahead nodebbhead nodeaahead" * 24] * 800
     dataset = Dataset.from_dict({"text": texts})
     if not prepare_native_tokenizer(tokenizer, dataset, config):
         pytest.skip("native path requires the verified Linux tokenizer build")

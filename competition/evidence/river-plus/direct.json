@@ -1,0 +1,166 @@
+{
+  "first": {
+    "launches": [
+      {
+        "side": "stock",
+        "rate": 3625.5528968167646,
+        "seconds": 47.2,
+        "outside_seconds": 106.102987257
+      },
+      {
+        "side": "river",
+        "rate": 123304.56226880394,
+        "seconds": 20.4,
+        "outside_seconds": 24.227529890000014
+      },
+      {
+        "side": "combined",
+        "rate": 107526.8817204301,
+        "seconds": 22.1,
+        "outside_seconds": 25.928853857999997
+      },
+      {
+        "side": "combined",
+        "rate": 126903.55329949239,
+        "seconds": 21.2,
+        "outside_seconds": 25.135498259000002
+      },
+      {
+        "side": "river",
+        "rate": 122399.02080783354,
+        "seconds": 20.2,
+        "outside_seconds": 23.84993348499998
+      },
+      {
+        "side": "river",
+        "rate": 121065.37530266345,
+        "seconds": 19.9,
+        "outside_seconds": 23.440811249000006
+      },
+      {
+        "side": "combined",
+        "rate": 135685.210312076,
+        "seconds": 19.9,
+        "outside_seconds": 23.979018036000014
+      },
+      {
+        "side": "combined",
+        "rate": 132450.33112582783,
+        "seconds": 19.5,
+        "outside_seconds": 23.02744261800001
+      },
+      {
+        "side": "river",
+        "rate": 123152.7093596059,
+        "seconds": 19.8,
+        "outside_seconds": 23.332774717999996
+      }
+    ],
+    "discarded": 1,
+    "n": 4,
+    "wins": 3,
+    "raw_ratio": 1.0562087436666368,
+    "noise_screen": 0.07063743326644611,
+    "original": 122775.86508371972,
+    "candidate": 129676.9422126601,
+    "launch_base": 20.049999999999997,
+    "launch_head": 20.549999999999997
+  },
+  "second": {
+    "launches": [
+      {
+        "side": "combined",
+        "rate": 126903.55329949239,
+        "seconds": 21.0,
+        "outside_seconds": 71.122558567
+      },
+      {
+        "side": "river",
+        "rate": 96525.09652509652,
+        "seconds": 21.5,
+        "outside_seconds": 25.195937748000006
+      },
+      {
+        "side": "river",
+        "rate": 123762.37623762376,
+        "seconds": 21.2,
+        "outside_seconds": 24.910452175999993
+      },
+      {
+        "side": "combined",
+        "rate": 121506.68286755773,
+        "seconds": 21.4,
+        "outside_seconds": 25.101124679999998
+      },
+      {
+        "side": "combined",
+        "rate": 123001.23001230013,
+        "seconds": 21.5,
+        "outside_seconds": 25.21224812700001
+      },
+      {
+        "side": "river",
+        "rate": 118764.84560570071,
+        "seconds": 21.1,
+        "outside_seconds": 24.835098587999994
+      },
+      {
+        "side": "river",
+        "rate": 110987.79134295227,
+        "seconds": 22.1,
+        "outside_seconds": 26.01857998700001
+      },
+      {
+        "side": "combined",
+        "rate": 126422.25031605562,
+        "seconds": 21.6,
+        "outside_seconds": 25.465255671999984
+      },
+      {
+        "side": "combined",
+        "rate": 119047.61904761905,
+        "seconds": 21.7,
+        "outside_seconds": 25.427103852000016
+      },
+      {
+        "side": "river",
+        "rate": 115740.74074074074,
+        "seconds": 21.1,
+        "outside_seconds": 24.77806846300001
+      },
+      {
+        "side": "river",
+        "rate": 118063.7544273908,
+        "seconds": 20.5,
+        "outside_seconds": 24.358096585
+      },
+      {
+        "side": "combined",
+        "rate": 122100.12210012211,
+        "seconds": 21.7,
+        "outside_seconds": 25.497780454000008
+      },
+      {
+        "side": "combined",
+        "rate": 124533.00124533,
+        "seconds": 21.1,
+        "outside_seconds": 24.84133097199998
+      },
+      {
+        "side": "river",
+        "rate": 113122.17194570135,
+        "seconds": 21.4,
+        "outside_seconds": 25.340062617
+      }
+    ],
+    "discarded": 2,
+    "n": 6,
+    "wins": 5,
+    "raw_ratio": 1.0483175352816334,
+    "noise_screen": 0.06421701589919948,
+    "original": 116902.24758406577,
+    "candidate": 122550.67605621112,
+    "launch_base": 21.15,
+    "launch_head": 21.55
+  }
+}

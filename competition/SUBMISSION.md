@@ -1,22 +1,30 @@
-# Faster packed training data for Inkling 2
+# River Plus
 
-Thinking Machines optimization track (`opt-inkling`), category `data-processing`. Model: `thinkingmachines/Inkling-2-Small`. Inkling 2 Mini shares this tokenizer. Proposed public branch: `opt-inkling-river`.
+Track `opt-inkling` · Model `thinkingmachines/Inkling-2-Small` · Category `data-processing` · Branch `opt-inkling-river-plus`
 
-The Parquet reader sends groups of up to 1,000 documents to encoder threads while it decodes the next pages. Workers preserve the original token IDs, document order and packing boundaries. Once the loader validates the input, completed groups stream to a staged Arrow file in order. The tool checks the row count before publication. If filtering changes group boundaries or the loader switches readers, it discards partial work and packs the accepted rows.
+Team lead: @Amal-David
 
-**32.160× full bake throughput** on 100,000 FineWeb-Edu documents in a clean checkout of `0302f0a9`, from 3,557.7 to 114,416.5 input rows/s. Median process time fell from 47.7 to 21.6 seconds. All three cold repeats per side passed the input and output checks.
+## Result
 
-    HALO_INKLING_COLUMNAR=1 HALO_COLUMNAR_MEMORY_MIB=16384 python scripts/benchmarks/reference/compare.py measure inkling2-small-data-processing-cpu16
+On the official `inkling2-small-data-processing-cpu16` row the median rate rose from **3,267.5 to 121,654.5 rows/s**. The kit measured **37.231×** across three cold repeats per side. Median launch-to-exit time fell from 51.2 to 22.8 seconds. All reference checks passed. The speedup applies to preparing packed text. It does not measure model training.
+
+## Method
+
+The loader overlaps Parquet reading with text encoding, packs documents in order and writes completed groups to a staged Arrow stream. A worker can reuse short byte-pair merge results during one batch. Every hit requires equal length and identical bytes. No cache crosses launches or model boundaries.
+
+## Reproduction
+
+```bash
+HALO_INKLING_COLUMNAR=1 HALO_COLUMNAR_MEMORY_MIB=16384 python scripts/benchmarks/reference/compare.py measure inkling2-small-data-processing-cpu16
+```
 
 ## Platforms used
 
-Modal supplied an H200 host with 16 pinned CPUs and the public Halo 1.3.1 image. Separate fresh-tree measurements downloaded the public inputs and reproduced the same batch digest. [Reference report](evidence/inkling-pipeline/streaming/report.txt) · [Clean reproduction](evidence/inkling-pipeline/streaming/reproduction.json)
+Modal hosted the public Halo 1.3.1 image on H200 workers. The benchmark uses 16 pinned CPUs. The [kit report](evidence/river-plus/reference/report.txt) and [raw result](evidence/river-plus/reference/result.json) include the cold-start checks.
 
-## Attribution and scope
+## Credit and scope
 
-The Parquet reader adapts published work by Himanshu748 and Raunak2007. The accompanying notices and manifest identify their revisions. The C encoder uses Thinking Machines' public vocabulary and merge ranks. The measured gain covers preprocessing. The one-point SFT screen showed no step-time gain.
-
-Team lead: @Amal-David
+The reader adapts work by Himanshu748 and Raunak2007 with notices in the source. Inkling supplies the vocabulary and merge ranks. We implemented the batch-local cache independently after reviewing DevMortimer's public approach. We also compared CETRIS and used lxe's method of testing one component at a time. The manifest identifies the sources. No claim of an official leaderboard position is made.
 
 ## Acknowledgment
 

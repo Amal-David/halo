@@ -1,0 +1,80 @@
+{
+  "device": "NVIDIA H200",
+  "halo_trees": {
+    "stock": "661f6259ade0583f35ce19bace035bb2d76062f3",
+    "river": "7f0d04ea8e83959e250d4a41724df18851b5efca",
+    "combined": "88df3560a3153f6bb72a4a6eb06b9cc4f491a82a"
+  },
+  "records": [
+    {
+      "side": "combined",
+      "elapsed": 71.122558567,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "river",
+      "elapsed": 25.195937748000006,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "river",
+      "elapsed": 24.910452175999993,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "combined",
+      "elapsed": 25.101124679999998,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "combined",
+      "elapsed": 25.21224812700001,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "river",
+      "elapsed": 24.835098587999994,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "river",
+      "elapsed": 26.01857998700001,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "combined",
+      "elapsed": 25.465255671999984,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "combined",
+      "elapsed": 25.427103852000016,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "river",
+      "elapsed": 24.77806846300001,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "river",
+      "elapsed": 24.358096585,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "combined",
+      "elapsed": 25.497780454000008,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "combined",
+      "elapsed": 24.84133097199998,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "river",
+      "elapsed": 25.340062617,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    }
+  ]
+}

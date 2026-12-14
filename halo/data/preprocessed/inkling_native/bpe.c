@@ -250,7 +250,23 @@ static __attribute__((noinline)) int merge_piece(BPE *c, const unsigned char *p,
                                                  size_t n, uint32_t *out,
                                                  size_t capacity);
 
-int bpe_piece(void *ptr, const unsigned char *p, size_t n, uint32_t *out,
+/* Scratch belongs to one encode_rows call, never shared between models, jobs or workers. */
+enum { MEMO_SIZE = 8192 };
+typedef struct {
+  unsigned char piece[16];
+  uint32_t ids[4];
+  uint16_t length, count;
+} PieceMemo;
+
+int piece_memo_new(size_t bytes, void **memo) {
+  /* Keep scratch at or below one input byte per byte of text. */
+  if (bytes < MEMO_SIZE * sizeof(PieceMemo))
+    return 0;
+  *memo = calloc(MEMO_SIZE, sizeof(PieceMemo));
+  return *memo ? 0 : -1;
+}
+
+int bpe_piece(void *memo, void *ptr, const unsigned char *p, size_t n, uint32_t *out,
               size_t capacity, size_t remaining) {
   BPE *c = ptr;
   if (!c || (!p && n) || (!out && capacity) || n > remaining)
@@ -308,7 +324,30 @@ int bpe_piece(void *ptr, const unsigned char *p, size_t n, uint32_t *out,
       s = (s + 1) & (c->vcap - 1);
     }
   }
-  return merge_piece(c, p, n, out, capacity);
+  PieceMemo *slot = NULL;
+  if (memo && n >= 4 && n <= sizeof(slot->piece)) {
+    uint32_t first, last;
+    memcpy(&first, p, sizeof(first));
+    memcpy(&last, p + n - sizeof(last), sizeof(last));
+    uint64_t hash = (((uint64_t)last << 32) ^ first ^ (n << 12)) *
+                    UINT64_C(11400714819323198485);
+    slot = (PieceMemo *)memo + (hash >> __builtin_clzll(MEMO_SIZE - 1));
+    /* Equal ends are common. Only a full byte match can reuse a merge. */
+    if (slot->length == n && !memcmp(slot->piece, p, n)) {
+      if (slot->count > capacity)
+        return -1;
+      memcpy(out, slot->ids, slot->count * sizeof(*out));
+      return slot->count;
+    }
+  }
+  int count = merge_piece(c, p, n, out, capacity);
+  if (slot && count > 0 && (size_t)count <= sizeof(slot->ids) / sizeof(*out)) {
+    memcpy(slot->piece, p, n);
+    memcpy(slot->ids, out, (size_t)count * sizeof(*out));
+    slot->count = (uint16_t)count;
+    slot->length = (uint16_t)n;
+  }
+  return count;
 }
 
 static int merge_piece(BPE *c, const unsigned char *p, size_t n, uint32_t *out,

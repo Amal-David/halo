@@ -31,10 +31,10 @@ track: "opt-inkling"
 partner_tracks: ["modal"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Faster packed training data for Inkling 2"
+title: "River Plus · Faster packed training data for Inkling 2"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Overlap Parquet reading with bounded native encoding and ordered packing. Reject partial work if the loaded data or memory budget changes."
+description: "Overlap Parquet decoding, bounded native tokenization, best-fit packing and ordered Arrow output. Reuse exact, previously computed piece merges only within one worker batch."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -59,7 +59,7 @@ run:
   config: "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: 1.2
+  minutes: 1.8
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -72,21 +72,21 @@ result:
   metric: rows per second over the whole pinned text sample, on 16 pinned CPUs
   unit: rows/s
   repeats: 3
-  baseline: 3557.7
-  value: 114416.5
-  seed: null
+  baseline: 3267.5
+  value: 121654.5
   conditions: 'reference row inkling2-small-data-processing-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16 map
     workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 3 interleaved
-    repeats per side, base f46dfdbb0bd1217101ed308fd449485d0602d01e, gain 32.1602 (+3116.02%): the geometric mean of the speedups
+    repeats per side, base f46dfdbb0bd1217101ed308fd449485d0602d01e, gain 37.2311 (+3623.11%): the geometric mean of the speedups
     of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every
     repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the
-    head''s warm-up launch: whole sample 47.7/21.6, 21.8. Seconds the head''s median saves in the clock and from launch to
-    exit: whole sample 27.2/26.1. The head''s warm-up launch in the clock over its measured median: whole sample 1.07. CPU
-    seconds in the clock per pinned CPU and second, the median base/head: whole sample 0.69/0.67 by process tree, -/- by cgroup.'
+    head''s warm-up launch: whole sample 51.2/22.8, 22.7. Seconds the head''s median saves in the clock and from launch to
+    exit: whole sample 29.8/28.4. The head''s warm-up launch in the clock over its measured median: whole sample 1.00. CPU
+    seconds in the clock per pinned CPU and second, the median base/head: whole sample 0.74/0.69 by process tree, -/- by cgroup.'
   points:
   - label: whole sample
-    baseline: 3557.7
-    value: 114416.5
+    baseline: 3267.5
+    value: 121654.5
+  seed: null
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -156,16 +156,16 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: ["Wikimedia Wikipedia 20231101 de/hi/es/it/ko/pt at b04c8d1ceb2f5cd4588862100d08de323dccfbaa", "thinkingmachines/Inkling-2-Mini-Base tokenizer at b733a3f3232b24bf3f8015d80ca16705d972d40a", "TRL 1.14.2 best-fit-decreasing packing semantics", "White Circle Halo 1.3.1", "Hugging Face Datasets and Tokenizers 0.23.3", "Apache Arrow", "Thinking Machines Inkling 2 tokenizer and merge ranks", "Oniguruma Unicode property semantics", "Himanshu748/halo at 18de91a85344bd4046154f2a4745b32491c0d30c and Raunak2007/halo at d2f14adffce3a597940b24aacce6d45dfad14197 (Parquet reader)", "lxe/inference-optimization (component comparison methodology)"]
+builds_on: ["Wikimedia Wikipedia 20231101 de/hi/es/it/ko/pt at b04c8d1ceb2f5cd4588862100d08de323dccfbaa", "thinkingmachines/Inkling-2-Mini-Base tokenizer at b733a3f3232b24bf3f8015d80ca16705d972d40a", "TRL 1.14.2 best-fit-decreasing packing semantics", "White Circle Halo 1.3.1", "Hugging Face Datasets and Tokenizers 0.23.3", "Apache Arrow", "Thinking Machines Inkling 2 tokenizer and merge ranks", "Oniguruma Unicode property semantics", "Himanshu748/halo at 18de91a85344bd4046154f2a4745b32491c0d30c and Raunak2007/halo at d2f14adffce3a597940b24aacce6d45dfad14197 (Parquet reader)", "lxe/inference-optimization (component comparison methodology)", "DevMortimer/halo 173c70e9a9bea4f624339277faf88fb4f9bd3515 (inspiration for bounded caching, implementation independent)", "darbybailey/halo b43d8ee3bdee4a607dc4e54495c82eab879ec136 (pipeline comparison)"]
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/evidence/inkling-pipeline", "competition/evidence/inkling-columnar"]
-agents: [{name: "Codex", model: "gpt-6.3-astra"}, {name: "Codex", model: "gpt-6.2-astra"}, {name: "Codex research scouts", model: "gpt-6.1-terra"}]
-notes: ""           # free form: anything else the judges should know
-limitations: "Judged category proposed: data processing. A short Mini SFT preview was within noise. The wire preparation experiment did not run a serving engine or measure a complete adapter reload."
+artifacts: ["competition/evidence/inkling-pipeline", "competition/evidence/inkling-columnar", "competition/evidence/river-plus"]
+agents: [{"name": "Codex", "model": "gpt-6.3-astra"}, {"name": "Codex", "model": "gpt-6.2-astra"}, {"name": "Codex research scouts", "model": "gpt-6.1-terra"}, {"name": "Codex", "model": "GPT-6"}]
+notes: "Official kit on the pinned base with the candidate applied to the working tree. Measured halo tree 88df3560a3153f6bb72a4a6eb06b9cc4f491a82a. The result file records the applied patch SHA-256. The whole-sample speedup is for data preparation only."
+limitations: "CPU preprocessing on one pinned workload. Smaller direct differences can lie within noise. Independent cold starts show variable process overhead. No claim of a training speedup. The test coverage file lists baseline failures and skipped checks."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

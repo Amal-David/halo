@@ -288,6 +288,9 @@ For best-fit-decreasing packing, the native encoder can stop at the first comple
 piece reaching the document length limit. It keeps the same token prefix and appends
 EOS only when it fits. The tokenizer configuration selects the EOS for each supported
 Inkling release, including Mini Base. Added-token rows retain the full fallback path.
+For text batches of at least 288 KiB, each worker keeps a temporary 288 KiB table of
+completed byte-pair merges. A hit requires the entire piece and length to match. The
+table is freed at the end of that batch and never shared across tokenizers or launches.
 TRL packs each 1000-row batch on its own, so every worker
 packs whole batches and the artifact holds the same rows at any worker count. Packed rows store no
 `attention_mask` (the packing collator builds its own and drops it), so a packed full-sequence text artifact

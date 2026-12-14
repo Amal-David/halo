@@ -5,7 +5,8 @@
 
 #include <string.h>
 
-extern int encode_doc_prefix(void *, void *, const unsigned char *, size_t,
+extern int piece_memo_new(size_t, void **);
+extern int encode_doc_prefix(void *, void *, void *, const unsigned char *, size_t,
                              uint32_t *, size_t, size_t);
 
 int encode_rows(void *split, void *bpe, const uint8_t *data, size_t bytes,
@@ -24,6 +25,9 @@ int encode_rows(void *split, void *bpe, const uint8_t *data, size_t bytes,
   }
   /* Each dataset worker already owns a disjoint batch. Write directly to the
    * final buffer. */
+  void *memo = NULL;
+  if (piece_memo_new(bytes, &memo))
+    return -1;
   size_t written = 0;
   outoffs[0] = 0;
   for (size_t i = 0; i < rows; i++) {
@@ -45,14 +49,16 @@ int encode_rows(void *split, void *bpe, const uint8_t *data, size_t bytes,
       cursor = marker + 1;
     }
     if (length && !fallback[i]) {
-      int count = encode_doc_prefix(split, bpe, begin, length, out + written,
+      int count = encode_doc_prefix(memo, split, bpe, begin, length, out + written,
                                     length, limit);
       if (count < 0)
         fallback[i] = 1;
       else {
         if ((size_t)count > length ||
-            (size_t)count >= (size_t)INT32_MAX - written)
+            (size_t)count >= (size_t)INT32_MAX - written) {
+          free(memo);
           return -1;
+        }
         written += (size_t)count;
         if (!limit || (size_t)count < limit)
           out[written++] = eos;
@@ -60,6 +66,7 @@ int encode_rows(void *split, void *bpe, const uint8_t *data, size_t bytes,
     }
     outoffs[i + 1] = (int32_t)written;
   }
+  free(memo);
   return 0;
 }
 

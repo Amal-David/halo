@@ -1,12 +1,12 @@
 {
   "inkling": {
     "source_sha256": {
-      "bpe.c": "7998810d7b476f3fb1f2ea03455149e07f485a027463352613c465514fee04f0",
-      "unicode.c": "395195c1456f60d697c7c834d7995a90aa19fec62fd50bb01136af48fbbaa180",
-      "parallel.c": "444cdfbd233b7a68b6bbb2679109e86cd709f107d4f6220d069ee89ed1c2f9e3",
+      "bpe.c": "1836840540b972cca47d14179b651748bc6bfe8b9d24310198dd17c2acb248d9",
+      "unicode.c": "71bd150d61e1776c9808138b1c77d5fe5fba43a74e1ee8ec55c0d6e8dedbf8e4",
+      "parallel.c": "c4bb944921a59bbfa0dbcb075220851d9b81f513f327cb98324e2039bd96bc65",
       "unicode_table.h": "18be6acd4d274d5ada3a7eb5c67d307e677ffaf1370b370fd9e5ef5092396d2f"
     },
-    "library_sha256": "f22ee3107ae1ee3a635fcce989211bb82425e2420f030a7cd72453638f18819d",
+    "library_sha256": "eb62e7c60cc0577bc05c0789f109fead1555a6e01c330c74afda3ce34c24b326",
     "command": [
       "cc",
       "-O3",

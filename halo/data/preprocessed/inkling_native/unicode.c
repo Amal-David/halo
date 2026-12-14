@@ -6,7 +6,7 @@
 
 #include "unicode_table.h"
 
-extern int bpe_piece(void *, const unsigned char *, size_t, uint32_t *, size_t,
+extern int bpe_piece(void *, void *, const unsigned char *, size_t, uint32_t *, size_t,
                      size_t);
 
 #if defined(__SSE2__)
@@ -135,7 +135,7 @@ void *split_new(const char *input) {
 
 void split_free(void *split) { free(split); }
 
-int encode_doc_prefix(void *split, void *bpe, const unsigned char *s, size_t len,
+int encode_doc_prefix(void *memo, void *split, void *bpe, const unsigned char *s, size_t len,
                       uint32_t *out, size_t cap, size_t limit) {
   if (!split || !bpe || (!s && len) || (!out && cap))
     return -1;
@@ -220,7 +220,7 @@ int encode_doc_prefix(void *split, void *bpe, const unsigned char *s, size_t len
       } else
         return -2;
     }
-    int n = bpe_piece(bpe, s + start, pos - start, out ? out + count : NULL,
+    int n = bpe_piece(memo, bpe, s + start, pos - start, out ? out + count : NULL,
                       cap - count, len - start);
     if (n < 0 || (size_t)n > cap - count || (size_t)n > INT_MAX - count)
       return -1;
@@ -234,7 +234,7 @@ int encode_doc_prefix(void *split, void *bpe, const unsigned char *s, size_t len
 
 int encode_doc(void *split, void *bpe, const unsigned char *s, size_t len,
                uint32_t *out, size_t cap) {
-  return encode_doc_prefix(split, bpe, s, len, out, cap, 0);
+  return encode_doc_prefix(NULL, split, bpe, s, len, out, cap, 0);
 }
 
 void *split_pinned(void) { return split_new(pattern); }
