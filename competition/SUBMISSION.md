@@ -20,6 +20,8 @@ Run the same command for each snapshot, with the paths described in the README.
 bash scripts/competition/pace/score_model.sh "$MODEL_DIR" "$EVALPLUS_DIR" "$OUTPUT_DIR"
 ```
 
+[Writeup](https://huggingface.co/spaces/amal-david/kestrel-pace-halo) · [Model](https://huggingface.co/amal-david/kestrel-pace) · [Dataset](https://huggingface.co/datasets/amal-david/kestrel-pace-data)
+
 ## Platforms used
 
 Modal supplied one H200 for Halo training, one B200 per evaluation arm, isolated CPU grading and checkpoint storage.

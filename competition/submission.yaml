@@ -156,19 +156,19 @@ optimization:
   dataset_reason: ''
   post: ''
 finetune:
-  checkpoint: ''
+  checkpoint: "amal-david/kestrel-pace"
   recipe: scripts/competition/pace/sft.yaml
   command: bash scripts/competition/pace/train.sh "$V2B_DIR" "$TRAIN_JSONL" "$OUTPUT_DIR"
-  dataset: ''
+  dataset: "https://huggingface.co/datasets/amal-david/kestrel-pace-data"
   dataset_code: scripts/competition/pace/training/pace/prepare.py
   generated_with:
   - 'Modal: ayushchinmay/inkling2-v2b-merged'
   eval_command: bash scripts/competition/pace/score_model.sh "$MODEL_DIR" "$EVALPLUS_DIR" "$OUTPUT_DIR"
   eval_data: scripts/competition/pace/joint.json
-  post: ''
+  post: ""
 partner:
   used: Modal hosted B200 candidate generation and evaluation, H200 training in Halo, CPU verification, and model volumes.
-  url: ''
+  url: "https://huggingface.co/spaces/amal-david/kestrel-pace-halo"
   video: ''
 final_review: false
 trajectories: []
@@ -185,7 +185,7 @@ builds_on:
 - https://github.com/evalplus/evalplus/tree/26d6d00bb1fd0fa37f39c99d5290da67891d1c5e
 - https://huggingface.co/datasets/google-research-datasets/mbpp/tree/4bb6404fdc6cacfda99d4ac4205087b89d32030c
 - https://huggingface.co/datasets/cruxeval-org/cruxeval/tree/b96af0450242eb4da433032b90998f25588a5d0f
-writeup: ''
+writeup: "https://huggingface.co/spaces/amal-david/kestrel-pace-halo"
 artifacts:
 - competition/evidence/pace
 agents:
