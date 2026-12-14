@@ -1,15 +1,17 @@
 {
   "inkling": {
     "source_sha256": {
-      "bpe.c": "1836840540b972cca47d14179b651748bc6bfe8b9d24310198dd17c2acb248d9",
+      "bpe.c": "553556dc46ab4b7ab0bb620de9bba293d54109146f4f6096694b2476c51fae15",
       "unicode.c": "71bd150d61e1776c9808138b1c77d5fe5fba43a74e1ee8ec55c0d6e8dedbf8e4",
       "parallel.c": "c4bb944921a59bbfa0dbcb075220851d9b81f513f327cb98324e2039bd96bc65",
       "unicode_table.h": "18be6acd4d274d5ada3a7eb5c67d307e677ffaf1370b370fd9e5ef5092396d2f"
     },
-    "library_sha256": "eb62e7c60cc0577bc05c0789f109fead1555a6e01c330c74afda3ce34c24b326",
+    "library_sha256": "654773dd67683c9129d25e44b332cedc316ea295c64448c2a8d19a578f9847a4",
     "command": [
       "cc",
       "-O3",
+      "-flto",
+      "-fno-semantic-interposition",
       "-std=c11",
       "-shared",
       "-fPIC",
@@ -23,12 +25,12 @@
   },
   "pages": {
     "source_sha256": {
-      "parquet_pages_native.c": "50b59c2b0ae1e6432071b9eee3331854c0224d6826b7ccb1dfa14758c4e12789"
+      "parquet_pages_native.c": "d386bf7893796f75bbe5a4dd2abcd3bb39455b94e44b93500f6cac2a0721ebe7"
     },
-    "library_sha256": "f617e01dcb526f4f239368254eba19e2bb4f7597d356d8d16b289d6d612c0006",
+    "library_sha256": "1c450eeec793471abec686f52d9bfbda77533eb23ed4b2ede58f88a0f675cd21",
     "command": [
       "cc",
-      "-O1",
+      "-O3",
       "-pthread",
       "-std=c11",
       "-shared",

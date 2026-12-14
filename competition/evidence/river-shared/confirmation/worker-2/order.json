@@ -1,0 +1,117 @@
+{
+  "worker": 2,
+  "device": "NVIDIA H200",
+  "halo_trees": {
+    "stock": "661f6259ade0583f35ce19bace035bb2d76062f3",
+    "river": "88df3560a3153f6bb72a4a6eb06b9cc4f491a82a",
+    "encoder": "c7037e44125c65e0f5a69fd7b8aa6b3af8422ba0",
+    "joint": "e245f12816063b881d83476b20ce2155bc16a417"
+  },
+  "records": [
+    {
+      "side": "joint",
+      "elapsed": 28.790612007,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "river",
+      "elapsed": 23.960279953000004,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "encoder",
+      "elapsed": 25.493207767,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "joint",
+      "elapsed": 34.248823306999995,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "river",
+      "elapsed": 24.730305755000003,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "encoder",
+      "elapsed": 23.562537106999997,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "river",
+      "elapsed": 23.513488567999985,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "joint",
+      "elapsed": 23.736034425000014,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "encoder",
+      "elapsed": 24.08338692199999,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "encoder",
+      "elapsed": 23.566186682999984,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "river",
+      "elapsed": 26.003699751,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "joint",
+      "elapsed": 23.679465653000022,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "joint",
+      "elapsed": 23.245985313999995,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "encoder",
+      "elapsed": 23.567873668999994,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "river",
+      "elapsed": 23.912072337999973,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "river",
+      "elapsed": 23.949220664999984,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "encoder",
+      "elapsed": 23.552879458000007,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "joint",
+      "elapsed": 23.301947514000005,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "encoder",
+      "elapsed": 24.434451475000003,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "joint",
+      "elapsed": 23.565868430000023,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    },
+    {
+      "side": "river",
+      "elapsed": 27.118274016000044,
+      "digest": "ac5b0ba30ea227539f08242a96371ec229753331bfa1a22137aee0d8841361ca"
+    }
+  ]
+}

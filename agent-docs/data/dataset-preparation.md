@@ -290,7 +290,11 @@ EOS only when it fits. The tokenizer configuration selects the EOS for each supp
 Inkling release, including Mini Base. Added-token rows retain the full fallback path.
 For text batches of at least 288 KiB, each worker keeps a temporary 288 KiB table of
 completed byte-pair merges. A hit requires the entire piece and length to match. The
-table is freed at the end of that batch and never shared across tokenizers or launches.
+table is freed when the batch ends. For a single loaded vocabulary, workers can also
+reuse an exact merge of a 4–16 byte piece into at most four token IDs. This second
+table uses 9 MiB per encoder. Entries are immutable after publication and a collision
+with different bytes is a miss. No document or packed output is stored in either table.
+The second table is discarded when the encoder is freed or its merge rules change.
 TRL packs each 1000-row batch on its own, so every worker
 packs whole batches and the artifact holds the same rows at any worker count. Packed rows store no
 `attention_mask` (the packing collator builds its own and drops it), so a packed full-sequence text artifact

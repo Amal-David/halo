@@ -293,6 +293,11 @@ static void *ppq_decode_contig_worker(void *argp) {
 }
 
 static int ppq_run_threads(void *work, int n, int threads, void *(*fn)(void *)) {
+    /* Zero denotes a caller already running on the decompression pool. */
+    if (!threads) {
+        fn(work);
+        return 0;
+    }
     if (threads < 1) threads = 1;
     if (threads > n) threads = n;
     pthread_t *ts = (pthread_t *)malloc((size_t)threads * sizeof(pthread_t));

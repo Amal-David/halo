@@ -109,6 +109,29 @@ def test_empty_rows_are_removed_before_bfd_groups(monkeypatch, tmp_path):
         assert tokenizer.encode_dataset(Dataset.from_dict({"text": ["", None]}), 1, pack=True) is None
 
 
+def test_workers_keep_colliding_merges_distinct(tmp_path, monkeypatch):
+    model = "thinkingmachines/Inkling-2-Small"
+    revision = "885d78bfca61a7e9a498e33cfa7ad35850533b8c"
+    hf = load_cached_tokenizer(model, revision=revision)
+    snapshot = Path(hf_hub_download(model, "tokenizer.json", revision=revision, local_files_only=True)).parent
+    monkeypatch.setenv("HALO_INKLING_COLUMNAR", "1")
+    monkeypatch.setenv("HALO_COLUMNAR_MEMORY_MIB", "512")
+    config = PreprocessingConfig(model_name_or_path=str(snapshot), mode="text", pack_sequences=True, max_length=128)
+    tokenizer = try_tokenizer(config)
+    if tokenizer is None:
+        pytest.skip("Requires the pinned Linux tokenizer backend")
+
+    # First and last four bytes agree. Each group exceeds the local memo threshold.
+    texts = [" nodeaahead" * 36, " nodebbhead" * 36]
+    ids = [hf(text, add_special_tokens=False)["input_ids"] + [hf.eos_token_id] for text in texts]
+    assert ids[0] != ids[1]
+    selection = [(i + i // 1000) % 2 for i in range(4000)]
+    with scratch_dataset_maps(str(tmp_path / "scratch")):
+        expected = coordinated_pack(Dataset.from_dict({"input_ids": [ids[i] for i in selection]}), 128, num_proc=1)
+        actual = tokenizer.encode_dataset(Dataset.from_dict({"text": [texts[i] for i in selection]}), 4, pack=True)
+        assert actual[:] == expected[:]
+
+
 def test_native_rejects_unrecognized_tokenizer():
     tokenizer = word_level_tokenizer()
     config = PreprocessingConfig(model_name_or_path="unused", mode="text", pack_sequences=True)

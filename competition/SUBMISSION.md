@@ -6,11 +6,11 @@ Team lead: @Amal-David
 
 ## Result
 
-On the official `inkling2-small-data-processing-cpu16` row the median rate rose from **3,267.5 to 121,654.5 rows/s**. The kit measured **37.231×** across three cold repeats per side. Median launch-to-exit time fell from 51.2 to 22.8 seconds. All reference checks passed. The speedup applies to preparing packed text. It does not measure model training.
+The reference kit measured **41.545×** on `inkling2-small-data-processing-cpu16`, from **3,597.9 to 149,476.8 rows/s**. Launch-to-exit time fell from 48.4 to 20.5 seconds. All three cold repeats per side passed the reference checks. This measures CPU preparation only.
 
 ## Method
 
-The loader overlaps Parquet reading with text encoding, packs documents in order and writes completed groups to a staged Arrow stream. A worker can reuse short byte-pair merge results during one batch. Every hit requires equal length and identical bytes. No cache crosses launches or model boundaries.
+Each Parquet worker decompresses a group and converts it into Arrow strings. The encoder consumes those groups in file order and shares exact short byte-pair merges within one tokenizer instance. Short entries use a dedicated vocabulary index, avoiding a second insertion in the general table. The packer preserves the original best-fit grouping and tie order and verifies row counts before publishing the dataset.
 
 ## Reproduction
 
@@ -18,15 +18,15 @@ The loader overlaps Parquet reading with text encoding, packs documents in order
 HALO_INKLING_COLUMNAR=1 HALO_COLUMNAR_MEMORY_MIB=16384 python scripts/benchmarks/reference/compare.py measure inkling2-small-data-processing-cpu16
 ```
 
-[Writeup](https://huggingface.co/spaces/amal-david/river-plus-halo)
+[Writeup](https://huggingface.co/spaces/amal-david/river-plus-halo) · [Reference report](evidence/river-shared/official/report.txt) · [Clean replays](evidence/river-shared/clean/order.json)
 
 ## Platforms used
 
-Modal hosted the public Halo 1.3.1 image on H200 workers. The benchmark uses 16 pinned CPUs. The [kit report](evidence/river-plus/reference/report.txt) and [raw result](evidence/river-plus/reference/result.json) include the cold-start checks.
+Modal hosted Halo 1.3.1 on an H200 node. We used 16 pinned CPUs for the benchmark and separate workers to test whether the change held up against the prior build.
 
 ## Credit and scope
 
-The reader adapts work by Himanshu748 and Raunak2007 with notices in the source. Inkling supplies the vocabulary and merge ranks. We implemented the batch-local cache independently after reviewing DevMortimer's public approach. We also compared CETRIS and used lxe's method of testing one component at a time. The manifest identifies the sources. No claim of an official leaderboard position is made.
+The Parquet reader adapts work by Himanshu748 and Raunak2007. We implemented the shared merge lookup after studying DevMortimer’s Hastega. We also compared CETRIS. The manifest lists versions, sources and limitations.
 
 ## Acknowledgment
 

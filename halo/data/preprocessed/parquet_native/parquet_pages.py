@@ -479,7 +479,7 @@ def _decode_native_pages_contiguous(
     rows = [_page_rows(page) for page in plan["pages"]]
     for index, (buffer, row_count) in enumerate(zip(payload_buffers, rows, strict=True)):
         inputs[index] = _InputPage(buffer.address, buffer.size, row_count)
-    handle = lib.ppq_decode_plain_pages_contiguous(inputs, len(inputs), max(1, workers))
+    handle = lib.ppq_decode_plain_pages_contiguous(inputs, len(inputs), workers)
     if not handle:
         return None
     owner = _NativeContiguousOwner(lib, handle)
@@ -497,7 +497,7 @@ def _decode_native_pages(
     rows = [_page_rows(page) for page in plan["pages"]]
     for index, (buffer, row_count) in enumerate(zip(payload_buffers, rows, strict=True)):
         inputs[index] = _InputPage(buffer.address, buffer.size, row_count)
-    handle = lib.ppq_decode_plain_pages(inputs, len(inputs), max(1, workers))
+    handle = lib.ppq_decode_plain_pages(inputs, len(inputs), workers)
     if not handle:
         raise ValueError("native Parquet page decode failed")
     views = lib.ppq_result_views(handle)
@@ -553,44 +553,42 @@ def _decode_fast_column(path: str, plan: dict, lib: ctypes.CDLL, workers: int, o
                 return pa.py_buffer(compressed.tobytes())
             return pa.Codec(codec.name).decompress(compressed, decompressed_size=uncompressed_size)
 
-        group_count = min(workers if on_chunk else 8, len(plan["pages"]))
-        group_rows = sum(_page_rows(page) for page in plan["pages"])
+        group_count = min(2 * workers, len(pages))
+        group_rows = sum(_page_rows(page) for page in pages)
         target = max(1, (group_rows + group_count - 1) // group_count)
         groups = []
-        page_index = 0
-        while page_index < len(plan["pages"]):
-            rows = 0
-            stop = page_index
-            while stop < len(plan["pages"]) and (rows < target or stop == page_index):
-                rows += _page_rows(plan["pages"][stop])
-                stop += 1
-            groups.append((page_index, stop))
-            page_index = stop
+        first = rows = 0
+        for stop, page in enumerate(pages, 1):
+            rows += _page_rows(page)
+            if rows >= target or stop == len(pages):
+                groups.append((first, stop))
+                first, rows = stop, 0
 
-        contiguous = []
-        decompressed = []
-        contiguous_failed = False
+        def decode_group(bounds):
+            first, stop = bounds
+            buffers = [decompress(payload) for payload in payloads[first:stop]]
+            if any(not isinstance(buffer, pa.Buffer) or not buffer.is_cpu for buffer in buffers):
+                raise ValueError("PyArrow codec did not return CPU buffers")
+            group_plan = {**plan, "pages": pages[first:stop]}
+            group = _decode_native_pages_contiguous(group_plan, buffers, lib, 0)
+            if group is None:
+                # A validity bitmap is only needed for the groups with null rows.
+                return _decode_native_pages(group_plan, buffers, lib, 0)
+            return [group]
+
+        chunks = [] if prefix is None else [prefix]
         try:
+            # The codec and both native passes share the same worker. Collect
+            # results in page order so packing groups never depend on completion order.
             with ThreadPoolExecutor(max_workers=workers) as executor:
-                decompressing = iter(executor.map(decompress, payloads))
-                for first, stop in groups:
-                    group_buffers = [next(decompressing) for _ in range(first, stop)]
-                    if any(not isinstance(buffer, pa.Buffer) or not buffer.is_cpu for buffer in group_buffers):
-                        raise ValueError("PyArrow codec did not return CPU buffers")
-                    decompressed.extend(group_buffers)
-                    if contiguous_failed:
-                        continue
-                    group_plan = {**plan, "pages": plan["pages"][first:stop]}
-                    group = _decode_native_pages_contiguous(group_plan, group_buffers, lib, workers)
-                    if group is None:
-                        contiguous = []
-                        contiguous_failed = True
-                        continue
+                decoded = executor.map(decode_group, groups)
+                if on_chunk is not None and prefix is not None:
+                    on_chunk(prefix)
+                for group in decoded:
+                    chunks.extend(group)
                     if on_chunk is not None:
-                        if not contiguous and prefix is not None:
-                            on_chunk(prefix)
-                        on_chunk(group)
-                    contiguous.append(group)
+                        for chunk in group:
+                            on_chunk(chunk)
         finally:
             for compressed, _ in payloads:
                 compressed.release()
@@ -599,13 +597,7 @@ def _decode_fast_column(path: str, plan: dict, lib: ctypes.CDLL, workers: int, o
         mm.close()
         os.close(fd)
 
-    if contiguous:
-        chunks = contiguous if prefix is None else [prefix, *contiguous]
-        return chunks[0] if len(chunks) == 1 else pa.chunked_array(chunks, type=pa.string())
-    chunks = _decode_native_pages(plan, decompressed, lib, workers)
-    if prefix is not None:
-        chunks.insert(0, prefix)
-    return pa.chunked_array(chunks, type=pa.string())
+    return chunks[0] if len(chunks) == 1 else pa.chunked_array(chunks, type=pa.string())
 
 
 def _combine_string_chunks_fast(column: pa.ChunkedArray, workers: int) -> pa.StringArray | None:

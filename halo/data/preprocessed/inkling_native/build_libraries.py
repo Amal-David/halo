@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parent
 def main():
     manifest = {}
     for name, folder, files, flags in [
-        ("inkling", ROOT, ["bpe.c", "unicode.c", "parallel.c"], ["-O3"]),
-        ("pages", ROOT.parent / "parquet_native", ["parquet_pages_native.c"], ["-O1", "-pthread"]),
+        ("inkling", ROOT, ["bpe.c", "unicode.c", "parallel.c"], ["-O3", "-flto", "-fno-semantic-interposition"]),
+        ("pages", ROOT.parent / "parquet_native", ["parquet_pages_native.c"], ["-O3", "-pthread"]),
     ]:
         command = ["cc", *flags, "-std=c11", "-shared", "-fPIC", "-Wl,--build-id=none", *files, "-o", name + ".so"]
         subprocess.run(command, cwd=folder, check=True)

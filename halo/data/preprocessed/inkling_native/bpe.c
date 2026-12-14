@@ -11,11 +11,21 @@ typedef struct {
   uint32_t index;
   int used;
 } Slot;
+enum { SHORT_MAX = 8 };
 typedef struct {
   uint64_t bytes;
   uint32_t id, length;
 } ShortWord;
+/* Exact lexical merges only, scoped to one vocabulary. Occupied slots
+ * become immutable until the encoder is reconfigured or destroyed. */
+enum { LEX_SLOTS = 262144 };
 typedef struct {
+  uint32_t state;
+  unsigned char word[16];
+  uint32_t ids[4];
+} LexSlot;
+typedef struct {
+  LexSlot *lex;
   unsigned char *vocab;
   uint32_t *offsets, *ids;
   size_t count, vcap, pcap;
@@ -82,6 +92,7 @@ void bpe_free(void *ptr) {
   BPE *c = ptr;
   if (!c)
     return;
+  free(c->lex);
   free(c->vocab);
   free(c->offsets);
   free(c->ids);
@@ -94,8 +105,7 @@ void *bpe_new(const unsigned char *vocab, const uint32_t *offsets,
               const uint32_t *ids, size_t count) {
   if (!vocab || !offsets || !ids || count > UINT32_MAX || offsets[0] != 0)
     return NULL;
-  size_t cap = table_size(count);
-  if (!cap || count > SIZE_MAX / sizeof(uint32_t) - 1)
+  if (count > SIZE_MAX / sizeof(uint32_t) - 1)
     return NULL;
   for (size_t i = 0; i < count; ++i)
     if (offsets[i] > offsets[i + 1])
@@ -106,11 +116,19 @@ void *bpe_new(const unsigned char *vocab, const uint32_t *offsets,
   c->vocab = malloc(offsets[count] ? offsets[count] : 1);
   c->offsets = malloc((count + 1) * sizeof(uint32_t));
   c->ids = malloc((count ? count : 1) * sizeof(uint32_t));
+  /* Disjoint vocabularies: the short table also checks duplicates, so
+   * probing the general table for each short token at load time is redundant. */
   size_t short_count = 0;
-  for (size_t i = 0; i < count; i++)
-    if (offsets[i + 1] - offsets[i] <= 8)
-      short_count++;
+  for (size_t i = 0; i < count; ++i) {
+    size_t n = offsets[i + 1] - offsets[i];
+    short_count += n && n <= SHORT_MAX;
+  }
+  size_t cap = table_size(count - short_count);
   c->short_cap = table_size(short_count);
+  if (!cap || !c->short_cap) {
+    bpe_free(c);
+    return NULL;
+  }
   c->short_words = calloc(c->short_cap, sizeof(ShortWord));
   c->vslots = calloc(cap, sizeof(Slot));
   if (!c->vocab || !c->offsets || !c->ids || !c->vslots || !c->short_words) {
@@ -131,12 +149,22 @@ void *bpe_new(const unsigned char *vocab, const uint32_t *offsets,
         p[2] >= '0' && p[2] <= '9' && ids[i] < UINT32_MAX)
       c->digits[100 * (p[0] - '0') + 10 * (p[1] - '0') + p[2] - '0'] =
           ids[i] + 1;
-    if (n && n <= 8) {
+    if (n && n <= SHORT_MAX) {
       uint64_t key = short_key(p, n);
       size_t pos = short_slot(c, key, n);
-      while (c->short_words[pos].length)
+      while (c->short_words[pos].length) {
+        if (c->short_words[pos].bytes == key && c->short_words[pos].length == n) {
+          bpe_free(c);
+          return NULL;
+        }
         pos = (pos + 1) & (c->short_cap - 1);
+      }
       c->short_words[pos] = (ShortWord){key, ids[i], (uint32_t)n};
+      if (n == 1) {
+        c->have_byte[*p] = 1;
+        c->byte_ids[*p] = ids[i];
+      }
+      continue;
     }
     size_t s = hash_bytes(p, n) & (cap - 1);
     while (c->vslots[s].used) {
@@ -149,10 +177,6 @@ void *bpe_new(const unsigned char *vocab, const uint32_t *offsets,
       s = (s + 1) & (cap - 1);
     }
     c->vslots[s] = (Slot){(uint32_t)i, 1};
-    if (n == 1) {
-      c->have_byte[*p] = 1;
-      c->byte_ids[*p] = ids[i];
-    }
   }
   return c;
 }
@@ -177,6 +201,15 @@ int bpe_pairs(void *ptr, const uint32_t *left, const uint32_t *right,
       s = (s + 1) & (cap - 1);
     }
     pairs[s] = (Pair){key, result[i], (uint32_t)i, 1};
+    if (i + 12 < count)
+      __builtin_prefetch(pairs + (hash_pair(((uint64_t)left[i+12] << 32) |
+                                           right[i+12]) & (cap - 1)), 1, 1);
+  }
+  free(c->lex);
+  c->lex = calloc(LEX_SLOTS, sizeof(LexSlot));
+  if (!c->lex) {
+    free(pairs);
+    return -1;
   }
   free(c->pairs);
   c->pairs = pairs;
@@ -193,6 +226,11 @@ int bpe_pairs(void *ptr, const uint32_t *left, const uint32_t *right,
   }
   return 0;
 }
+static void warm_pair(BPE *c, uint32_t a, uint32_t b) {
+  const uint64_t key = ((uint64_t)a << 32) | b;
+  __builtin_prefetch(c->pairs + (hash_pair(key) & (c->pcap - 1)), 0, 1);
+}
+
 static Pair *lookup(BPE *c, uint32_t a, uint32_t b) {
   if (!c->pairs)
     return NULL;
@@ -291,7 +329,7 @@ int bpe_piece(void *memo, void *ptr, const unsigned char *p, size_t n, uint32_t 
     out[0] = direct - 1;
     return 1;
   }
-  if (n <= 8) {
+  if (n <= SHORT_MAX) {
     uint64_t key;
     /* Read a word only when all eight bytes belong to this document. */
 #if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
@@ -325,12 +363,26 @@ int bpe_piece(void *memo, void *ptr, const unsigned char *p, size_t n, uint32_t 
     }
   }
   PieceMemo *slot = NULL;
+  LexSlot *shared = NULL;
   if (memo && n >= 4 && n <= sizeof(slot->piece)) {
     uint32_t first, last;
     memcpy(&first, p, sizeof(first));
     memcpy(&last, p + n - sizeof(last), sizeof(last));
     uint64_t hash = (((uint64_t)last << 32) ^ first ^ (n << 12)) *
                     UINT64_C(11400714819323198485);
+    if (c->lex) {
+      shared = c->lex + (hash >> __builtin_clzll(LEX_SLOTS - 1));
+      uint32_t state = __atomic_load_n(&shared->state, __ATOMIC_ACQUIRE);
+      if ((state >> 8) == n && !memcmp(shared->word, p, n)) {
+        size_t hits = state & 255;
+        if (hits > capacity)
+          return -1;
+        memcpy(out, shared->ids, hits * sizeof(*out));
+        return (int)hits;
+      }
+      if (state)
+        shared = NULL;
+    }
     slot = (PieceMemo *)memo + (hash >> __builtin_clzll(MEMO_SIZE - 1));
     /* Equal ends are common. Only a full byte match can reuse a merge. */
     if (slot->length == n && !memcmp(slot->piece, p, n)) {
@@ -342,6 +394,13 @@ int bpe_piece(void *memo, void *ptr, const unsigned char *p, size_t n, uint32_t 
   }
   int count = merge_piece(c, p, n, out, capacity);
   if (slot && count > 0 && (size_t)count <= sizeof(slot->ids) / sizeof(*out)) {
+    uint32_t empty = 0;
+    if (shared && __atomic_compare_exchange_n(&shared->state, &empty, 1, 0,
+                                               __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+      memcpy(shared->word, p, n);
+      memcpy(shared->ids, out, (size_t)count * sizeof(*out));
+      __atomic_store_n(&shared->state, ((uint32_t)n << 8) | (uint32_t)count, __ATOMIC_RELEASE);
+    }
     memcpy(slot->piece, p, n);
     memcpy(slot->ids, out, (size_t)count * sizeof(*out));
     slot->count = (uint16_t)count;
@@ -381,6 +440,12 @@ static int merge_piece(BPE *c, const unsigned char *p, size_t n, uint32_t *out,
         break;
       ids[best] = (uint32_t)edges[best];
       size_t tail = length - best - 2;
+      /* Only the two edges adjacent to the merge can change. Probe while
+       * the trailing token IDs and their ranks move into place. */
+      if (best)
+        warm_pair(c, ids[best - 1], ids[best]);
+      if (tail)
+        warm_pair(c, ids[best], ids[best + 2]);
       memmove(ids + best + 1, ids + best + 2, tail * sizeof(*ids));
       if (tail > 1)
         memmove(edges + best + 1, edges + best + 2,
