@@ -84,6 +84,16 @@ and last 64 rows raises when every label is `-100`.
 
 `--tokenizer_backend gigatoken`, from the optional extra `halo[gigatoken]`, encodes text to ids with the [gigatoken](https://github.com/marcelroed/gigatoken) Rust encoder, while chat templating and decoding stay on the model's tokenizer (`halo/model_loading/tokenizer_backend.py`). Tokenization ran about 6× faster on UltraChat 200K with Qwen3-0.6B. Token IDs are verified against the HF tokenizer at startup, and any divergence raises. VLM mode swaps the processor's inner tokenizer the same way, but image processing dominates there, so the gain is small. Training takes the same choice through its own `tokenizer_backend` field ([Configuration Reference](../reference/configuration-reference.md#commonscriptarguments)).
 
+For a single-process offline text bake with BFD packing, EOS enabled and a fast HF tokenizer, set
+`HALO_FUSED_TEXT_PACK=1` to encode whole document groups with gigatoken and pack their Arrow buffers
+directly with TRL. For local Parquet and a local tokenizer without remote code, input loading
+overlaps tokenizer setup. This requires the optional gigatoken extra. The default path remains unchanged.
+A startup check compares raw token IDs on a small set of strings. Check output parity on your own
+corpus before using a new tokenizer. The worker count is capped at the available CPU count.
+`HALO_TEXT_PACK_MIB` defaults to 2048. The limit applies to an estimate of 16 times the text column
+size plus 128 bytes per row, per split. Allow additional memory for the tokenizer, worker buffers
+and previously baked splits. Indexed datasets and splits over the estimate use the original path.
+
 With `--train_on_completions_only` the completion-only `labels` are baked into the saved dataset under the span policy the artifact's own runtime collator applies (`mask_batch_to_completion_spans`): marker tokens trained, each turn's terminator bounded by the next marker start and the next turn of another role, and a span restarting after a block the template writes into the model's own turn (Gemma 4's tool reply, [Collators](collators.md#eos-pad-and-the-response-template)).
 
 That is `PADDED_SPAN_POLICY` (no end-of-sequence fallback), and `PACKED_SPAN_POLICY` under `--pack_sequences`, where a turn with no terminator anywhere, and no other role's turn after it, ends at the sequence end. Preprocessed and runtime training therefore see identical loss masks, image tokens included (masked after the span refill on both paths).

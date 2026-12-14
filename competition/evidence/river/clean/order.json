@@ -1,0 +1,16 @@
+{
+  "device": "NVIDIA H200",
+  "halo_tree": "84c1fd90d8820ecd96364cc7487bfadfe7da12af",
+  "records": [
+    {
+      "side": "stock",
+      "elapsed": 48.450111306,
+      "digest": "f2ef44d694490803df0f2054c89b5dff5108257ed218de73d0d93aa102eb688f"
+    },
+    {
+      "side": "candidate",
+      "elapsed": 31.788101419999975,
+      "digest": "f2ef44d694490803df0f2054c89b5dff5108257ed218de73d0d93aa102eb688f"
+    }
+  ]
+}
