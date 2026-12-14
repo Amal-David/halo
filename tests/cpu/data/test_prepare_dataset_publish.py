@@ -18,6 +18,7 @@ from halo import hardware
 from halo.checkpoint import atomic
 from halo.data.pipeline import coordinated_map
 from halo.data.preprocessed import prepare_dataset_tool
+from halo.data.preprocessed.metadata import PreprocessingConfig
 from halo.model_loading import tokenizer_setup
 from scripts.before_training import prepare_dataset
 
@@ -67,9 +68,7 @@ def _stub_main(monkeypatch, tmp_path, output: str, preprocess, overwrite: bool =
         private=False,
         allow_cross_document_linear_attention=False,
     )
-    config = types.SimpleNamespace(
-        pack_sequences=False, is_vlm=False, model_name_or_path="model", max_length=8, num_shards=1
-    )
+    config = PreprocessingConfig(model_name_or_path="model", mode="text", max_length=8)
     monkeypatch.setenv("HF_DATASETS_CACHE", str(tmp_path / "datasets_cache"))
     monkeypatch.setattr(prepare_dataset_tool, "PartialState", lambda: types.SimpleNamespace(num_processes=1))
     monkeypatch.setattr(prepare_dataset, "parse_args", lambda: (args, config))

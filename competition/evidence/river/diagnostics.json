@@ -1,0 +1,54 @@
+{
+  "description": "Separate CPU development runs, excluded from the reference score. v1 used Python strings. v2 used Arrow and concurrent input. Timings exclude imports.",
+  "columns": [
+    "version",
+    "packed_rows",
+    "seconds",
+    "max_rss_KiB",
+    "saved_train_directory_content_sha256"
+  ],
+  "samples": [
+    [
+      "v1",
+      21652,
+      8.733282116000005,
+      7415464,
+      "dc1821adc48800f0be47b21d2bb71ca2d16b6dc49c6b94785b2c67f9b8ba8eb7"
+    ],
+    [
+      "v2",
+      21652,
+      5.718102264999999,
+      7107200,
+      "dc1821adc48800f0be47b21d2bb71ca2d16b6dc49c6b94785b2c67f9b8ba8eb7"
+    ],
+    [
+      "v2",
+      21652,
+      14.468690572,
+      7099592,
+      "dc1821adc48800f0be47b21d2bb71ca2d16b6dc49c6b94785b2c67f9b8ba8eb7"
+    ],
+    [
+      "v1",
+      21652,
+      6.974842585999994,
+      7372592,
+      "dc1821adc48800f0be47b21d2bb71ca2d16b6dc49c6b94785b2c67f9b8ba8eb7"
+    ],
+    [
+      "v1",
+      21652,
+      7.445039022000003,
+      7384628,
+      "dc1821adc48800f0be47b21d2bb71ca2d16b6dc49c6b94785b2c67f9b8ba8eb7"
+    ],
+    [
+      "v2",
+      21652,
+      5.796047804000011,
+      7085208,
+      "dc1821adc48800f0be47b21d2bb71ca2d16b6dc49c6b94785b2c67f9b8ba8eb7"
+    ]
+  ]
+}

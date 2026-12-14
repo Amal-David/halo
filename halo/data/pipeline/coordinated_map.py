@@ -12,6 +12,7 @@ import shutil
 import types
 import uuid
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 import datasets
@@ -39,12 +40,12 @@ from halo.data.pipeline.map_column_types import (
 )
 from halo.data.pipeline.rejected_rows import dataset_total_size, is_valid_example, report_rejected_rows
 from halo.data.sources.dataset_cache import publish_cached_download
-from halo.env import env_int
+from halo.env import env_flag, env_int
 from halo.hardware import available_cpu_count
 from halo.runtime.collectives import broadcast_from_rank0
 from halo.runtime.consensus import store_join_recorded_failure
 from halo.runtime.filesystem import fs_aware_makedirs, is_fs_load_rank
-from halo.runtime.ranks import get_global_rank, get_local_world_size, is_local_main_process
+from halo.runtime.ranks import get_global_rank, get_global_world_size, get_local_world_size, is_local_main_process
 
 logger = logging.getLogger(__name__)
 
@@ -518,6 +519,93 @@ def coordinated_map_and_filter(
 
     report_rejected_rows(original_size, dataset_total_size(filtered), f"processing (checked via {filter_field})")
     return filtered
+
+
+def _pack_token_buffer(ids, offsets, eos, length):
+    """Append one EOS per document in a flat Arrow array before applying TRL's existing BFD policy."""
+    sizes = np.asarray(offsets, dtype=np.int64)
+    if sizes[0] != 0 or sizes[-1] != len(ids) or np.any(np.diff(sizes) < 0):
+        raise ValueError("Invalid raw token offsets")
+    ends = sizes + np.arange(len(sizes))
+    if ends[-1] > np.iinfo(np.int32).max:
+        raise OverflowError("Packed group exceeds Arrow list capacity")
+    values = np.empty(ends[-1], dtype=np.int32)
+    content = np.ones(len(values), dtype=bool)
+    content[ends[1:] - 1] = False
+    values[content] = ids
+    values[ends[1:] - 1] = eos
+    batches = pa.ListArray.from_arrays(ends.astype(np.int32), values)
+    return _TRL_PACKERS["bfd"](pa.table({"input_ids": batches}), length)
+
+
+def pack_text_in_memory(dataset, tokenizer, config):
+    """Opt-in standalone text bake. Use the original coordinated path for any unsupported layout."""
+    if not (
+        _scratch_cache_dir is not None
+        and env_flag("HALO_FUSED_TEXT_PACK", False)
+        and get_global_world_size() == 1
+        and config.mode == "text"
+        and config.pack_sequences
+        and config.packing_strategy == "bfd"
+        and config.append_eos
+        and config.tokenizer_backend == "hf"
+        and not config.train_on_completions_only
+        and not config.reasoning_effort_field
+        and not config.is_vlm
+        and getattr(tokenizer, "is_fast", False)
+        and tokenizer.eos_token_id is not None
+        and not getattr(tokenizer, "split_special_tokens", False)
+        and dataset.format["type"] is None
+        and dataset.format["columns"] == dataset.column_names
+        and getattr(dataset, "_indices", None) is None
+        and config.text_field in dataset.column_names
+    ):
+        return None
+    column = dataset.data.column(config.text_field)
+    if not (pa.types.is_string(column.type) or pa.types.is_large_string(column.type)):
+        return None
+    # A full output column remains resident. Large datasets go through the disk-backed map.
+    if column.nbytes * 16 + 128 * len(column) > env_int("HALO_TEXT_PACK_MIB", 2048) * 1024**2:
+        return None
+    if column.null_count or pc.min(pc.binary_length(column)).as_py() == 0:
+        column = pc.filter(column, pc.greater(pc.binary_length(column), 0))
+    if not len(column):
+        return None
+    import awkward as ak  # noqa: PLC0415 — optional native tokenizer
+    import gigatoken  # noqa: PLC0415 — optional native tokenizer
+
+    encoder = gigatoken.Tokenizer(tokenizer)
+    probes = [
+        "Hello,",
+        "hello 123.45\n",
+        "Γειά नमस्ते 中文 🙂",
+        "a\t b",
+        "a\u0301",
+        "  ",
+        *tokenizer.all_special_tokens[:12],
+    ]
+    reference = [tokenizer(text, add_special_tokens=False, truncation=False)["input_ids"] for text in probes]
+    if encoder.encode_batch_list(probes, parallel=False) != reference:
+        logger.warning("Native encoder differs on tokenizer probes. Using the original text pipeline.")
+        return None
+    eos = tokenizer.eos_token_id
+
+    def group(start):
+        batch = column.slice(start, _PACK_BATCH_ROWS)
+        documents = ak.from_arrow(pc.cast(batch, pa.large_string()))
+        layout = encoder.encode_batch(documents, parallel=False).layout
+        ids = np.asarray(layout.content.data)
+        if len(layout) != len(documents) or ids.dtype != np.uint32:
+            raise ValueError("Native encoder changed its row layout")
+        return _pack_token_buffer(ids, layout.offsets.data, eos, config.max_length)
+
+    starts = range(0, len(column), _PACK_BATCH_ROWS)
+    workers = min(resolve_map_num_proc(config.num_proc), available_cpu_count(), len(starts))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        tables = list(pool.map(group, starts))
+    report_rejected_rows(len(dataset), len(column), "raw text packing")
+    logger.info("Packed %d documents in %d ordered Arrow groups with %d workers", len(column), len(tables), workers)
+    return Dataset(pa.concat_tables(tables), split=dataset.split)
 
 
 def _pack_batches(batch_starts: pa.Table, rows: Dataset, seq_length: int, strategy: str) -> pa.Table:

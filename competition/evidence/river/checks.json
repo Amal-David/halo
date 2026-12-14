@@ -1,0 +1,141 @@
+[
+  {
+    "suite": "conventions",
+    "shard": 0,
+    "summary": "1 failed, 159 passed, 18 warnings, 74 subtests passed in 59.13s",
+    "failed_on_both": [
+      "tests/cpu/conventions/test_host_peak_rss.py::test_the_peak_follows_an_allocation_and_restarts_on_a_reset"
+    ]
+  },
+  {
+    "suite": "conventions",
+    "shard": 1,
+    "summary": "8 failed, 110 passed, 19 warnings, 2977 subtests passed in 107.57s (0:01:47)",
+    "failed_on_both": [
+      "tests/cpu/conventions/test_gloo_harness.py::test_a_rank_held_writing_its_stderr_still_reports_its_stacks",
+      "tests/cpu/conventions/test_gloo_harness.py::test_a_rank_whose_main_thread_waits_on_the_host_still_reports_its_stacks",
+      "tests/cpu/conventions/test_gloo_harness.py::test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them[caller_export-one_rank]",
+      "tests/cpu/conventions/test_gloo_harness.py::test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them[caller_export-two_ranks]",
+      "tests/cpu/conventions/test_gloo_harness.py::test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them[torchrun_default-one_rank]",
+      "tests/cpu/conventions/test_gloo_harness.py::test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them[torchrun_default-two_ranks]",
+      "tests/cpu/conventions/test_gloo_harness.py::test_ranks_waiting_on_a_peer_that_polls_without_end_are_killed_at_the_stall_bound",
+      "tests/cpu/conventions/test_gloo_harness.py::test_the_store_outlives_the_first_rank_to_exit"
+    ]
+  },
+  {
+    "suite": "conventions",
+    "shard": 3,
+    "summary": "4 failed, 200 passed, 20 warnings, 1065 subtests passed in 111.39s (0:01:51)",
+    "failed_on_both": [
+      "tests/cpu/conventions/test_ep_grad_scoring.py::test_routing_can_be_pinned_reads_the_router_contract[bailing_moe-False]",
+      "tests/cpu/conventions/test_ep_grad_scoring.py::test_routing_pinned_on_its_own_picks_changes_nothing[gpt_oss]",
+      "tests/cpu/conventions/test_first_step_checks.py::test_routing_dependent_params_are_each_roster_familys_routers_and_routed_experts[bailing_moe]",
+      "tests/cpu/conventions/test_first_step_checks.py::test_the_recorder_catches_a_backward_through_an_in_place_collective"
+    ]
+  },
+  {
+    "suite": "conventions",
+    "shard": 4,
+    "summary": "15 failed, 89 passed, 4 skipped, 24 warnings, 4 errors, 4 subtests passed in 117.02s (0:01:57)",
+    "failed_on_both": [
+      "tests/cpu/conventions/test_group_max_abs_diff.py::test_group_max_abs_diff_reads_identity_difference_and_nan",
+      "tests/cpu/conventions/test_offline_grpo_oracles.py::test_a_scan_that_raises_on_rank_zero_raises_on_every_rank",
+      "tests/cpu/conventions/test_offline_grpo_oracles.py::test_every_rank_collates_rank_zeros_kl_rows",
+      "tests/cpu/conventions/test_offline_grpo_oracles.py::test_kl_rows_of_a_tied_moe_clear_on_the_doubled_head_the_check_compares",
+      "tests/cpu/conventions/test_port_allocation.py::test_a_listening_port_is_never_handed_out",
+      "tests/cpu/conventions/test_port_allocation.py::test_a_port_in_time_wait_is_never_handed_out",
+      "tests/cpu/conventions/test_port_allocation.py::test_concurrent_xdist_workers_never_share_a_port",
+      "tests/cpu/conventions/test_port_allocation.py::test_ports_lie_below_the_ephemeral_range",
+      "tests/cpu/conventions/test_port_allocation.py::test_sessions_that_share_a_pid_draw_apart",
+      "tests/cpu/conventions/test_tiny_family_roster.py::test_a_tiny_checkpoint_reloads_under_its_family_spec[bailing_moe]",
+      "tests/cpu/conventions/test_tiny_family_roster.py::test_a_tiny_checkpoint_reloads_under_its_family_spec[bailing_moe_linear]",
+      "tests/cpu/conventions/test_tiny_family_roster.py::test_ring_is_refused_for_its_own_linear_attention_class",
+      "tests/cpu/conventions/test_tiny_family_roster.py::test_the_cp_roster_reaches_every_ulysses_wrapper",
+      "tests/cpu/conventions/test_tiny_family_roster.py::test_the_precompute_resume_rows_cover_every_family",
+      "tests/cpu/conventions/test_tiny_family_roster.py::test_the_tp_reference_rows_run_every_tp_planned_moe_family_alone_and_beside_ep",
+      "tests/cpu/conventions/test_weight_update_checks.py::test_a_healthy_run_steps_every_tensor_and_moves_the_movable_ones",
+      "tests/cpu/conventions/test_weight_update_checks.py::test_a_zero_learning_rate_fails_the_movable_tensors",
+      "tests/cpu/conventions/test_weight_update_checks.py::test_norms_the_optimizer_never_steps_fail[no_decay_group_unstepped]",
+      "tests/cpu/conventions/test_weight_update_checks.py::test_norms_the_optimizer_never_steps_fail[norm_gradients_dropped]"
+    ]
+  },
+  {
+    "suite": "conventions",
+    "shard": 2,
+    "summary": "83 passed, 18 warnings, 11 errors, 162 subtests passed in 166.06s (0:02:46)",
+    "failed_on_both": [
+      "tests/cpu/conventions/test_first_step_capture.py::test_a_hand_sliced_parameter_is_gathered_over_the_tp_group",
+      "tests/cpu/conventions/test_first_step_capture.py::test_a_parameter_left_out_of_the_capture_fails_dense_coverage[gpt_oss]",
+      "tests/cpu/conventions/test_first_step_capture.py::test_a_parameter_left_out_of_the_capture_fails_dense_coverage[qwen3_moe]",
+      "tests/cpu/conventions/test_first_step_capture.py::test_a_parameter_without_its_gradient_raises[gpt_oss]",
+      "tests/cpu/conventions/test_first_step_capture.py::test_a_parameter_without_its_gradient_raises[qwen3_moe]",
+      "tests/cpu/conventions/test_first_step_capture.py::test_every_dense_parameter_is_captured_whole_and_no_plain_routed_one[gpt_oss]",
+      "tests/cpu/conventions/test_first_step_capture.py::test_every_dense_parameter_is_captured_whole_and_no_plain_routed_one[qwen3_moe]",
+      "tests/cpu/conventions/test_first_step_capture.py::test_the_captured_gradient_is_the_references[gpt_oss]",
+      "tests/cpu/conventions/test_first_step_capture.py::test_the_captured_gradient_is_the_references[qwen3_moe]",
+      "tests/cpu/conventions/test_first_step_capture.py::test_the_layout_holds_plain_replicas_and_plain_routed_params[gpt_oss]",
+      "tests/cpu/conventions/test_first_step_capture.py::test_the_layout_holds_plain_replicas_and_plain_routed_params[qwen3_moe]"
+    ]
+  },
+  {
+    "suite": "conventions",
+    "shard": 5,
+    "summary": "7 failed, 106 passed, 18 warnings, 4 errors in 182.35s (0:03:02)",
+    "failed_on_both": [
+      "tests/cpu/conventions/test_harness_family_rosters.py::test_a_family_one_tree_lacks_never_reaches_its_families[cp_equivalence-checkout]",
+      "tests/cpu/conventions/test_harness_family_rosters.py::test_a_family_one_tree_lacks_never_reaches_its_families[cp_equivalence-head]",
+      "tests/cpu/conventions/test_pp_family_roster.py::test_every_validated_pp_moe_family_has_a_row_with_its_experts_distributed",
+      "tests/cpu/conventions/test_routed_first_step.py::test_a_dropped_expert_tp_reduce_fails_the_outputs_a_clear_factor_past",
+      "tests/cpu/conventions/test_routed_first_step.py::test_a_halved_combine_fails_the_outputs_and_the_gradients_a_clear_factor_past[ep1]",
+      "tests/cpu/conventions/test_routed_first_step.py::test_a_halved_combine_fails_the_outputs_and_the_gradients_a_clear_factor_past[etp2]",
+      "tests/cpu/conventions/test_routed_first_step.py::test_a_step_with_nothing_recorded_or_pinned_fails_by_name",
+      "tests/cpu/conventions/test_routed_first_step.py::test_a_token_naming_one_expert_twice_fails_by_name",
+      "tests/cpu/conventions/test_routed_first_step.py::test_an_uncompared_router_or_an_expert_zero_on_one_side_fails",
+      "tests/cpu/conventions/test_routed_first_step.py::test_the_clean_path_passes_every_routed_check_a_clear_factor_inside[ep1]",
+      "tests/cpu/conventions/test_routed_first_step.py::test_the_clean_path_passes_every_routed_check_a_clear_factor_inside[etp2]"
+    ]
+  },
+  {
+    "suite": "tests/cpu/data/test_fused_text_pack.py",
+    "summary": "1 passed, 17 warnings in 28.07s",
+    "failed_on_both": []
+  },
+  {
+    "suite": "tests/cpu/data/test_pack_dataset_coordinated.py",
+    "summary": "14 passed, 57 warnings in 36.58s",
+    "failed_on_both": []
+  },
+  {
+    "suite": "tests/cpu/data/test_prepare_baked_splits.py",
+    "summary": "8 passed, 18 warnings in 272.34s (0:04:32)",
+    "failed_on_both": []
+  },
+  {
+    "suite": "tests/cpu/data/test_prepare_dataset_publish.py",
+    "summary": "22 passed, 18 warnings in 32.55s",
+    "failed_on_both": []
+  },
+  {
+    "suite": "tests/cpu/data/test_prepare_unsharded_default.py",
+    "summary": "5 passed, 18 warnings in 487.41s (0:08:07)",
+    "failed_on_both": []
+  },
+  {
+    "suite": "tests/cpu/data/test_coordinated_op_not_main_first.py",
+    "summary": "2 failed, 3 passed, 3 warnings in 30.47s",
+    "failed_on_both": [
+      "tests/cpu/data/test_coordinated_op_not_main_first.py::test_main_first_wrapper_diverges_the_collective_sequence",
+      "tests/cpu/data/test_coordinated_op_not_main_first.py::test_unwrapped_coordinated_map_completes_on_every_rank"
+    ]
+  },
+  {
+    "suite": "tests/cpu/data/test_coordinated_operation_failure.py",
+    "summary": "4 failed, 3 passed, 18 warnings in 33.24s",
+    "failed_on_both": [
+      "tests/cpu/data/test_coordinated_operation_failure.py::test_base_exception_in_the_operation_still_aborts_the_peer",
+      "tests/cpu/data/test_coordinated_operation_failure.py::test_main_rank_failure_aborts_every_rank_with_the_cause",
+      "tests/cpu/data/test_coordinated_operation_failure.py::test_non_main_rank_failure_also_aborts_every_rank",
+      "tests/cpu/data/test_coordinated_operation_failure.py::test_writer_map_may_outlive_the_process_group_timeout"
+    ]
+  }
+]
