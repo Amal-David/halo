@@ -1,0 +1,10 @@
+{
+  "python_numpy_psutil": "3.14.10 (main, Oct 26 2026, 15:29:55) [GCC 13.3.0] 2.4.6 7.2.2",
+  "different_results": 0,
+  "mean": 71.75863031353589,
+  "image": "vllm/vllm-openai@sha256:c2dc759f5984f69c1e2418c6af7c26eb756f5ed2a8934c768ae1253645d1449e",
+  "checker_source_revision": "26d6d00bb1fd0fa37f39c99d5290da67891d1c5e",
+  "answers_sha256": "4d300e9ae77cfe222fa5ed5d694e332075f7ccea6175f61954746acfd8b2f695",
+  "scope": "Pace only. Regrade all three stored samples using the scorer and the pinned public vLLM image, network disabled. No GPU generation in this check.",
+  "graded_attempts": 4365
+}

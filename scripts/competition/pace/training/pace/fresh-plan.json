@@ -1,0 +1,13 @@
+{
+  "validation_removed": {
+    "name_or_gram": 11,
+    "shape": 6,
+    "near_request": 11
+  },
+  "reference_results": {
+    "pass": 86
+  },
+  "fresh_tasks": 86,
+  "source_sha": "3f0ec060987432d99fe8fb409d31e6c67445b208a01741c5583517c80a10fe80",
+  "prompt_sha": "e8c16fa878fa009b5e1326b6969aa72d7f78a31ce0d50cc26dd1aa37bf6f66d4"
+}

@@ -1,0 +1,290 @@
+[
+  {
+    "id": "beacons/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named beacons(xs). xs is a sequence of strings naming beacons. Return a dict mapping each observed name to its count. Count every observation, even consecutive repetitions. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "runs_by_gap/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named runs_by_gap(xs). Group the integers xs consecutively in input order. Start with a group for the first number, or return [] if empty. Return a list of lists. Append to the latest group when within 3 inclusive of its first value, otherwise start a new group. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "meters/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named meters(xs). xs contains (meter, reading) pairs with integer readings. A zero resets that meter to zero. Return a dict containing every seen meter, with each meter initially zero. Every nonzero reading adds to that meter. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "recent_stops/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named recent_stops(xs). Read station names from xs left to right. Keep a line of at most three distinct names. Append new ones, evicting the first if full. Return the line as a list from front to back. Move a name already present to the back. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "active_shelves/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named active_shelves(xs). Read xs as (shelf, quantity) pairs. A nonzero quantity activates the shelf and updates its order. Return a list of the active shelf names ordered by their last nonzero record, earliest first. Ignore zero records entirely. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "pending_tickets/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named pending_tickets(xs). xs contains integers. Positive values are appended to the waiting list, including duplicates. Zero clears it. Each negative number removes one ticket if present. Return the remaining values in insertion order. Each removal takes the newest ticket. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "runs_by_gap/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named runs_by_gap(xs). Group the integers xs consecutively in input order. Start with a group for the first number, or return [] if empty. Return a list of lists. Append to the latest group when within 3 inclusive of its last value, otherwise start a new group. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "meters/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named meters(xs). xs contains (meter, reading) pairs with integer readings. A zero resets that meter to zero. Return a dict containing every seen meter, with each meter initially zero. Every nonzero reading replaces that meter's value. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "scratchpad/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named scratchpad(xs). An initially empty list receives each integer from xs by appending it. The string 'undo' moves the last value to a stack. The string 'redo' restores the top of that stack to the list. Empty operations do nothing. Return the list. Appending a new integer clears the redo stack. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "active_shelves/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named active_shelves(xs). Read xs as (shelf, quantity) pairs. A nonzero quantity activates the shelf and updates its order. Return a list of the active shelf names ordered by their last nonzero record, earliest first. A zero record deactivates the shelf until its next nonzero record. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "moving_load/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named moving_load(xs). Compute trailing sums for a three-position window ending at each successive integer in xs. Return a list in input order. Include partial windows at the start. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "loudest/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named loudest(xs). xs contains pairs (channel, signed integer). Return a dict giving the original signed reading with the largest absolute value for each channel seen. Break ties in favor of the latest reading. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "podium/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named podium(xs). xs contains pairs (name, integer score). Return a list of distinct names ordered by descending selected score, breaking ties alphabetically ascending. Select the first score for each name. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "parcel_round/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named parcel_round(xs). Assign nonzero integer parcel codes from xs to bins 0,1,2 cyclically starting at 0. Output a list of (code, bin) tuples in arrival order. Never output a zero parcel. A zero leaves the next bin unchanged. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "loudest/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named loudest(xs). xs contains pairs (channel, signed integer). Return a dict giving the original signed reading with the largest absolute value for each channel seen. Break ties in favor of the earliest reading. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "moving_load/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named moving_load(xs). Compute trailing sums for a three-position window ending at each successive integer in xs. Return a list in input order. Only include windows with all three positions. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "stock_levels/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named stock_levels(xs). xs contains pairs (item, signed change). Every balance starts at zero. Return a dict for all items seen including zeros. Sum all changes per item and clamp each final negative balance to zero only at the end. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "fit_cart/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named fit_cart(xs). xs contains nonnegative prices. Scan from the start, accepting items while their cumulative cost stays at or below ten. Return the accepted prices in order. Skip an item that would exceed ten and keep considering later items. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "recent_stops/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named recent_stops(xs). Read station names from xs left to right. Keep a line of at most three distinct names. Append new ones, evicting the first if full. Return the line as a list from front to back. A name already present stays where it is. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "bin_spans/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named bin_spans(xs). xs contains unordered integer positions, possibly repeated. Return a sorted list of inclusive (start, end) tuples for runs of unique positions. Always join adjacent positions. Bridge gaps of one missing position, splitting only if at least two positions are missing. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "bin_spans/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named bin_spans(xs). xs contains unordered integer positions, possibly repeated. Return a sorted list of inclusive (start, end) tuples for runs of unique positions. Always join adjacent positions. A gap of one missing position splits two runs. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "subtotals/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named subtotals(xs). Split the integer list xs at every zero, excluding the zeros. Return a list with the sum of each selected segment in order. An empty input has one empty segment. Include every empty segment as a zero, even at either end. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "stock_levels/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named stock_levels(xs). xs contains pairs (item, signed change). Every balance starts at zero. Return a dict for all items seen including zeros. Clamp a negative balance back to zero immediately after each change. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "subtotals/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named subtotals(xs). Split the integer list xs at every zero, excluding the zeros. Return a list with the sum of each selected segment in order. An empty input has one empty segment. Exclude empty segments. Keep nonempty ones even when their sum is zero. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "pending_tickets/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named pending_tickets(xs). xs contains integers. Positive values are appended to the waiting list, including duplicates. Zero clears it. Each negative number removes one ticket if present. Return the remaining values in insertion order. Each removal takes the oldest ticket. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "fit_cart/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named fit_cart(xs). xs contains nonnegative prices. Scan from the start, accepting items while their cumulative cost stays at or below ten. Return the accepted prices in order. Stop at the first item that would exceed ten. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "parcel_round/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named parcel_round(xs). Assign nonzero integer parcel codes from xs to bins 0,1,2 cyclically starting at 0. Output a list of (code, bin) tuples in arrival order. Never output a zero parcel. A zero resets the next bin to 0. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "draft_total/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named draft_total(xs). Start at zero. xs contains integers to add and strings. 'begin' pushes the current total, 'abort' restores and pops the newest snapshot, 'keep' pops it without changing the total. Ignore unmatched abort and keep. Snapshots may nest. At the end, abort every open snapshot. Return the integer total. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "beacons/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named beacons(xs). xs is a sequence of strings naming beacons. Return a dict mapping each observed name to its count. Count a contiguous run of the same name only once. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "scratchpad/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named scratchpad(xs). An initially empty list receives each integer from xs by appending it. The string 'undo' moves the last value to a stack. The string 'redo' restores the top of that stack to the list. Empty operations do nothing. Return the list. Appending a new integer preserves the redo stack. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "podium/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named podium(xs). xs contains pairs (name, integer score). Return a list of distinct names ordered by descending selected score, breaking ties alphabetically ascending. Select the last score for each name. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  },
+  {
+    "id": "draft_total/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function named draft_total(xs). Start at zero. xs contains integers to add and strings. 'begin' pushes the current total, 'abort' restores and pops the newest snapshot, 'keep' pops it without changing the total. Ignore unmatched abort and keep. Snapshots may nest. At the end, keep every open snapshot. Return the integer total. Do not mutate xs. Return the complete implementation in a single Python code block, with any imports and no explanation."
+      }
+    ]
+  }
+]

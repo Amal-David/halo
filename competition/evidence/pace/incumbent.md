@@ -1,0 +1,1 @@
+Supplementary comparator only. After the frozen broad comparison, re-evaluate the previous Kestrel/v2b at the already fixed 512-token setting to inform selection. Reuse the exact seed list, input file and scorer. Keep the original three-arm result and gates unchanged.

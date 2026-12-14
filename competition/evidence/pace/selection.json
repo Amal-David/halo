@@ -1,0 +1,3939 @@
+{
+  "pool_sha256": "4bbfc28fb7b5d9b7281d9cd466a98f094f9b5c036466f779016a13ba0b403018",
+  "stats": {
+    "status": {
+      "pass": 1197,
+      "wrong": 12,
+      "AssertionError": 44,
+      "ValueError": 2,
+      "KeyError": 1,
+      "failed": 1,
+      "IndexError": 1
+    },
+    "available": 425,
+    "available_kinds": {
+      "implement_none": 103,
+      "implement_high": 106,
+      "predict_high": 69,
+      "predict_none": 67,
+      "revise_none": 45,
+      "revise_high": 35
+    },
+    "mix": {
+      "predict_high": 40,
+      "revise_high": 24,
+      "implement_high": 96,
+      "predict_none": 40,
+      "implement_none": 96,
+      "revise_none": 24
+    },
+    "mean_selected": 238.328125,
+    "mean_all_passed_same_tasks": 284.03697916666664
+  },
+  "records": [
+    {
+      "uid": "read/mbpp/936#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef re_arrange_tuples(test_list, ord_list):\n    temp = dict(test_list)\n    res = [(key, temp[key]) for key in ord_list]\n    return res\n\nre_arrange_tuples([(5, 4), (2, 10), (3, 11), (4, 3)], [3, 4, 2, 3])"
+        }
+      ],
+      "answer_hash": "8fb9b8933323fe57d69ccfedc348ff289565d89e755f83d593a648562aa5ef5d"
+    },
+    {
+      "uid": "revise/70#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert these shelf quantities to a single JSON object. dune 79, dock 44, lake 56, cove 42, sun 87"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"dune\": 79, \"dock\": 44, \"lake\": 56, \"cove\": 42, \"sun\": 87}"
+        },
+        {
+          "role": "user",
+          "content": "Remove the sun entry. Move 1 units from dock to dune. Keep every other quantity the same. Output the revised JSON alone."
+        }
+      ],
+      "answer_hash": "7e5283d354da99e9c8326bf5bf92b274304460d6f17a5d76b932dfff988ce8f2"
+    },
+    {
+      "uid": "read/mbpp/734#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef sum_Of_Subarray_Prod(arr, n):\n    ans = 0\n    res = 0\n    i = n - 1\n    while i >= 0:\n        incr = arr[i] * (1 + res)\n        ans += incr\n        res = incr\n        i -= 1\n    return ans\n\nsum_Of_Subarray_Prod([1, 2], 2)"
+        }
+      ],
+      "answer_hash": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+    },
+    {
+      "uid": "mbpp/813#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find length of the string.\ndef string_length(str1):\nExample usage: assert string_length('python')==6\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "23b39773cb163c94f4f7691326891a6c84bbe47d1f3eb070e6402adda5aa97cd"
+    },
+    {
+      "uid": "mbpp/692#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to find the last two digits in factorial of a given number.\ndef last_Two_Digits(N):\nExample usage: assert last_Two_Digits(7) == 40\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "24b2024eed4fe126c14391ee667ccdfc5b7e6a30e0e80cdbc907a04d4ae18a80"
+    },
+    {
+      "uid": "read/mbpp/649#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef sum_Range_list(nums, m, n):\n    sum_range = 0\n    for i in range(m, n + 1, 1):\n        sum_range += nums[i]\n    return sum_range\n\nsum_Range_list([1, 2, 3, 4, 5], 1, 2)"
+        }
+      ],
+      "answer_hash": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+    },
+    {
+      "uid": "read/mbpp/900#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\nimport re\n\ndef match_num(string):\n    text = re.compile('^5')\n    if text.match(string):\n        return True\n    else:\n        return False\n\nmatch_num('6-2345861')"
+        }
+      ],
+      "answer_hash": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "uid": "read/mbpp/970#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef min_of_two(x, y):\n    if x < y:\n        return x\n    return y\n\nmin_of_two(19, 15)"
+        }
+      ],
+      "answer_hash": "e629fa6598d732768f7c726b4b621285f9c3b85303900aa912017db7617d8bdb"
+    },
+    {
+      "uid": "mbpp/628#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to replace all spaces in the given string with character * list item * list item * list item * list item '%20'.\ndef replace_spaces(string):\nExample usage: assert replace_spaces(\"My Name is Dawood\") == 'My%20Name%20is%20Dawood'\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "3ff240c4f1de3e6341fa041d7f5140e03b17ad6e9fa126e9430e8ca47a3f29c7"
+    },
+    {
+      "uid": "mbpp/657#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to find the first digit in factorial of a given number.\ndef first_Digit(n):\nExample usage: assert first_Digit(5) == 1\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "d55520dc3b432868e5ec7fc2f3ceea7039e30063758423168c3f0e64eafca4ef"
+    },
+    {
+      "uid": "mbpp/961#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to convert a roman numeral to an integer.\ndef roman_to_int(s):\nExample usage: assert roman_to_int('MMMCMLXXXVI')==3986\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "4f4d3ce08a15c5817f9318b949b582f8e8728b4520052b029b1c0b4dd13cbaba"
+    },
+    {
+      "uid": "mbpp/696#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to zip two given lists of lists.\ndef zip_list(list1, list2):\nExample usage: assert zip_list([[1, 3], [5, 7], [9, 11]] ,[[2, 4], [6, 8], [10, 12, 14]] )==[[1, 3, 2, 4], [5, 7, 6, 8], [9, 11, 10, 12, 14]]\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "82773ca388838a5e5b4158ac7ff74c7ade7043cb3764bff7ead8d6cc4eb86607"
+    },
+    {
+      "uid": "read/mbpp/701#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef equilibrium_index(arr):\n    total_sum = sum(arr)\n    left_sum = 0\n    for i, num in enumerate(arr):\n        total_sum -= num\n        if left_sum == total_sum:\n            return i\n        left_sum += num\n    return -1\n\nequilibrium_index([-7, 1, 5, 2, -4, 3, 0])"
+        }
+      ],
+      "answer_hash": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+    },
+    {
+      "uid": "mbpp/951#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find the maximum of similar indices in two lists of tuples.\ndef max_similar_indices(test_list1, test_list2):\nExample usage: assert max_similar_indices([(2, 4), (6, 7), (5, 1)],[(5, 4), (8, 10), (8, 14)]) == [(5, 4), (8, 10), (8, 14)]\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "fdbf8579c15e1ed429f5ea5e7a90acd0444eadaaf85d2c602666cad3d6c796b2"
+    },
+    {
+      "uid": "revise/77#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List these station names in uppercase, one per line. sun oak clay pine fern"
+        },
+        {
+          "role": "assistant",
+          "content": "SUN\nOAK\nCLAY\nPINE\nFERN"
+        },
+        {
+          "role": "user",
+          "content": "Keep the order, remove SUN and FERN, and append the suffix -50 to each remaining name. Use the same one-per-line format."
+        }
+      ],
+      "answer_hash": "8c3a1be5e3d1b22e278dc7d3e769ef76ab1fbbe4b08ed1b81ce392be7afeed80"
+    },
+    {
+      "uid": "mbpp/777#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to find the sum of non-repeated elements in a given array.\ndef find_Sum(arr, n):\nExample usage: assert find_Sum([1,2,3,1,1,4,5,6],8) == 21\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "1bf66f5b8ce9887d36cca8e2cf6ab17053251ffbc20d960cffaa02ccdda8d8e2"
+    },
+    {
+      "uid": "mbpp/754#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find common index elements from three lists.\ndef extract_index_list(l1, l2, l3):\nExample usage: assert extract_index_list([1, 1, 3, 4, 5, 6, 7],[0, 1, 2, 3, 4, 5, 7],[0, 1, 2, 3, 4, 5, 7])==[1, 7]\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "a5c8dbbc8ca0309bb06fe5fc93e1b28f9bccf1069cecb8d6f17cbf90590886c5"
+    },
+    {
+      "uid": "revise/17#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List these station names in uppercase, one per line. oak key cove bay sun"
+        },
+        {
+          "role": "assistant",
+          "content": "OAK\nKEY\nCOVE\nBAY\nSUN"
+        },
+        {
+          "role": "user",
+          "content": "Keep the order, remove OAK and COVE, and append the suffix -37 to each remaining name. Use the same one-per-line format."
+        }
+      ],
+      "answer_hash": "41ce0c42df37b0076d3b0c475ce72d2fc8eb7c56cb85e5c35d7231e47c27178a"
+    },
+    {
+      "uid": "revise/25#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List these station names in uppercase, one per line. lake oak sun pine cloud"
+        },
+        {
+          "role": "assistant",
+          "content": "LAKE\nOAK\nSUN\nPINE\nCLOUD"
+        },
+        {
+          "role": "user",
+          "content": "Keep the order, remove LAKE and CLOUD, and append the suffix -38 to each remaining name. Use the same one-per-line format."
+        }
+      ],
+      "answer_hash": "6784cb9eca6cca427b81482c50b6a8940e058c51c1f714d09fdfc7bf0a92340a"
+    },
+    {
+      "uid": "mbpp/891#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to check whether the given two numbers have same number of digits or not.\ndef same_Length(A, B):\nExample usage: assert same_Length(12,1) == False\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "d78ac236660f47ea5629d8017b1422afd93318f2d7222ea5724d5bd23041408a"
+    },
+    {
+      "uid": "mbpp/849#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to find sum of all prime divisors of a given number.\ndef Sum(N):\nExample usage: assert Sum(60) == 10\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "e64463840d2d92266683778bb48b30e533ccc90edc0385f42f0c96fdf7935eb0"
+    },
+    {
+      "uid": "mbpp/641#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find the nth nonagonal number.\ndef is_nonagonal(n):\nExample usage: assert is_nonagonal(10) == 325\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "d7d03685c5c276ed4427e69dcc072d057e3eaa86dcde3c03d762d8ddf9c95060"
+    },
+    {
+      "uid": "revise/52#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert these shelf quantities to a single JSON object. key 20, sun 65, mist 45, fern 16, clay 62"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"key\": 20, \"sun\": 65, \"mist\": 45, \"fern\": 16, \"clay\": 62}"
+        },
+        {
+          "role": "user",
+          "content": "Remove the fern entry. Move 1 units from mist to key. Keep every other quantity the same. Output the revised JSON alone."
+        }
+      ],
+      "answer_hash": "be4c1a0d1ea9266e5634288a5b13f22e8c75eb8a28d80c929f5ad045afe5aef5"
+    },
+    {
+      "uid": "mbpp/604#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to reverse words in a given string.\ndef reverse_words(s):\nExample usage: assert reverse_words(\"python program\")==(\"program python\")\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "408f3e8d5a95a9b5d1538108f50ad6ce7eb63082b41ca240c80aca1487b1474f"
+    },
+    {
+      "uid": "read/mbpp/778#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\nfrom itertools import groupby\n\ndef pack_consecutive_duplicates(list1):\n    return [list(group) for key, group in groupby(list1)]\n\npack_consecutive_duplicates([10, 10, 15, 19, 18, 18, 17, 26, 26, 17, 18, 10])"
+        }
+      ],
+      "answer_hash": "6cdb81e7ede3fedfc26db804768f578ce6124f06b7d4b385918968989b985795"
+    },
+    {
+      "uid": "mbpp/695#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to check if each element of the second tuple is greater than its corresponding index in the first tuple.\ndef check_greater(test_tup1, test_tup2):\nExample usage: assert check_greater((10, 4, 5), (13, 5, 18)) == True\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "d957af1b57499adbcf2c43511c1ff43925e4328345fb801da738f683fd58556b"
+    },
+    {
+      "uid": "read/mbpp/974#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef min_sum_path(A):\n    memo = [None] * len(A)\n    n = len(A) - 1\n    for i in range(len(A[n])):\n        memo[i] = A[n][i]\n    for i in range(len(A) - 2, -1, -1):\n        for j in range(len(A[i])):\n            memo[j] = A[i][j] + min(memo[j], memo[j + 1])\n    return memo[0]\n\nmin_sum_path([[2], [3, 7], [8, 5, 6]])"
+        }
+      ],
+      "answer_hash": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5"
+    },
+    {
+      "uid": "mbpp/875#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find the minimum difference in the tuple pairs of given tuples.\ndef min_difference(test_list):\nExample usage: assert min_difference([(3, 5), (1, 7), (10, 3), (1, 2)]) == 1\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "4eb0a21b51655a5515997171f2d86f2714bbded854f099c3126567103daf8c0e"
+    },
+    {
+      "uid": "mbpp/853#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to find sum of odd factors of a number.\ndef sum_of_odd_Factors(n):\nExample usage: assert sum_of_odd_Factors(30) == 24\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "8f564759b09f8599e48ac06c04ecc58b0a209bf451539680ae9e75cd08739a7a"
+    },
+    {
+      "uid": "read/mbpp/798#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef _sum(arr):\n    sum = 0\n    for i in arr:\n        sum = sum + i\n    return sum\n\n_sum([15, 12, 13, 10])"
+        }
+      ],
+      "answer_hash": "1a6562590ef19d1045d06c4055742d38288e9e6dcd71ccde5cee80f1d5a774eb"
+    },
+    {
+      "uid": "revise/0#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert these shelf quantities to a single JSON object. cloud 62, dune 61, key 32, cove 21, arch 22"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"cloud\": 62, \"dune\": 61, \"key\": 32, \"cove\": 21, \"arch\": 22}"
+        },
+        {
+          "role": "user",
+          "content": "Remove the arch entry. Move 2 units from cove to dune. Keep every other quantity the same. Output the revised JSON alone."
+        }
+      ],
+      "answer_hash": "8ed268a01147a68c78d1f3986d060e35711e20caced01f1e15cb0280f17fd281"
+    },
+    {
+      "uid": "mbpp/966#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to remove an empty tuple from a list of tuples.\ndef remove_empty(tuple1):\nExample usage: assert remove_empty([(), (), ('',), ('a', 'b'), ('a', 'b', 'c'), ('d')])==[('',), ('a', 'b'), ('a', 'b', 'c'), 'd']  \nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "3818a188bc4a19168de97283528d8329ef8fb7f03967e8865e2d0ad19c5652a9"
+    },
+    {
+      "uid": "read/mbpp/953#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef subset(ar, n):\n    res = 0\n    ar.sort()\n    for i in range(0, n):\n        count = 1\n        for i in range(n - 1):\n            if ar[i] == ar[i + 1]:\n                count += 1\n            else:\n                break\n        res = max(res, count)\n    return res\n\nsubset([5, 6, 9, 3, 4, 3, 4], 7)"
+        }
+      ],
+      "answer_hash": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+    },
+    {
+      "uid": "mbpp/682#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to multiply two lists using map and lambda function.\ndef mul_list(nums1, nums2):\nExample usage: assert mul_list([1, 2, 3],[4,5,6])==[4,10,18]\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "65969b666ad2d1961c509237cb8f2e48068ab410de6ddb0f47aa4573a6698968"
+    },
+    {
+      "uid": "revise/3#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List these station names in uppercase, one per line. fern cloud dock bay pine"
+        },
+        {
+          "role": "assistant",
+          "content": "FERN\nCLOUD\nDOCK\nBAY\nPINE"
+        },
+        {
+          "role": "user",
+          "content": "Keep the order, remove CLOUD and PINE, and append the suffix -32 to each remaining name. Use the same one-per-line format."
+        }
+      ],
+      "answer_hash": "9d1918749633b207a5a74ed64c5f2cc1d606b23769aeaafb26416a82d9875cb5"
+    },
+    {
+      "uid": "mbpp/848#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find the area of a trapezium.\ndef area_trapezium(base1, base2, height):\nExample usage: assert area_trapezium(6,9,4)==30\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "17edb9c3854980e82e72d3743499597fb04ffac4667e89b225fb2fbf623f01c4"
+    },
+    {
+      "uid": "mbpp/751#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to check if the given array represents min heap or not.\ndef check_min_heap(arr, i):\nExample usage: assert check_min_heap([1, 2, 3, 4, 5, 6], 0) == True\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "a7a3bb89b5fcdcb7a7ea5019758a4a0f594723dfd52744d2e870eea4719953f5"
+    },
+    {
+      "uid": "mbpp/857#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to list out the list of given strings individually using map function.\ndef listify_list(list1):\nExample usage: assert listify_list(['Red', 'Blue', 'Black', 'White', 'Pink'])==[['R', 'e', 'd'], ['B', 'l', 'u', 'e'], ['B', 'l', 'a', 'c', 'k'], ['W', 'h', 'i', 't', 'e'], ['P', 'i', 'n', 'k']]\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "453373403766c5883570ba7759027a07fcf3a1e90bdc13d763ad0b7a0c4585be"
+    },
+    {
+      "uid": "read/mbpp/803#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef is_Perfect_Square(n):\n    i = 1\n    while i * i <= n:\n        if n % i == 0 and n / i == i:\n            return True\n        i = i + 1\n    return False\n\nis_Perfect_Square(36)"
+        }
+      ],
+      "answer_hash": "3cbc87c7681f34db4617feaa2c8801931bc5e42d8d0f560e756dd4cd92885f18"
+    },
+    {
+      "uid": "revise/71#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List these station names in uppercase, one per line. cove mist bay arch fern"
+        },
+        {
+          "role": "assistant",
+          "content": "COVE\nMIST\nBAY\nARCH\nFERN"
+        },
+        {
+          "role": "user",
+          "content": "Keep the order, remove COVE and FERN, and append the suffix -84 to each remaining name. Use the same one-per-line format."
+        }
+      ],
+      "answer_hash": "c8dc8dd40016b2cc784a10579e0176a61fbdc553d3ba70f9c8c3edd0a3277661"
+    },
+    {
+      "uid": "mbpp/947#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to find the length of the shortest word.\ndef len_log(list1):\nExample usage: assert len_log([\"win\",\"lose\",\"great\"]) == 3\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "2290639c9023e6ee21cb499f2a2e077b77040fc4aff5b2c915ae73e91fb6488b"
+    },
+    {
+      "uid": "mbpp/690#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to multiply consecutive numbers of a given list.\ndef mul_consecutive_nums(nums):\nExample usage: assert mul_consecutive_nums([1, 1, 3, 4, 4, 5, 6, 7])==[1, 3, 12, 16, 20, 30, 42]\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "bf690760c5f2b49e55d5f4786ad2fddb00dc1f90fe98a0fbd5b035bdc286bf56"
+    },
+    {
+      "uid": "read/mbpp/751#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef check_min_heap(arr, i):\n    if 2 * i + 2 > len(arr):\n        return True\n    left_child = arr[i] <= arr[2 * i + 1] and check_min_heap(arr, 2 * i + 1)\n    right_child = 2 * i + 2 == len(arr) or (arr[i] <= arr[2 * i + 2] and check_min_heap(arr, 2 * i + 2))\n    return left_child and right_child\n\ncheck_min_heap([2, 3, 4, 5, 10, 15], 0)"
+        }
+      ],
+      "answer_hash": "3cbc87c7681f34db4617feaa2c8801931bc5e42d8d0f560e756dd4cd92885f18"
+    },
+    {
+      "uid": "mbpp/741#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to check whether all the characters are same or not.\ndef all_Characters_Same(s):\nExample usage: assert all_Characters_Same(\"python\") == False\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "ae70d1acf272391f8cc227a7638a2596b1c924f94a6132cef447644f0ac9f2dc"
+    },
+    {
+      "uid": "read/mbpp/961#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef roman_to_int(s):\n    rom_val = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\n    int_val = 0\n    for i in range(len(s)):\n        if i > 0 and rom_val[s[i]] > rom_val[s[i - 1]]:\n            int_val += rom_val[s[i]] - 2 * rom_val[s[i - 1]]\n        else:\n            int_val += rom_val[s[i]]\n    return int_val\n\nroman_to_int('MMMM')"
+        }
+      ],
+      "answer_hash": "b090147020e033534635010c4f7eb6fc270d44e5df67ea9e744a8087df9ca106"
+    },
+    {
+      "uid": "mbpp/973#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to left rotate the string.\ndef left_rotate(s, d):\nExample usage: assert left_rotate(\"python\",2) == \"thonpy\"   \nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "cbbe0e143e5c00c0c5e95a9e35cc729b24ae5ae3da2ca55a520606b522f13858"
+    },
+    {
+      "uid": "revise/7#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List these station names in uppercase, one per line. oak fern mist sun dune"
+        },
+        {
+          "role": "assistant",
+          "content": "OAK\nFERN\nMIST\nSUN\nDUNE"
+        },
+        {
+          "role": "user",
+          "content": "Keep the order, remove MIST and DUNE, and append the suffix -53 to each remaining name. Use the same one-per-line format."
+        }
+      ],
+      "answer_hash": "55ddab9a2dae1f56e455a824886f342c4d743211706a47b4786bac7067ad4d43"
+    },
+    {
+      "uid": "mbpp/772#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to remove all the words with k length in the given string.\ndef remove_length(test_str, K):\nExample usage: assert remove_length('The person is most value tet', 3) == 'person is most value'\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "5506beca44e54877a01092f25cd3a4d15867099b243b2d810437f6f590c3d440"
+    },
+    {
+      "uid": "mbpp/804#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to check whether the product of numbers is even or not.\ndef is_Product_Even(arr, n):\nExample usage: assert is_Product_Even([1,2,3],3) == True\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "c4bab12e5b2c1f143610f9213e66dbdff3a3e05c2627101c24f20d6866b82014"
+    },
+    {
+      "uid": "read/mbpp/640#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\nimport re\n\ndef remove_parenthesis(items):\n    for item in items:\n        return re.sub(' ?\\\\([^)]+\\\\)', '', item)\n\nremove_parenthesis(['string(.abc)'])"
+        }
+      ],
+      "answer_hash": "7fda3139315ef36c97138859ab308e419d774aa7d1711c212890963cd6a21706"
+    },
+    {
+      "uid": "revise/24#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert these shelf quantities to a single JSON object. oak 84, dock 13, clay 76, arch 83, key 23"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"oak\": 84, \"dock\": 13, \"clay\": 76, \"arch\": 83, \"key\": 23}"
+        },
+        {
+          "role": "user",
+          "content": "Remove the key entry. Move 1 units from dock to oak. Keep every other quantity the same. Output the revised JSON alone."
+        }
+      ],
+      "answer_hash": "f6a789b17be131425e755a5796426ad3feeb9fcdea496762f90e5a20d4f2a595"
+    },
+    {
+      "uid": "read/mbpp/681#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef smallest_Divisor(n):\n    if n % 2 == 0:\n        return 2\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return i\n        i += 2\n    return n\n\nsmallest_Divisor(25)"
+        }
+      ],
+      "answer_hash": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+    },
+    {
+      "uid": "mbpp/681#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to find the smallest prime divisor of a number.\ndef smallest_Divisor(n):\nExample usage: assert smallest_Divisor(10) == 2\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "4e8187e37b2c8fd6d2cd165ce2a784b75c78be9578771821cff3e392cb152c56"
+    },
+    {
+      "uid": "revise/35#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List these station names in uppercase, one per line. sun fern dune dock bay"
+        },
+        {
+          "role": "assistant",
+          "content": "SUN\nFERN\nDUNE\nDOCK\nBAY"
+        },
+        {
+          "role": "user",
+          "content": "Keep the order, remove SUN and DUNE, and append the suffix -90 to each remaining name. Use the same one-per-line format."
+        }
+      ],
+      "answer_hash": "6ea883d383ac4a2bf62471c03ca510cfc9fc7f8295ce67eaa9683ba3631d4c41"
+    },
+    {
+      "uid": "mbpp/733#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find the index of the first occurrence of a given number in a sorted array.\ndef find_first_occurrence(A, x):\nExample usage: assert find_first_occurrence([2, 5, 5, 5, 6, 6, 8, 9, 9, 9], 5) == 1\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "98a6674fea027b34f21888ec45fe45fce9b20f3e82348e2cdb773ef227d61238"
+    },
+    {
+      "uid": "mbpp/606#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to convert degrees to radians.\ndef radian_degree(degree):\nExample usage: assert radian_degree(90)==1.5707963267948966\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "955c48917a7dcd2c052ba10c122bba1e40652d9308ef55b6d882b622d6c52727"
+    },
+    {
+      "uid": "revise/9#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List these station names in uppercase, one per line. key clay fern sun oak"
+        },
+        {
+          "role": "assistant",
+          "content": "KEY\nCLAY\nFERN\nSUN\nOAK"
+        },
+        {
+          "role": "user",
+          "content": "Keep the order, remove KEY and FERN, and append the suffix -74 to each remaining name. Use the same one-per-line format."
+        }
+      ],
+      "answer_hash": "7bb54f1c96d1d5091660e028e2567a61b535b123343213ad2ce078ecaeed1987"
+    },
+    {
+      "uid": "read/mbpp/615#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef average_tuple(nums):\n    result = [sum(x) / len(x) for x in zip(*nums)]\n    return result\n\naverage_tuple(((1, 1, -5), (30, -15, 56), (81, -60, -39), (-10, 2, 3)))"
+        }
+      ],
+      "answer_hash": "e899ab67433d6032a05e181977af8c9c6f190cb72a9f4cca36328a72ddf05bad"
+    },
+    {
+      "uid": "read/mbpp/783#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef rgb_to_hsv(r, g, b):\n    r, g, b = (r / 255.0, g / 255.0, b / 255.0)\n    mx = max(r, g, b)\n    mn = min(r, g, b)\n    df = mx - mn\n    if mx == mn:\n        h = 0\n    elif mx == r:\n        h = (60 * ((g - b) / df) + 360) % 360\n    elif mx == g:\n        h = (60 * ((b - r) / df) + 120) % 360\n    elif mx == b:\n        h = (60 * ((r - g) / df) + 240) % 360\n    if mx == 0:\n        s = 0\n    else:\n        s = df / mx * 100\n    v = mx * 100\n    return (h, s, v)\n\nrgb_to_hsv(0, 215, 0)"
+        }
+      ],
+      "answer_hash": "6df89ff79994b4e533dde2cc7fe5567a505614b9e742ea052c6e8795a60a850f"
+    },
+    {
+      "uid": "read/mbpp/609#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef floor_Min(A, B, N):\n    x = max(B - 1, N)\n    return A * x // B\n\nfloor_Min(1, 2, 1)"
+        }
+      ],
+      "answer_hash": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "uid": "mbpp/886#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to add all the numbers in a list and divide it with the length of the list.\ndef sum_num(numbers):\nExample usage: assert sum_num((8, 2, 3, 0, 7))==4.0\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "75260f4f1c1c03e74db0654a4648357b17cb9efa877a232fcf891d8d18b1636d"
+    },
+    {
+      "uid": "mbpp/742#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to caluclate the area of a tetrahedron.\ndef area_tetrahedron(side):\nExample usage: assert area_tetrahedron(3)==15.588457268119894\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "19290d3ab9e1ead096b81c5a4c09453c71c31f2d350f723f65d6dee83e37e28b"
+    },
+    {
+      "uid": "mbpp/711#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to check whether the product of digits of a number at even and odd places is equal or not.\ndef product_Equal(n):\nExample usage: assert product_Equal(2841) == True\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "e1d0b6ed63bf755a7af75cdc6075b5fefbbcbb735d927a5e0b919cfb1aeeda85"
+    },
+    {
+      "uid": "mbpp/710#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to access the initial and last data of the given tuple record.\ndef front_and_rear(test_tup):\nExample usage: assert front_and_rear((10, 4, 5, 6, 7)) == (10, 7)\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "500366d72c29dff2ae605a999a7ebb1d373ff8bb85e7fd3c244ed0b8a681a90b"
+    },
+    {
+      "uid": "read/mbpp/920#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef remove_tuple(test_list):\n    res = [sub for sub in test_list if not all((ele == None for ele in sub))]\n    return str(res)\n\nremove_tuple([(None, None), (None, None), (3, 6), (17, 3), (None, 1)])"
+        }
+      ],
+      "answer_hash": "22af89cdd5da3e3bde054a8987ec690eeecd4fa9371dc97735f1a3ac79b15fa2"
+    },
+    {
+      "uid": "read/mbpp/870#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef sum_positivenum(nums):\n    sum_positivenum = list(filter(lambda nums: nums > 0, nums))\n    return sum(sum_positivenum)\n\nsum_positivenum([10, 15, -14, 13, -18, 12, -20])"
+        }
+      ],
+      "answer_hash": "1a6562590ef19d1045d06c4055742d38288e9e6dcd71ccde5cee80f1d5a774eb"
+    },
+    {
+      "uid": "mbpp/707#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to count the total set bits from 1 to n.\ndef count_Set_Bits(n):\nExample usage: assert count_Set_Bits(16) == 33\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "4cb856cb957807cc8508e8005942e883e65f060a8aa3a539cce3878ae83a96c5"
+    },
+    {
+      "uid": "mbpp/744#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to check if the given tuple has any none value or not.\ndef check_none(test_tup):\nExample usage: assert check_none((10, 4, 5, 6, None)) == True\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "1433c32a6d5037cb7dd1d53d4f41a8cd0aa26d951fecba07b7c46d6173042424"
+    },
+    {
+      "uid": "mbpp/842#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find the number which occurs for odd number of times in the given array.\ndef get_odd_occurence(arr, arr_size):\nExample usage: assert get_odd_occurence([2, 3, 5, 4, 5, 2, 4, 3, 5, 2, 4, 4, 2], 13) == 5\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "395ea3d80dcbec757672fc74a9d9647817b036da57bb7dfb288cbe1ba9cd3508"
+    },
+    {
+      "uid": "mbpp/708#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to convert a string to a list.\ndef Convert(string):\nExample usage: assert Convert('python program') == ['python','program']\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "60f4f65aba385d7be8851cacd4be4869a9a5a373478dafa1e3499981b59d95a5"
+    },
+    {
+      "uid": "read/mbpp/799#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\nINT_BITS = 32\n\ndef left_Rotate(n, d):\n    return n << d | n >> INT_BITS - d\n\nleft_Rotate(10, 2)"
+        }
+      ],
+      "answer_hash": "d59eced1ded07f84c145592f65bdf854358e009c5cd705f5215bf18697fed103"
+    },
+    {
+      "uid": "revise/78#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert these shelf quantities to a single JSON object. lake 35, bay 81, cloud 85, key 39, cove 32"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"lake\": 35, \"bay\": 81, \"cloud\": 85, \"key\": 39, \"cove\": 32}"
+        },
+        {
+          "role": "user",
+          "content": "Remove the cove entry. Move 1 units from bay to lake. Keep every other quantity the same. Output the revised JSON alone."
+        }
+      ],
+      "answer_hash": "0af63d51e15bb0e49994884c4453f52f2cc10445e40a6559ab9ef1efe6132677"
+    },
+    {
+      "uid": "mbpp/972#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to concatenate the given two tuples to a nested tuple.\ndef concatenate_nested(test_tup1, test_tup2):\nExample usage: assert concatenate_nested((3, 4), (5, 6)) == (3, 4, 5, 6)\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "ff108911a6e2d4bc141b0d6e768c94970cd9fb38607ab7005e0e96989825e7ad"
+    },
+    {
+      "uid": "mbpp/607#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to search a literals string in a string and also find the location within the original string where the pattern occurs by using regex.\ndef find_literals(text, pattern):\nExample usage: assert find_literals('The quick brown fox jumps over the lazy dog.', 'fox') == ('fox', 16, 19)\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "8cc0ae821e67db59f9ea1328792b63a745c1069937e251d75b63a0a264c87379"
+    },
+    {
+      "uid": "revise/5#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List these station names in uppercase, one per line. arch sun key oak dune"
+        },
+        {
+          "role": "assistant",
+          "content": "ARCH\nSUN\nKEY\nOAK\nDUNE"
+        },
+        {
+          "role": "user",
+          "content": "Keep the order, remove KEY and DUNE, and append the suffix -16 to each remaining name. Use the same one-per-line format."
+        }
+      ],
+      "answer_hash": "4ac75e252409cf16d571cc42f4309baba25436672e11604f065921f07cf5ba9e"
+    },
+    {
+      "uid": "mbpp/675#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to add two integers. however, if the sum is between the given range it will return 20.\ndef sum_nums(x, y, m, n):\nExample usage: assert sum_nums(2,10,11,20)==20\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "363ab0819196f7a4034045cb1262b99084ef7b709d6d7e63afcd7831b1d91859"
+    },
+    {
+      "uid": "mbpp/821#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to merge two dictionaries into a single expression.\ndef merge_dictionaries(dict1, dict2):\nExample usage: assert merge_dictionaries({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" })=={'B': 'Black', 'R': 'Red', 'P': 'Pink', 'G': 'Green', 'W': 'White'}\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "280443a377cdea142567a57cb8090bbad7b448a0f993206b863cfdc5c5eba2f5"
+    },
+    {
+      "uid": "read/mbpp/699#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef min_Swaps(str1, str2):\n    count = 0\n    for i in range(len(str1)):\n        if str1[i] != str2[i]:\n            count += 1\n    if count % 2 == 0:\n        return count // 2\n    else:\n        return 'Not Possible'\n\nmin_Swaps('1111', '0100')"
+        }
+      ],
+      "answer_hash": "948883e439e62af591fb4ad0b66d611654ec1c85ea60abbb8a130ae5ff48f4c3"
+    },
+    {
+      "uid": "mbpp/796#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write function to find the sum of all items in the given dictionary.\ndef return_sum(dict):\nExample usage: assert return_sum({'a': 100, 'b':200, 'c':300}) == 600\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "51aadedc09c3efecdcd9946176490f258234edfcdb527f75b3ff30e7f50baa7f"
+    },
+    {
+      "uid": "revise/36#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert these shelf quantities to a single JSON object. sun 24, clay 46, cloud 38, mist 68, pine 41"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"sun\": 24, \"clay\": 46, \"cloud\": 38, \"mist\": 68, \"pine\": 41}"
+        },
+        {
+          "role": "user",
+          "content": "Remove the mist entry. Move 1 units from clay to sun. Keep every other quantity the same. Output the revised JSON alone."
+        }
+      ],
+      "answer_hash": "94193c908fddd69ffd10ec57f92169a2973e6856434979ee07acd483b6153c0b"
+    },
+    {
+      "uid": "mbpp/952#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to compute the value of ncr mod p.\ndef nCr_mod_p(n, r, p):\nExample usage: assert nCr_mod_p(10, 2, 13) == 6\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "0310da1af3ca924b47b4f2a63a5b5d570e47f310316dd53a510435b638d15cf7"
+    },
+    {
+      "uid": "mbpp/790#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to check whether every even index contains even numbers of a given list.\ndef even_position(nums):\nExample usage: assert even_position([3,2,1]) == False\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "e5796dff40c6c20736adecfe2a961593c3250e2535e6865faef2d99c561a6bd0"
+    },
+    {
+      "uid": "read/mbpp/968#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef floor_Max(A, B, N):\n    x = min(B - 1, N)\n    return A * x // B\n\nfloor_Max(5, 7, 4)"
+        }
+      ],
+      "answer_hash": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+    },
+    {
+      "uid": "mbpp/752#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find the nth jacobsthal number.\ndef jacobsthal_num(n):\nExample usage: assert jacobsthal_num(5) == 11\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "ea34b4bd1ecc16024823c062c7f53bb88ee77b7d5006fe9d886878b6d63ec441"
+    },
+    {
+      "uid": "mbpp/639#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to sum the length of the names of a given list of names after removing the names that start with a lowercase letter.\ndef sample_nam(sample_names):\nExample usage: assert sample_nam(['sally', 'Dylan', 'rebecca', 'Diana', 'Joanne', 'keith'])==16\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "46d55aedaa9c4f24c225bde77e1a443d9739c992764d71c1ece4e0c656a551b0"
+    },
+    {
+      "uid": "mbpp/727#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to remove all characters except letters and numbers using regex\ndef remove_char(S):\nExample usage: assert remove_char(\"123abcjw:, .@! eiw\") == '123abcjweiw'\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "1af697d812edd9e6224123f2a199c723d5dcddc91c6d0e33da94df283069a928"
+    },
+    {
+      "uid": "read/mbpp/965#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef camel_to_snake(text):\n    import re\n    str1 = re.sub('(.)([A-Z][a-z]+)', '\\\\1_\\\\2', text)\n    return re.sub('([a-z0-9])([A-Z])', '\\\\1_\\\\2', str1).lower()\n\ncamel_to_snake('pythonLanguage')"
+        }
+      ],
+      "answer_hash": "eb3b17733206ff7c5991e309f5cd4c63d744ab7f1a0b2a11e97c1b55715148d5"
+    },
+    {
+      "uid": "mbpp/729#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to add two lists using map and lambda function.\ndef add_list(nums1, nums2):\nExample usage: assert add_list([1, 2, 3],[4,5,6])==[5, 7, 9]\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "97950ede48525ef6a2334f0fc97ecd254dd55663ebdb4f43610f449f8dea787c"
+    },
+    {
+      "uid": "revise/27#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List these station names in uppercase, one per line. key dune dock arch clay"
+        },
+        {
+          "role": "assistant",
+          "content": "KEY\nDUNE\nDOCK\nARCH\nCLAY"
+        },
+        {
+          "role": "user",
+          "content": "Keep the order, remove DOCK and CLAY, and append the suffix -21 to each remaining name. Use the same one-per-line format."
+        }
+      ],
+      "answer_hash": "3c356a8825381dac2c1de6bbd4d86b445e8985a9cce2f1be4887b2637fbbc247"
+    },
+    {
+      "uid": "read/mbpp/865#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef ntimes_list(nums, n):\n    result = map(lambda x: n * x, nums)\n    return list(result)\n\nntimes_list([1, 2, 3, 4, 5, 6, 7], 4)"
+        }
+      ],
+      "answer_hash": "7eb89ace45efb21ba1a9086071dec72e609531cd85d42c961093dfc9cb1fa9eb"
+    },
+    {
+      "uid": "mbpp/627#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to find the smallest missing number from the given array.\ndef find_First_Missing(array, start, end):\nExample usage: assert find_First_Missing([0,1,2,3],0,3) == 4\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "6c328d0d2b2e95df33afbbf28edc69a852e0374487e6487e7f458db6d496d2e2"
+    },
+    {
+      "uid": "mbpp/830#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to round up a number to specific digits.\ndef round_up(a, digits):\nExample usage: assert round_up(123.01247,0)==124\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "1fc55fee9b85f4391064de0c7521c451bb60d3e2c08ef7fe283dcea790a538e3"
+    },
+    {
+      "uid": "mbpp/850#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to check if a triangle of positive area is possible with the given angles.\ndef is_triangleexists(a, b, c):\nExample usage: assert is_triangleexists(50,60,70)==True\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "7cdc10ff7457e7e9b85b3a942323dd187bc0f807ae8385220a708efcf0a65131"
+    },
+    {
+      "uid": "mbpp/700#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to count the number of elements in a list which are within a specific range.\ndef count_range_in_list(li, min, max):\nExample usage: assert count_range_in_list([10,20,30,40,40,40,70,80,99],40,100)==6\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "5f948206f0b4368249c68e3086c0a1084ab6b53b3555f6f58b82be0b7f2ee9b0"
+    },
+    {
+      "uid": "mbpp/683#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to check whether the given number can be represented by sum of two squares or not.\ndef sum_Square(n):\nExample usage: assert sum_Square(25) == True\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "d272db6c8bfb99e2b5ae989f5b3e770f7767b36d8f10c6876eec30b7df6d42aa"
+    },
+    {
+      "uid": "read/mbpp/973#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef left_rotate(s, d):\n    tmp = s[d:] + s[0:d]\n    return tmp\n\nleft_rotate('bigdata', 3)"
+        }
+      ],
+      "answer_hash": "e97e676b537e6074003cfabdb5118547bc34bae779a1d9d5bdbd472e0f215b37"
+    },
+    {
+      "uid": "revise/16#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert these shelf quantities to a single JSON object. mist 72, fern 49, key 41, dock 46, dune 64"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"mist\": 72, \"fern\": 49, \"key\": 41, \"dock\": 46, \"dune\": 64}"
+        },
+        {
+          "role": "user",
+          "content": "Remove the dock entry. Move 1 units from key to mist. Keep every other quantity the same. Output the revised JSON alone."
+        }
+      ],
+      "answer_hash": "3d9f9ba5d550db5178a4e08e09807ee83f58d187042cf689f59bf5b1b9737ac3"
+    },
+    {
+      "uid": "mbpp/656#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to find the minimum sum of absolute differences of two arrays.\ndef find_Min_Sum(a, b, n):\nExample usage: assert find_Min_Sum([3,2,1],[2,1,3],3) == 0\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "4003a406ecc2b7bdb8cf9747dac85f8e8aa53255f2f68b9615ede87e22c2503e"
+    },
+    {
+      "uid": "mbpp/632#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to move all zeroes to the end of the given list.\ndef move_zero(num_list):\nExample usage: assert move_zero([1,0,2,0,3,4]) == [1,2,3,4,0,0]\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "18cd7df5ca6d13b4a4e827ed6cd2d342c8da738c593b54f325d0ff9c8808c153"
+    },
+    {
+      "uid": "mbpp/674#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to remove duplicate words from a given string using collections module.\ndef remove_duplicate(string):\nExample usage: assert remove_duplicate(\"Python Exercises Practice Solution Exercises\")==(\"Python Exercises Practice Solution\")\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "b0b566d06e0d96df1b5231a6284d9661d84d75d0b5279648716772da6c0e177f"
+    },
+    {
+      "uid": "mbpp/942#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to check if any list element is present in the given list.\ndef check_element(test_tup, check_list):\nExample usage: assert check_element((4, 5, 7, 9, 3),  [6, 7, 10, 11]) == True\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "b105b2a095d29a18aa5bd9ac37c6a7816f415a876444fc4bea9382a965459313"
+    },
+    {
+      "uid": "mbpp/767#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to count the number of pairs whose sum is equal to ‘sum’.\ndef get_Pairs_Count(arr, n, sum):\nExample usage: assert get_Pairs_Count([1,1,1,1],4,2) == 6\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "9539bb0a1e63108fcb9d1b60f763e65f1163834e1b23d808b43f8862f521d347"
+    },
+    {
+      "uid": "mbpp/803#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to check whether the given number is a perfect square or not.\ndef is_Perfect_Square(n):\nExample usage: assert is_Perfect_Square(10) == False\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "6489ee9ff2ccfc329ac8a894277554adfda071db33ca08a87c996b3d7cf716d0"
+    },
+    {
+      "uid": "revise/56#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert these shelf quantities to a single JSON object. key 39, arch 35, sun 54, lake 29, clay 86"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"key\": 39, \"arch\": 35, \"sun\": 54, \"lake\": 29, \"clay\": 86}"
+        },
+        {
+          "role": "user",
+          "content": "Remove the lake entry. Move 1 units from sun to key. Keep every other quantity the same. Output the revised JSON alone."
+        }
+      ],
+      "answer_hash": "ca8d31320a0b78b557d1d774c3c4391774da1ce95b62102b9879e83286c11a99"
+    },
+    {
+      "uid": "mbpp/901#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find the smallest multiple of the first n numbers.\ndef smallest_multiple(n):\nExample usage: assert smallest_multiple(13)==360360\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "192e13bfcc217dd3d1b229588fae46b41f3911afec143084da4281fa7353fec8"
+    },
+    {
+      "uid": "read/mbpp/773#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\nimport re\n\ndef occurance_substring(text, pattern):\n    for match in re.finditer(pattern, text):\n        s = match.start()\n        e = match.end()\n        return (text[s:e], s, e)\n\noccurance_substring('python programming,programming language', 'programming')"
+        }
+      ],
+      "answer_hash": "53c0e59754e9e2f2b8d45f8868ce9d7b17885ed59035ffb04544b9a443ad7d9e"
+    },
+    {
+      "uid": "mbpp/823#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to check if the given string starts with a substring using regex.\ndef check_substring(string, sample):\nExample usage: assert check_substring(\"dreams for dreams makes life fun\", \"makes\") == 'string doesnt start with the given substring'\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "016738a5ec23e5f11111be58ae316e397735c6c7c6fa1c4a14fc3ff66b0cd7ba"
+    },
+    {
+      "uid": "read/mbpp/966#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef remove_empty(tuple1):\n    tuple1 = [t for t in tuple1 if t]\n    return tuple1\n\nremove_empty([(), (), ('',), 'python', 'program'])"
+        }
+      ],
+      "answer_hash": "e71baacde33f70d82e70ece195f37336eaa52680de2e78a376fab2616c6c925f"
+    },
+    {
+      "uid": "mbpp/943#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to combine two given sorted lists using heapq module.\ndef combine_lists(num1, num2):\nExample usage: assert combine_lists([1, 3, 5, 7, 9, 11],[0, 2, 4, 6, 8, 10])==[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "2b59b8a6241950933b2df9f8b71739c2cc8946c15b72fb2a23c61bc9c69248c7"
+    },
+    {
+      "uid": "mbpp/635#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to push all values into a heap and then pop off the smallest values one at a time.\ndef heap_sort(iterable):\nExample usage: assert heap_sort([1, 3, 5, 7, 9, 2, 4, 6, 8, 0])==[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "68a731fb633169d587c3ca420a1a0d50e554bebd912e8263fe504d3fd84aad6c"
+    },
+    {
+      "uid": "mbpp/758#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to count number of unique lists within a list.\ndef unique_sublists(list1):\nExample usage: assert unique_sublists([[1, 3], [5, 7], [1, 3], [13, 15, 17], [5, 7], [9, 11]] )=={(1, 3): 2, (5, 7): 2, (13, 15, 17): 1, (9, 11): 1}\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "06aea12bebd28b1d6cf8125e2929204028479ad3ab6c7bab22860d0e8adb64b8"
+    },
+    {
+      "uid": "mbpp/672#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find maximum of three numbers.\ndef max_of_three(num1, num2, num3):\nExample usage: assert max_of_three(10,20,30)==30\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "c601634fce83c84f6ae402fe0bdffcce2978f3d698474bd977e028d3bc65a7ba"
+    },
+    {
+      "uid": "mbpp/647#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to split a string at uppercase letters.\ndef split_upperstring(text):\nExample usage: assert split_upperstring(\"PythonProgramLanguage\")==['Python','Program','Language']\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "0563e0b0037a97883811e86fce0760b6589d46c58652dddaeedcac2172ff08ee"
+    },
+    {
+      "uid": "mbpp/771#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to check if the given expression is balanced or not.\ndef check_expression(exp):\nExample usage: assert check_expression(\"{()}[{}]\") == True\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "199c8721abf39eb89eff9eb7c33e078fb944f8ab71964a494494de933ad7e29f"
+    },
+    {
+      "uid": "read/mbpp/743#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef rotate_right(list1, m, n):\n    result = list1[-m:] + list1[:-n]\n    return result\n\nrotate_right([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 2, 2)"
+        }
+      ],
+      "answer_hash": "b94d5e4f33b98d6c63f29d1f8236cc4b96046dbfb1538b5659b174665ea97dcf"
+    },
+    {
+      "uid": "mbpp/720#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to add a dictionary to the tuple.\ndef add_dict_to_tuple(test_tup, test_dict):\nExample usage: assert add_dict_to_tuple((4, 5, 6), {\"MSAM\" : 1, \"is\" : 2, \"best\" : 3} ) == (4, 5, 6, {'MSAM': 1, 'is': 2, 'best': 3})\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "abff8eae1323b36fa2aa9732bacb3d7e1e6c5137857752dc966a90a85ec34af6"
+    },
+    {
+      "uid": "mbpp/774#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to check if the string is a valid email address or not using regex.\ndef check_email(email):\nExample usage: assert check_email(\"ankitrai326@gmail.com\") == 'Valid Email'\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "f1c1ef55907214eb9f390fc7e932a0434ceab68d820ab63d3438cc77d45e1e8b"
+    },
+    {
+      "uid": "mbpp/955#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find out, if the given number is abundant.\ndef is_abundant(n):\nExample usage: assert is_abundant(12)==True\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "ebde7667b03f1b5f68f4b4c404419c1a06fcfab70ba66c7cf85cad4b66ff0060"
+    },
+    {
+      "uid": "read/mbpp/899#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef check(arr, n):\n    g = 0\n    for i in range(1, n):\n        if arr[i] - arr[i - 1] > 0 and g == 1:\n            return False\n        if arr[i] - arr[i] < 0:\n            g = 1\n    return True\n\ncheck([2, 1, 4, 5, 1], 5)"
+        }
+      ],
+      "answer_hash": "3cbc87c7681f34db4617feaa2c8801931bc5e42d8d0f560e756dd4cd92885f18"
+    },
+    {
+      "uid": "revise/40#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert these shelf quantities to a single JSON object. dock 72, mist 82, arch 84, cloud 74, oak 24"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"dock\": 72, \"mist\": 82, \"arch\": 84, \"cloud\": 74, \"oak\": 24}"
+        },
+        {
+          "role": "user",
+          "content": "Remove the cloud entry. Move 1 units from arch to dock. Keep every other quantity the same. Output the revised JSON alone."
+        }
+      ],
+      "answer_hash": "b584f8ea102e23e526c56b8ad7f9dbe27bdaaeb1f643a65cfc88200b102f58ee"
+    },
+    {
+      "uid": "mbpp/703#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to check whether the given key is present in the dictionary or not.\ndef is_key_present(d, x):\nExample usage: assert is_key_present({1: 10, 2: 20, 3: 30, 4: 40, 5: 50, 6: 60},5)==True\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "0818eca606eded2a1ab16bc0e78a223e11ef668881aefc3d9bafd73f923261e3"
+    },
+    {
+      "uid": "mbpp/906#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to extract year, month and date from a url by using regex.\ndef extract_date(url):\nExample usage: assert extract_date(\"https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/\") == [('2016', '09', '02')]\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "51f00e9a830dba90bf45b4c5428c04943f3cb5210325230b34aeb3126dbe56e6"
+    },
+    {
+      "uid": "revise/73#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List these station names in uppercase, one per line. pine cloud fern lake oak"
+        },
+        {
+          "role": "assistant",
+          "content": "PINE\nCLOUD\nFERN\nLAKE\nOAK"
+        },
+        {
+          "role": "user",
+          "content": "Keep the order, remove FERN and OAK, and append the suffix -34 to each remaining name. Use the same one-per-line format."
+        }
+      ],
+      "answer_hash": "65e34d6607982d05c85fd2668a3e8e95d6eba8eb474511c29bb5aa9320b68a54"
+    },
+    {
+      "uid": "revise/49#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List these station names in uppercase, one per line. cove cloud key lake pine"
+        },
+        {
+          "role": "assistant",
+          "content": "COVE\nCLOUD\nKEY\nLAKE\nPINE"
+        },
+        {
+          "role": "user",
+          "content": "Keep the order, remove CLOUD and LAKE, and append the suffix -62 to each remaining name. Use the same one-per-line format."
+        }
+      ],
+      "answer_hash": "442d70454f43216dedd6f0eae17b8c7c19ff5d5639ca89f955b47e51cff23c4e"
+    },
+    {
+      "uid": "revise/14#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert these shelf quantities to a single JSON object. fern 15, dune 46, pine 68, oak 79, arch 18"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"fern\": 15, \"dune\": 46, \"pine\": 68, \"oak\": 79, \"arch\": 18}"
+        },
+        {
+          "role": "user",
+          "content": "Remove the arch entry. Move 1 units from pine to fern. Keep every other quantity the same. Output the revised JSON alone."
+        }
+      ],
+      "answer_hash": "229b4b4d5088384fbd87ad208ea09f8c029d0ff062e81ab952562addc9687d37"
+    },
+    {
+      "uid": "mbpp/858#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to count number of lists in a given list of lists and square the count.\ndef count_list(input_list):\nExample usage: assert count_list([[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]])==25\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "b16d9cca944311cf76112930d404f5500c922365b2639f547f223403ecee7f55"
+    },
+    {
+      "uid": "mbpp/701#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find the equilibrium index of the given array.\ndef equilibrium_index(arr):\nExample usage: assert equilibrium_index([1, 2, 3, 4, 1, 2, 3]) == 3\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "f3ea39f6e4db52b934af01fbdd94a718e881fc691cb83361152f93ae60dc077d"
+    },
+    {
+      "uid": "mbpp/688#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to get the length of a complex number.\ndef len_complex(a, b):\nExample usage: assert len_complex(3,4)==5.0\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "559aa45562b16b58f4729a0aba5155e5c842d7268e3984ed4e0f1d44b9e30269"
+    },
+    {
+      "uid": "mbpp/646#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to count number of cubes of size k in a cube of size n.\ndef No_of_cubes(N, K):\nExample usage: assert No_of_cubes(2,1) == 8\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "7b7cfcff2d40e1f31429cdf28335817ccaa7ee4b861577ca8b2f78b87256cf93"
+    },
+    {
+      "uid": "mbpp/958#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to convert an integer into a roman numeral.\ndef int_to_roman(num):\nExample usage: assert int_to_roman(1)==(\"I\")\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "e19148ef1c8c5fc580b63d78284ac709298b4ac24cf908510562f25a4f966f65"
+    },
+    {
+      "uid": "mbpp/928#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to convert a date of yyyy-mm-dd format to dd-mm-yyyy format.\ndef change_date_format(dt):\nExample usage: assert change_date_format('2026-01-02')=='02-01-2026'\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "3a0bedfe64c12104735ecf4cabe427f52ec5f4b157b413654cf9b93af3bbc70e"
+    },
+    {
+      "uid": "mbpp/933#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to convert camel case string to snake case string by using regex.\ndef camel_to_snake(text):\nExample usage: assert camel_to_snake('GoogleAssistant') == 'google_assistant'\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "31f344c13270e20a10d1cf8817e8fb4109ad2b6056a591b58efd25dd4ad37c83"
+    },
+    {
+      "uid": "read/mbpp/732#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\nimport re\n\ndef replace_specialchar(text):\n    return re.sub('[ ,.]', ':', text)\n\nreplace_specialchar('a b c,d e f')"
+        }
+      ],
+      "answer_hash": "eb1103c339d21461e0480567d2fbe072a35d8e6f4df3b7476c81abb914b6adef"
+    },
+    {
+      "uid": "mbpp/638#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to calculate wind chill index.\ndef wind_chill(v, t):\nExample usage: assert wind_chill(120,35)==40\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "17f1f1dba02631d5014c4063c4ff2157dca7b9d40f959c20c7f2dc680f98b042"
+    },
+    {
+      "uid": "mbpp/636#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to check if roots of a quadratic equation are reciprocal of each other or not.\ndef Check_Solution(a, b, c):\nExample usage: assert Check_Solution(2,0,2) == \"Yes\"\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "083649a6e4195aa9e74822285305c0ba3c4ce3f533199972d301153519884f7d"
+    },
+    {
+      "uid": "mbpp/820#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to check whether the given month number contains 28 days or not.\ndef check_monthnum_number(monthnum1):\nExample usage: assert check_monthnum_number(2)==True\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "205c2fdd128f69d2586d2c917b5031c06d1aeb481e5cee7d7a44cffd51f347b6"
+    },
+    {
+      "uid": "mbpp/959#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to find the average of a list.\ndef Average(lst):\nExample usage: assert Average([15, 9, 55, 41, 35, 20, 62, 49]) == 35.75\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "febef191c2fc5a45f6185abdfe390ecbfd747b112fe303c7e5605a5a5d3977ed"
+    },
+    {
+      "uid": "read/mbpp/679#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef access_key(ditionary, key):\n    return list(ditionary)[key]\n\naccess_key({'python': 10, 'java': 20, 'C++': 30}, 2)"
+        }
+      ],
+      "answer_hash": "c06426bf39ad2921138b17574a5f6477d7d661a553692686d4a87d1140a14869"
+    },
+    {
+      "uid": "mbpp/970#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find minimum of two numbers.\ndef min_of_two(x, y):\nExample usage: assert min_of_two(10,20)==10\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "5d41d11a21133b8d99527824b2211db93fe795e9aacff7b378195b6ead9447fe"
+    },
+    {
+      "uid": "mbpp/678#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to remove spaces from a given string.\ndef remove_spaces(str1):\nExample usage: assert remove_spaces(\"a b c\") == \"abc\"\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "28dcd6347de077efff1a0f53648cd4d7033a80666ae4ada4dea2e179400e3b75"
+    },
+    {
+      "uid": "mbpp/718#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to create a list taking alternate elements from another given list.\ndef alternate_elements(list1):\nExample usage: assert alternate_elements([\"red\", \"black\", \"white\", \"green\", \"orange\"])==['red', 'white', 'orange']\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "5ccbc78da939199dd58a7f471c7750c15dfe64415abd8430a17339612b1ecbb1"
+    },
+    {
+      "uid": "mbpp/715#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to convert the given string of integers into a tuple.\ndef str_to_tuple(test_str):\nExample usage: assert str_to_tuple(\"1, -5, 4, 6, 7\") == (1, -5, 4, 6, 7)\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "67646e9c02157a37ffea469a56b538d4cbaed5a248fb5f0aa9f95831dd144f1e"
+    },
+    {
+      "uid": "mbpp/648#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to exchange the position of every n-th value with (n+1)th value and (n+1)th value with n-th value in a given list.\ndef exchange_elements(lst):\nExample usage: assert exchange_elements([0,1,2,3,4,5])==[1, 0, 3, 2, 5, 4] \nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "546e63a151f89df0df746ababbc8151f6bbc69d7ad95907a0074afed100a4289"
+    },
+    {
+      "uid": "revise/32#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert these shelf quantities to a single JSON object. cloud 85, dock 51, key 74, cove 15, mist 37"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"cloud\": 85, \"dock\": 51, \"key\": 74, \"cove\": 15, \"mist\": 37}"
+        },
+        {
+          "role": "user",
+          "content": "Remove the key entry. Move 1 units from dock to cloud. Keep every other quantity the same. Output the revised JSON alone."
+        }
+      ],
+      "answer_hash": "0bd17100879d3dbb3b324e4a2b83cf4f4aeef969dc7d12d348950c107900e8f5"
+    },
+    {
+      "uid": "mbpp/885#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to check whether the two given strings are isomorphic to each other or not.\ndef is_Isomorphic(str1, str2):\nExample usage: assert is_Isomorphic(\"paper\",\"title\") == True\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "9282403ad774401da6e8c890dd1f9e0d6dddf192432ac57f9c476ee63d79816a"
+    },
+    {
+      "uid": "mbpp/793#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to find the last position of an element in a sorted array.\ndef last(arr, x, n):\nExample usage: assert last([1,2,3],1,3) == 0\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "61af2e7e53958f9c79ded36d5299dba83b50a1328a3452ffbe1926a464c36679"
+    },
+    {
+      "uid": "mbpp/915#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to rearrange positive and negative numbers in a given array using lambda function.\ndef rearrange_numbs(array_nums):\nExample usage: assert rearrange_numbs([-1, 2, -3, 5, 7, 8, 9, -10])==[2, 5, 7, 8, 9, -10, -3, -1]\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "1576abd64146b9832b6b576bf03547dec9e7d4a4e688d5125ef14c246daa579b"
+    },
+    {
+      "uid": "mbpp/631#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to replace whitespaces with an underscore and vice versa in a given string by using regex.\ndef replace_spaces(text):\nExample usage: assert replace_spaces('Jumanji The Jungle') == 'Jumanji_The_Jungle'\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "149550581c753be4b511fd4624ddd26e7b170e0c8ac1940da2ed1e8a29f47821"
+    },
+    {
+      "uid": "mbpp/653#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to group a sequence of key-value pairs into a dictionary of lists using collections module.\ndef grouping_dictionary(l):\nExample usage: assert grouping_dictionary([('yellow', 1), ('blue', 2), ('yellow', 3), ('blue', 4), ('red', 1)])== ({'yellow': [1, 3], 'blue': [2, 4], 'red': [1]})\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "4968e86204cd1808a0e17a60c9a84fd8b9233f5095b3d940ba5364d38195202b"
+    },
+    {
+      "uid": "read/mbpp/729#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef add_list(nums1, nums2):\n    result = map(lambda x, y: x + y, nums1, nums2)\n    return list(result)\n\nadd_list([1, 2], [3, 4])"
+        }
+      ],
+      "answer_hash": "5960c5d1b77ad8a59e4fbba700429d312e847c9ce5a4e822f40ff1746dfbdc98"
+    },
+    {
+      "uid": "mbpp/706#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find whether an array is subset of another array.\ndef is_subset(arr1, m, arr2, n):\nExample usage: assert is_subset([11, 1, 13, 21, 3, 7], 6, [11, 3, 7, 1], 4) == True\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "bd8f07e6b3630eb42e2a3679e4b8cd196b9a6a1c2288df170a93efa1312a4318"
+    },
+    {
+      "uid": "revise/65#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List these station names in uppercase, one per line. dock cloud clay pine key"
+        },
+        {
+          "role": "assistant",
+          "content": "DOCK\nCLOUD\nCLAY\nPINE\nKEY"
+        },
+        {
+          "role": "user",
+          "content": "Keep the order, remove DOCK and PINE, and append the suffix -74 to each remaining name. Use the same one-per-line format."
+        }
+      ],
+      "answer_hash": "064c34e587402adb0c19dd4ac2b07b05aa0c7ab7c2c6fbe639eea7c7932ac0ae"
+    },
+    {
+      "uid": "mbpp/835#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to find the slope of a line.\ndef slope(x1, y1, x2, y2):\nExample usage: assert slope(4,2,2,5) == -1.5\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "fe6efcbf4963db65257003d18674c2f01fb9fa7a4c9a57b7f6b916117d7a3929"
+    },
+    {
+      "uid": "revise/22#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert these shelf quantities to a single JSON object. pine 62, dune 21, arch 38, sun 88, oak 39"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"pine\": 62, \"dune\": 21, \"arch\": 38, \"sun\": 88, \"oak\": 39}"
+        },
+        {
+          "role": "user",
+          "content": "Remove the sun entry. Move 1 units from dune to pine. Keep every other quantity the same. Output the revised JSON alone."
+        }
+      ],
+      "answer_hash": "7d0778c6da29e039deabe179bad16245ffacac0d2d4f74bde1a2a4f4e00187a4"
+    },
+    {
+      "uid": "mbpp/816#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to clear the values of the given tuples.\ndef clear_tuple(test_tup):\nExample usage: assert clear_tuple((1, 5, 3, 6, 8)) == ()\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "9482fed30ed58524871d79dbbc1e62b863f7ec03c043e11f576a47e822a0724b"
+    },
+    {
+      "uid": "mbpp/668#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to replace multiple occurence of character by single.\ndef replace(string, char):\nExample usage: assert replace('peep','e') == 'pep'\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "4e5b599a775297e463224dbdfbb2b53dc955151f4cf8ce2019addcba7799bf75"
+    },
+    {
+      "uid": "mbpp/806#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find maximum run of uppercase characters in the given string.\ndef max_run_uppercase(test_str):\nExample usage: assert max_run_uppercase('GeMKSForGERksISBESt') == 5\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "f567930dfd8caed5fd832f3e61e60ed28d15bec1f0dab93c8ff081424fb9c02e"
+    },
+    {
+      "uid": "mbpp/764#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to count numeric values in a given string.\ndef number_ctr(str):\nExample usage: assert number_ctr('program2bedone') == 1\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "28d2323c02249cf022dcb6e35b0bafc7d81b174f12e35effb72b499d61763edb"
+    },
+    {
+      "uid": "mbpp/621#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to increment the numeric values in the given strings by k.\ndef increment_numerics(test_list, K):\nExample usage: assert increment_numerics([\"MSM\", \"234\", \"is\", \"98\", \"123\", \"best\", \"4\"] , 6) == ['MSM', '240', 'is', '104', '129', 'best', '10']\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "f8b11799e8144e4c4b93c21e8e946ba0fd9a28f4b68abf156a89032ffb9dbb61"
+    },
+    {
+      "uid": "read/mbpp/608#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef bell_Number(n):\n    bell = [[0 for i in range(n + 1)] for j in range(n + 1)]\n    bell[0][0] = 1\n    for i in range(1, n + 1):\n        bell[i][0] = bell[i - 1][i - 1]\n        for j in range(1, i + 1):\n            bell[i][j] = bell[i - 1][j - 1] + bell[i][j - 1]\n    return bell[n][0]\n\nbell_Number(3)"
+        }
+      ],
+      "answer_hash": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+    },
+    {
+      "uid": "read/mbpp/670#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef decreasing_trend(nums):\n    if sorted(nums) == nums:\n        return True\n    else:\n        return False\n\ndecreasing_trend([1, 2, 3])"
+        }
+      ],
+      "answer_hash": "3cbc87c7681f34db4617feaa2c8801931bc5e42d8d0f560e756dd4cd92885f18"
+    },
+    {
+      "uid": "revise/6#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert these shelf quantities to a single JSON object. pine 32, dock 64, arch 34, mist 39, oak 28"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"pine\": 32, \"dock\": 64, \"arch\": 34, \"mist\": 39, \"oak\": 28}"
+        },
+        {
+          "role": "user",
+          "content": "Remove the oak entry. Move 1 units from arch to pine. Keep every other quantity the same. Output the revised JSON alone."
+        }
+      ],
+      "answer_hash": "485382af832786b2e8a49a1b17d83f2d93af2176702261f4622d012ce8a456a3"
+    },
+    {
+      "uid": "read/mbpp/845#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\nimport math\n\ndef find_Digits(n):\n    if n < 0:\n        return 0\n    if n <= 1:\n        return 1\n    x = n * math.log10(n / math.e) + math.log10(2 * math.pi * n) / 2.0\n    return math.floor(x) + 1\n\nfind_Digits(5)"
+        }
+      ],
+      "answer_hash": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+    },
+    {
+      "uid": "mbpp/732#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to replace all occurrences of spaces, commas, or dots with a colon.\ndef replace_specialchar(text):\nExample usage: assert replace_specialchar('Python language, Programming language.')==('Python:language::Programming:language:')\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "7bd90ea74c27fb9f09825170faf34b4ae05f65d0b0e5b0e00e51ab5a11776c2f"
+    },
+    {
+      "uid": "revise/37#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List these station names in uppercase, one per line. cove key dock fern lake"
+        },
+        {
+          "role": "assistant",
+          "content": "COVE\nKEY\nDOCK\nFERN\nLAKE"
+        },
+        {
+          "role": "user",
+          "content": "Keep the order, remove KEY and LAKE, and append the suffix -73 to each remaining name. Use the same one-per-line format."
+        }
+      ],
+      "answer_hash": "ee852e6fc1eee1a6bd690597bdf5d6503fe7c3f949bc7cb661d22786ee4ecf9d"
+    },
+    {
+      "uid": "mbpp/941#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to count the elements in a list until an element is a tuple.\ndef count_elim(num):\nExample usage: assert count_elim([10,20,30,(10,20),40])==3\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "42bca9125ade17f083248da21c41790bcda57ebb4273fa267dde4bcd3c9c54d2"
+    },
+    {
+      "uid": "mbpp/768#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to check for odd parity of a given number.\ndef check_Odd_Parity(x):\nExample usage: assert check_Odd_Parity(13) == True\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "2657d309de6c97b3e27aa1fb024cdbc13adafe1df2fa582d8011a9251774a3da"
+    },
+    {
+      "uid": "read/mbpp/781#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\nimport math\n\ndef count_Divisors(n):\n    count = 0\n    for i in range(1, int(math.sqrt(n)) + 2):\n        if n % i == 0:\n            if n // i == i:\n                count = count + 1\n            else:\n                count = count + 2\n    if count % 2 == 0:\n        return 'Even'\n    else:\n        return 'Odd'\n\ncount_Divisors(100)"
+        }
+      ],
+      "answer_hash": "e622003163d3975945dc10c132f6647ab08052103e4397e17bb79196923d6801"
+    },
+    {
+      "uid": "mbpp/605#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to check if the given integer is a prime number.\ndef prime_num(num):\nExample usage: assert prime_num(13)==True\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "257886c2c3523a60b2a45526536225c2aee37d7ecaa5d1f8d1f3b01cdbd89b96"
+    },
+    {
+      "uid": "mbpp/811#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to check if two lists of tuples are identical or not.\ndef check_identical(test_list1, test_list2):\nExample usage: assert check_identical([(10, 4), (2, 5)], [(10, 4), (2, 5)]) == True\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "89ba9ddc829be5177a1bd17abd4e81c4dbd3db9e3de5d953c1a47996960746ff"
+    },
+    {
+      "uid": "mbpp/723#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to count the same pair in two given lists using map function.\ndef count_same_pair(nums1, nums2):\nExample usage: assert count_same_pair([1, 2, 3, 4, 5, 6, 7, 8],[2, 2, 3, 1, 2, 6, 7, 9])==4\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "b8a73a692e0a5fe2389fbf45d517bc564bc392031de77806100cac866a0eaa6d"
+    },
+    {
+      "uid": "mbpp/855#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to check for even parity of a given number.\ndef check_Even_Parity(x):\nExample usage: assert check_Even_Parity(10) == True\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "73891b1d6c5f13af902f5888ff550a9a716d9aa3c87998985b6195c9e5538503"
+    },
+    {
+      "uid": "revise/63#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List these station names in uppercase, one per line. cloud pine bay key lake"
+        },
+        {
+          "role": "assistant",
+          "content": "CLOUD\nPINE\nBAY\nKEY\nLAKE"
+        },
+        {
+          "role": "user",
+          "content": "Keep the order, remove CLOUD and LAKE, and append the suffix -79 to each remaining name. Use the same one-per-line format."
+        }
+      ],
+      "answer_hash": "22b00b7702a292e8173aea4b23b2b30e4f525dcc1eef21b0535a81abf577063e"
+    },
+    {
+      "uid": "mbpp/679#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to access dictionary key’s element by index.\ndef access_key(ditionary, key):\nExample usage: assert access_key({'physics': 80, 'math': 90, 'chemistry': 86},0)== 'physics'\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "a129ca314f19abeaa7d80151db94c7392677e6c4198c954d229e18f919246d82"
+    },
+    {
+      "uid": "mbpp/913#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to check for a number at the end of a string.\ndef end_num(string):\nExample usage: assert end_num('abcdef')==False\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "8540fd95fe04615aa3906bb059b2abb32556003392210654bcb7a6df3ba49e7b"
+    },
+    {
+      "uid": "mbpp/892#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to remove multiple spaces in a string.\ndef remove_spaces(text):\nExample usage: assert remove_spaces('python  program')==('python program')\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "2afcf5bd66e2e67b9d3fbee7ea50ce97b9f46b5c365f440ef558a6d61bfa4a01"
+    },
+    {
+      "uid": "read/mbpp/737#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\nimport re\nregex = '^[aeiouAEIOU][A-Za-z0-9_]*'\n\ndef check_str(string):\n    if re.search(regex, string):\n        return 'Valid'\n    else:\n        return 'Invalid'\n\ncheck_str('dawood')"
+        }
+      ],
+      "answer_hash": "1d404ebbb7ba4bf09bde30e3abb97a8248b948942ebf9ea7deb50cf22c5ad9f2"
+    },
+    {
+      "uid": "mbpp/945#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to convert the given tuples into set.\ndef tuple_to_set(t):\nExample usage: assert tuple_to_set(('x', 'y', 'z') ) == {'y', 'x', 'z'}\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "6dbac7a21d096dbd2a3b8385e8e0a16e60ee76bd486add35fd8e16f1082c0e3d"
+    },
+    {
+      "uid": "mbpp/610#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to remove the k'th element from a given list.\ndef remove_kth_element(list1, L):\nExample usage: assert remove_kth_element([1,1,2,3,4,4,5,1],3)==[1, 1, 3, 4, 4, 5, 1]\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "ae4737403e2f0d61e291ffd6965bed597a898844747169fb901ef24bbee052a2"
+    },
+    {
+      "uid": "mbpp/779#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to count the number of unique lists within a list.\ndef unique_sublists(list1):\nExample usage: assert unique_sublists([[1, 3], [5, 7], [1, 3], [13, 15, 17], [5, 7], [9, 11]])=={(1, 3): 2, (5, 7): 2, (13, 15, 17): 1, (9, 11): 1}\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "06aea12bebd28b1d6cf8125e2929204028479ad3ab6c7bab22860d0e8adb64b8"
+    },
+    {
+      "uid": "mbpp/665#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to shift first element to the end of given list.\ndef move_last(num_list):\nExample usage: assert move_last([1,2,3,4]) == [2,3,4,1]\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "c4c2cc693043747d3707310373b6eaaa26188a11facea9722a1c7fd6decca8d8"
+    },
+    {
+      "uid": "read/mbpp/869#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef remove_list_range(list1, leftrange, rigthrange):\n    result = [i for i in list1 if min(i) >= leftrange and max(i) <= rigthrange]\n    return result\n\nremove_list_range([[2], [0], [1, 2, 3], [0, 1, 2, 3, 6, 7], [9, 11], [13, 14, 15, 17]], 1, 3)"
+        }
+      ],
+      "answer_hash": "8ab330df82dadf918964df0a573864c16c7bab04e9e3e9563b8957936361f95d"
+    },
+    {
+      "uid": "revise/1#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List these station names in uppercase, one per line. oak bay lake cloud clay"
+        },
+        {
+          "role": "assistant",
+          "content": "OAK\nBAY\nLAKE\nCLOUD\nCLAY"
+        },
+        {
+          "role": "user",
+          "content": "Keep the order, remove BAY and CLOUD, and append the suffix -12 to each remaining name. Use the same one-per-line format."
+        }
+      ],
+      "answer_hash": "1dd3a902b927055a8ee12e14642caae10b7200fa6dc40d02d0ebccd80e5c8270"
+    },
+    {
+      "uid": "revise/48#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert these shelf quantities to a single JSON object. arch 56, clay 33, dune 34, cloud 21, cove 35"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"arch\": 56, \"clay\": 33, \"dune\": 34, \"cloud\": 21, \"cove\": 35}"
+        },
+        {
+          "role": "user",
+          "content": "Remove the cove entry. Move 2 units from cloud to clay. Keep every other quantity the same. Output the revised JSON alone."
+        }
+      ],
+      "answer_hash": "3aebcfa4f46fa266552ebd12a3d8927a6a8010f692a31b328caaeec86f766a0e"
+    },
+    {
+      "uid": "mbpp/908#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find the fixed point in the given array.\ndef find_fixed_point(arr, n):\nExample usage: assert find_fixed_point([-10, -1, 0, 3, 10, 11, 30, 50, 100],9) == 3\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "4f8178e1a5c24571c47358558773c413b00aec68de6709930716459cafa3a609"
+    },
+    {
+      "uid": "revise/61#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List these station names in uppercase, one per line. arch cove dune pine oak"
+        },
+        {
+          "role": "assistant",
+          "content": "ARCH\nCOVE\nDUNE\nPINE\nOAK"
+        },
+        {
+          "role": "user",
+          "content": "Keep the order, remove ARCH and PINE, and append the suffix -44 to each remaining name. Use the same one-per-line format."
+        }
+      ],
+      "answer_hash": "ef4e8db65f0c9bb4e845a2d55b57139033552f2afff1e4eeb22fd4c56e7a97b4"
+    },
+    {
+      "uid": "read/mbpp/612#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef merge(lst):\n    return [list(ele) for ele in list(zip(*lst))]\n\nmerge([[1, 2], [3, 4], [5, 6], [7, 8]])"
+        }
+      ],
+      "answer_hash": "c5c2b6ece55a51225f1d0d36d812e28a836f7146663b69f8def8babaf4e3d659"
+    },
+    {
+      "uid": "mbpp/845#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to count the number of digits in factorial of a given number.\ndef find_Digits(n):\nExample usage: assert find_Digits(7) == 4\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "4310e558b029a9b22e406c7ef39af20c90467b56925f5120c3792c5b6e7d305e"
+    },
+    {
+      "uid": "mbpp/745#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find numbers within a given range where every number is divisible by every digit it contains.\ndef divisible_by_digits(startnum, endnum):\nExample usage: assert divisible_by_digits(1,22)==[1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 15, 22]\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "7bdd3befe15ebc2c3b2cd85ba4f63b6791a71b8d2944a136e4b29c89dc85116e"
+    },
+    {
+      "uid": "mbpp/781#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to check whether the count of divisors is even or odd.\ndef count_Divisors(n):\nExample usage: assert count_Divisors(10) == \"Even\"\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "78d21024a385e0db65fc53ae3aacbae7437768034831c728b4ebe262221b2d68"
+    },
+    {
+      "uid": "mbpp/709#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to count unique keys for each value present in the tuple.\ndef get_unique(test_list):\nExample usage: assert get_unique([(3, 4), (1, 2), (2, 4), (8, 2), (7, 2), (8, 1), (9, 1), (8, 4), (10, 4)] ) == '{4: 4, 2: 3, 1: 2}'\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "06a3e7fd6f8ff58a705c0075cd9b25bcb8864a7fe5897b39926d3e5914aa61b5"
+    },
+    {
+      "uid": "mbpp/775#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to check whether every odd index contains odd numbers of a given list.\ndef odd_position(nums):\nExample usage: assert odd_position([2,1,4,3,6,7,6,3]) == True\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "0458cca8cb1dac5a3d297b3966558597151611cb5c01d2ea1608eb8cc5b0597f"
+    },
+    {
+      "uid": "mbpp/762#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to check whether the given month number contains 30 days or not.\ndef check_monthnumber_number(monthnum3):\nExample usage: assert check_monthnumber_number(6)==True\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "a1d9f3a1103e46407af9159034191bb8f2088b1a34d99b857924399d632bda18"
+    },
+    {
+      "uid": "read/mbpp/777#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef find_Sum(arr, n):\n    arr.sort()\n    sum = arr[0]\n    for i in range(0, n - 1):\n        if arr[i] != arr[i + 1]:\n            sum = sum + arr[i + 1]\n    return sum\n\nfind_Sum([1, 10, 9, 4, 2, 10, 10, 45, 4], 9)"
+        }
+      ],
+      "answer_hash": "7f2253d7e228b22a08bda1f09c516f6fead81df6536eb02fa991a34bb38d9be8"
+    },
+    {
+      "uid": "mbpp/667#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to count number of vowels in the string.\ndef Check_Vow(string, vowels):\nExample usage: assert Check_Vow('corner','AaEeIiOoUu') == 2\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "71fe441021607024bd6285d80827066770c19ccba55a8cdbad8128db5224e7c7"
+    },
+    {
+      "uid": "read/mbpp/958#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef int_to_roman(num):\n    val = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1]\n    syb = ['M', 'CM', 'D', 'CD', 'C', 'XC', 'L', 'XL', 'X', 'IX', 'V', 'IV', 'I']\n    roman_num = ''\n    i = 0\n    while num > 0:\n        for _ in range(num // val[i]):\n            roman_num += syb[i]\n            num -= val[i]\n        i += 1\n    return roman_num\n\nint_to_roman(50)"
+        }
+      ],
+      "answer_hash": "f18ebf4864ff9dc6a7829ac3ddd4bbd15de170f6376ba464fb992510b91ada22"
+    },
+    {
+      "uid": "revise/74#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert these shelf quantities to a single JSON object. fern 50, bay 91, arch 49, cove 44, dock 75"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"fern\": 50, \"bay\": 91, \"arch\": 49, \"cove\": 44, \"dock\": 75}"
+        },
+        {
+          "role": "user",
+          "content": "Remove the dock entry. Move 3 units from cove to arch. Keep every other quantity the same. Output the revised JSON alone."
+        }
+      ],
+      "answer_hash": "35fdc515257360dce786d2491e8530098d80ad6abb60204eef90a9e3c6eb7db9"
+    },
+    {
+      "uid": "mbpp/620#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find the largest subset where each pair is divisible.\ndef largest_subset(a, n):\nExample usage: assert largest_subset([ 1, 3, 6, 13, 17, 18 ], 6) == 4\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "a2a760f104ddfee43add846bc278dd1e77749395fb9db4f6df3666019a55c3be"
+    },
+    {
+      "uid": "mbpp/871#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to check whether the given strings are rotations of each other or not.\ndef are_Rotations(string1, string2):\nExample usage: assert are_Rotations(\"abc\",\"cba\") == False\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "3a34a2b3a53ef7e7ab649c1eb0be72a5fb000642f8a080c047551a44fde7579a"
+    },
+    {
+      "uid": "mbpp/763#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to find the minimum difference between any two elements in a given array.\ndef find_Min_Diff(arr, n):\nExample usage: assert find_Min_Diff((1,5,3,19,18,25),6) == 1\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "7f7b86958650468940aa088893a9d72d94b677cfdd0336fbfaab4806a8a6ad2c"
+    },
+    {
+      "uid": "read/mbpp/616#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef tuple_modulo(test_tup1, test_tup2):\n    res = tuple((ele1 % ele2 for ele1, ele2 in zip(test_tup1, test_tup2)))\n    return res\n\ntuple_modulo((11, 5, 6, 7), (6, 7, 8, 6))"
+        }
+      ],
+      "answer_hash": "c43b1a23b1621ed468c7bfde98ffc68ed127a102aa03428d851c91890dc5db4b"
+    },
+    {
+      "uid": "revise/68#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert these shelf quantities to a single JSON object. oak 85, clay 37, bay 62, arch 20, cloud 22"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"oak\": 85, \"clay\": 37, \"bay\": 62, \"arch\": 20, \"cloud\": 22}"
+        },
+        {
+          "role": "user",
+          "content": "Remove the bay entry. Move 1 units from clay to oak. Keep every other quantity the same. Output the revised JSON alone."
+        }
+      ],
+      "answer_hash": "c1b0a57b85d4178874399f2dbcb1e1d516013a3752a772151be5634cd6161a66"
+    },
+    {
+      "uid": "read/mbpp/744#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef check_none(test_tup):\n    res = any(map(lambda ele: ele is None, test_tup))\n    return res\n\ncheck_none((7, 8, 9, 11, 14))"
+        }
+      ],
+      "answer_hash": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "uid": "read/mbpp/684#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef count_Char(str, x):\n    count = 0\n    for i in range(len(str)):\n        if str[i] == x:\n            count += 1\n    n = 10\n    repititions = n // len(str)\n    count = count * repititions\n    l = n % len(str)\n    for i in range(l):\n        if str[i] == x:\n            count += 1\n    return count\n\ncount_Char('abca', 'c')"
+        }
+      ],
+      "answer_hash": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+    },
+    {
+      "uid": "read/mbpp/790#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef even_position(nums):\n    return all((nums[i] % 2 == i % 2 for i in range(len(nums))))\n\neven_position([1, 2, 3])"
+        }
+      ],
+      "answer_hash": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "uid": "read/mbpp/745#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef divisible_by_digits(startnum, endnum):\n    return [n for n in range(startnum, endnum + 1) if not any(map(lambda x: int(x) == 0 or n % int(x) != 0, str(n)))]\n\ndivisible_by_digits(1, 15)"
+        }
+      ],
+      "answer_hash": "548c434c565ce2a4ea77ea06db3c4fcfa3d4189ef6847443896dabb9aba84d89"
+    },
+    {
+      "uid": "revise/38#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert these shelf quantities to a single JSON object. cove 69, oak 71, dune 28, key 48, bay 21"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"cove\": 69, \"oak\": 71, \"dune\": 28, \"key\": 48, \"bay\": 21}"
+        },
+        {
+          "role": "user",
+          "content": "Remove the bay entry. Move 1 units from key to cove. Keep every other quantity the same. Output the revised JSON alone."
+        }
+      ],
+      "answer_hash": "8679c4d9e5de81dcf0e3a9427899c816ad0c194421fab581ba77ee2e87972d1b"
+    },
+    {
+      "uid": "revise/20#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert these shelf quantities to a single JSON object. dock 33, arch 63, dune 55, pine 74, cloud 41"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"dock\": 33, \"arch\": 63, \"dune\": 55, \"pine\": 74, \"cloud\": 41}"
+        },
+        {
+          "role": "user",
+          "content": "Remove the pine entry. Move 1 units from dune to dock. Keep every other quantity the same. Output the revised JSON alone."
+        }
+      ],
+      "answer_hash": "b33c7a63d7d51d953b54679dacb9336454064c10e33b1b232381b8c4f8bcac4d"
+    },
+    {
+      "uid": "read/mbpp/895#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef max_sum_subseq(A):\n    n = len(A)\n    if n == 1:\n        return A[0]\n    look_up = [None] * n\n    look_up[0] = A[0]\n    look_up[1] = max(A[0], A[1])\n    for i in range(2, n):\n        look_up[i] = max(look_up[i - 1], look_up[i - 2] + A[i])\n        look_up[i] = max(look_up[i], A[i])\n    return look_up[n - 1]\n\nmax_sum_subseq([1, 2, 9, 5, 6, 0, 5, 12, 7])"
+        }
+      ],
+      "answer_hash": "59e19706d51d39f66711c2653cd7eb1291c94d9b55eb14bda74ce4dc636d015a"
+    },
+    {
+      "uid": "read/mbpp/915#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef rearrange_numbs(array_nums):\n    result = sorted(array_nums, key=lambda i: 0 if i == 0 else -1 / i)\n    return result\n\nrearrange_numbs([10, 15, 14, 13, -18, 12, -20])"
+        }
+      ],
+      "answer_hash": "dd9814550835123e54a1d699fae64e91d77629ba89cd18c0c57366705a1e17eb"
+    },
+    {
+      "uid": "mbpp/844#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to find the kth element in an array containing odd elements first and then even elements.\ndef get_Number(n, k):\nExample usage: assert get_Number(8,5) == 2\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "b24a302fd0d1395230e3713d64be1d8724381982763a3700cac5065906aaa2a3"
+    },
+    {
+      "uid": "mbpp/918#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to count coin change.\ndef coin_change(S, m, n):\nExample usage: assert coin_change([1, 2, 3],3,4)==4\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "877f119dc85b1fe85198b9e4723d2498e285c2fb7c6d08d97042cb5f04909436"
+    },
+    {
+      "uid": "mbpp/614#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find the cumulative sum of all the values that are present in the given tuple list.\ndef cummulative_sum(test_list):\nExample usage: assert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "5bf063d3b5e89831c33f22334270f1ee362138d723d5b04887e55740932f08fa"
+    },
+    {
+      "uid": "mbpp/869#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to remove sublists from a given list of lists, which are outside a given range.\ndef remove_list_range(list1, leftrange, rigthrange):\nExample usage: assert remove_list_range([[2], [0], [1, 2, 3], [0, 1, 2, 3, 6, 7], [9, 11], [13, 14, 15, 17]],13,17)==[[13, 14, 15, 17]]\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "164b13f58f87286d926bb61307c5c92d874502f14c305e6cb6957ddd01276cc6"
+    },
+    {
+      "uid": "read/mbpp/782#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef Odd_Length_Sum(arr):\n    Sum = 0\n    l = len(arr)\n    for i in range(l):\n        Sum += ((i + 1) * (l - i) + 1) // 2 * arr[i]\n    return Sum\n\nOdd_Length_Sum([1, 2, 1, 2])"
+        }
+      ],
+      "answer_hash": "e629fa6598d732768f7c726b4b621285f9c3b85303900aa912017db7617d8bdb"
+    },
+    {
+      "uid": "mbpp/722#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to filter the height and width of students which are stored in a dictionary.\ndef filter_data(students, h, w):\nExample usage: assert filter_data({'Cierra Vega': (6.2, 70), 'Alden Cantrell': (5.9, 65), 'Kierra Gentry': (6.0, 68), 'Pierre Cox': (5.8, 66)},6.0,70)=={'Cierra Vega': (6.2, 70)}\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "1f909a57feff4791092d4a0cff70969ed7f7ee4fed1dbe9bf47828e30cb4cd05"
+    },
+    {
+      "uid": "read/mbpp/658#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef max_occurrences(list1):\n    max_val = 0\n    result = list1[0]\n    for i in list1:\n        occu = list1.count(i)\n        if occu > max_val:\n            max_val = occu\n            result = i\n    return result\n\nmax_occurrences([1, 3, 5, 7, 1, 3, 13, 15, 17, 5, 7, 9, 1, 11])"
+        }
+      ],
+      "answer_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    {
+      "uid": "read/mbpp/775#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef odd_position(nums):\n    return all((nums[i] % 2 == i % 2 for i in range(len(nums))))\n\nodd_position([4, 1, 2])"
+        }
+      ],
+      "answer_hash": "3cbc87c7681f34db4617feaa2c8801931bc5e42d8d0f560e756dd4cd92885f18"
+    },
+    {
+      "uid": "read/mbpp/661#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef max_sum_of_three_consecutive(arr, n):\n    sum = [0 for k in range(n)]\n    if n >= 1:\n        sum[0] = arr[0]\n    if n >= 2:\n        sum[1] = arr[0] + arr[1]\n    if n > 2:\n        sum[2] = max(sum[1], max(arr[1] + arr[2], arr[0] + arr[2]))\n    for i in range(3, n):\n        sum[i] = max(max(sum[i - 1], sum[i - 2] + arr[i]), arr[i] + arr[i - 1] + sum[i - 3])\n    return sum[n - 1]\n\nmax_sum_of_three_consecutive([3000, 2000, 1000, 3, 10], 5)"
+        }
+      ],
+      "answer_hash": "9e3816a4198e3722c9c9f9bc0217e092a2626b995bf820682a3dd9a2288d6f6f"
+    },
+    {
+      "uid": "read/mbpp/805#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef max_sum_list(lists):\n    return max(lists, key=sum)\n\nmax_sum_list([[3, 2, 1], [6, 5, 4], [12, 11, 10]])"
+        }
+      ],
+      "answer_hash": "24a24099aee7c07b34ddda7bc45a4430a8db22116d054a73448a440945970f65"
+    },
+    {
+      "uid": "mbpp/786#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to locate the right insertion point for a specified value in sorted order.\ndef right_insertion(a, x):\nExample usage: assert right_insertion([1,2,4,5],6)==4\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "08d71502d2beb0f3c685eccfbd62918b226ec7ea6ec96ea69b0890ead5b35952"
+    },
+    {
+      "uid": "mbpp/736#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to locate the left insertion point for a specified value in sorted order.\ndef left_insertion(a, x):\nExample usage: assert left_insertion([1,2,4,5],6)==4\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "5b7516c322640ae5651ca95c98b5cc18cc56756605b4de833c13250197f476a7"
+    },
+    {
+      "uid": "revise/19#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List these station names in uppercase, one per line. bay clay dune oak key"
+        },
+        {
+          "role": "assistant",
+          "content": "BAY\nCLAY\nDUNE\nOAK\nKEY"
+        },
+        {
+          "role": "user",
+          "content": "Keep the order, remove DUNE and KEY, and append the suffix -63 to each remaining name. Use the same one-per-line format."
+        }
+      ],
+      "answer_hash": "7120508613376d77e47bb37a3a8111ec75c94eedd04ca27d3981a06a40806029"
+    },
+    {
+      "uid": "revise/8#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert these shelf quantities to a single JSON object. arch 62, clay 70, pine 77, fern 57, dune 27"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"arch\": 62, \"clay\": 70, \"pine\": 77, \"fern\": 57, \"dune\": 27}"
+        },
+        {
+          "role": "user",
+          "content": "Remove the dune entry. Move 1 units from clay to arch. Keep every other quantity the same. Output the revised JSON alone."
+        }
+      ],
+      "answer_hash": "49908c00d6a7fccd7c8a868a87f6695b55c16611d25dfff22ca966c0b6dd1d6b"
+    },
+    {
+      "uid": "mbpp/929#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to count repeated items of a tuple.\ndef count_tuplex(tuplex, value):\nExample usage: assert count_tuplex((2, 4, 5, 6, 2, 3, 4, 4, 7),4)==3\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "ddf8f53e58681cd4e4e4f36333b9e3982789c5bbeaac96d8a7ded255c16fbec0"
+    },
+    {
+      "uid": "revise/53#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List these station names in uppercase, one per line. fern mist pine dock lake"
+        },
+        {
+          "role": "assistant",
+          "content": "FERN\nMIST\nPINE\nDOCK\nLAKE"
+        },
+        {
+          "role": "user",
+          "content": "Keep the order, remove MIST and DOCK, and append the suffix -16 to each remaining name. Use the same one-per-line format."
+        }
+      ],
+      "answer_hash": "209f7dac844a71348543fccd331c1da3c55732d7d2aed4003e163c5588f96c66"
+    },
+    {
+      "uid": "mbpp/859#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to generate all sublists of a given list.\ndef sub_lists(my_list):\nExample usage: assert sub_lists([10, 20, 30, 40])==[[], [10], [20], [30], [40], [10, 20], [10, 30], [10, 40], [20, 30], [20, 40], [30, 40], [10, 20, 30], [10, 20, 40], [10, 30, 40], [20, 30, 40], [10, 20, 30, 40]]\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "50803a936abedbefc235970787e9a1bfe6908a537150183c946b9b47d314a1eb"
+    },
+    {
+      "uid": "read/mbpp/906#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\nimport re\n\ndef extract_date(url):\n    return re.findall('/(\\\\d{4})/(\\\\d{1,2})/(\\\\d{1,2})/', url)\n\nextract_date('https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/')"
+        }
+      ],
+      "answer_hash": "1d61a37817966bbafbd1fcdcb1ea2264941e0eee0318b2995a628c3147bd4169"
+    },
+    {
+      "uid": "read/mbpp/956#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\nimport re\n\ndef split_list(text):\n    return re.findall('[A-Z][^A-Z]*', text)\n\nsplit_list('ApmlifyingTheBlack+DeveloperCommunity')"
+        }
+      ],
+      "answer_hash": "9e9789d37b1710c673b59bf694b6251fb28d3d661c469a2ca616c9a054ba570a"
+    },
+    {
+      "uid": "mbpp/662#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to sort a list in a dictionary.\ndef sorted_dict(dict1):\nExample usage: assert sorted_dict({'n1': [2, 3, 1], 'n2': [5, 1, 2], 'n3': [3, 2, 4]})=={'n1': [1, 2, 3], 'n2': [1, 2, 5], 'n3': [2, 3, 4]}\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "d8aac5b6d37415e741212d6932af1f6b4003514ce582e7c5d7ad5c4b337985a1"
+    },
+    {
+      "uid": "read/mbpp/690#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef mul_consecutive_nums(nums):\n    result = [b * a for a, b in zip(nums[:-1], nums[1:])]\n    return result\n\nmul_consecutive_nums([4, 5, 8, 9, 6, 10])"
+        }
+      ],
+      "answer_hash": "150bb140a69af0195489b7675cfb3309ee08d92449f060a52ef427e6eaa77cca"
+    },
+    {
+      "uid": "revise/64#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert these shelf quantities to a single JSON object. lake 15, fern 67, cove 33, dock 44, sun 24"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"lake\": 15, \"fern\": 67, \"cove\": 33, \"dock\": 44, \"sun\": 24}"
+        },
+        {
+          "role": "user",
+          "content": "Remove the sun entry. Move 2 units from dock to fern. Keep every other quantity the same. Output the revised JSON alone."
+        }
+      ],
+      "answer_hash": "52982bfabf12aa554fb5a73d6cdb3cbaacaa23931e2c0d4608427ff8363056e8"
+    },
+    {
+      "uid": "read/mbpp/857#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef listify_list(list1):\n    result = list(map(list, list1))\n    return result\n\nlistify_list(['python'])"
+        }
+      ],
+      "answer_hash": "5b5a7fdb7bfe399660616b2c9453826c0bb93f2f0372c8443ea09fae4affb26e"
+    },
+    {
+      "uid": "read/mbpp/951#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef max_similar_indices(test_list1, test_list2):\n    res = [(max(x[0], y[0]), max(x[1], y[1])) for x, y in zip(test_list1, test_list2)]\n    return res\n\nmax_similar_indices([(3, 5), (7, 8), (6, 2)], [(6, 5), (9, 11), (9, 15)])"
+        }
+      ],
+      "answer_hash": "d26a4e5e57d5e880fbc5f62269d2b78c8e93b0374a91d202531400d1ac436a6a"
+    },
+    {
+      "uid": "mbpp/734#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to find sum of products of all possible subarrays.\ndef sum_Of_Subarray_Prod(arr, n):\nExample usage: assert sum_Of_Subarray_Prod([1,2,3],3) == 20\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "4b39b1b5ce619695a7a9e4f79d0d5690c41574acd9baf92ddfeb0a03ee613e93"
+    },
+    {
+      "uid": "mbpp/937#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to count the most common character in a given string.\ndef max_char(str1):\nExample usage: assert max_char(\"hello world\")==('l')\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "b9bdc2bb87085cf519e649794944c26a9ed57c49a74e1edd7d0c0e8b5afe3cfe"
+    },
+    {
+      "uid": "read/mbpp/972#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef concatenate_nested(test_tup1, test_tup2):\n    res = test_tup1 + test_tup2\n    return res\n\nconcatenate_nested((1, 2), (3, 4))"
+        }
+      ],
+      "answer_hash": "d22b0938cbab1cb3dcbc19474252238951ef336135e7bbc9898711572be5088b"
+    },
+    {
+      "uid": "mbpp/753#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find minimum k records from tuple list.\ndef min_k(test_list, K):\nExample usage: assert min_k([('Manjeet', 10), ('Akshat', 4), ('Akash', 2), ('Nikhil', 8)], 2) == [('Akash', 2), ('Akshat', 4)]\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "4fa941d0b290dde413fac055162fc4803d71f6d89f1cb8ceea4b0964cfe1a814"
+    },
+    {
+      "uid": "revise/44#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert these shelf quantities to a single JSON object. bay 32, key 55, lake 70, pine 56, mist 75"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"bay\": 32, \"key\": 55, \"lake\": 70, \"pine\": 56, \"mist\": 75}"
+        },
+        {
+          "role": "user",
+          "content": "Remove the mist entry. Move 1 units from lake to bay. Keep every other quantity the same. Output the revised JSON alone."
+        }
+      ],
+      "answer_hash": "6876ede14b96f8ce88b509c5a6ecb4eca2627d1c6cca7e393ba9352b196717c2"
+    },
+    {
+      "uid": "mbpp/865#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to print n-times a list using map function.\ndef ntimes_list(nums, n):\nExample usage: assert ntimes_list([1, 2, 3, 4, 5, 6, 7],3)==[3, 6, 9, 12, 15, 18, 21]\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "d95fd0dbd84355814c439953f2ee8f4430b3eabee0d2f5fbf3bd165583e5fa5a"
+    },
+    {
+      "uid": "mbpp/964#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to check whether the length of the word is even or not.\ndef word_len(s):\nExample usage: assert word_len(\"program\") == False\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "617c6eb7ba666597914d323e054ea40af76165d8391447dc08715d8c939c3fc7"
+    },
+    {
+      "uid": "mbpp/705#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to sort a list of lists by length and value.\ndef sort_sublists(list1):\nExample usage: assert sort_sublists([[2], [0], [1, 3], [0, 7], [9, 11], [13, 15, 17]])==[[0], [2], [0, 7], [1, 3], [9, 11], [13, 15, 17]]\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "89f96f39a5b595fd192758b32eefe7f14ca61ff7dac26e84dfe0e262b4620c54"
+    },
+    {
+      "uid": "mbpp/649#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to calculate the sum of the numbers in a list between the indices of a specified range.\ndef sum_Range_list(nums, m, n):\nExample usage: assert sum_Range_list([2, 1, 5, 6, 8, 3, 4, 9, 10, 11, 8, 12],8,10) == 29\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "4703240811b17c4b5ba904329795a81b13555c5cf1405a3ecab325d3f7170f38"
+    },
+    {
+      "uid": "mbpp/773#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find the occurrence and position of the substrings within a string.\ndef occurance_substring(text, pattern):\nExample usage: assert occurance_substring('python programming, python language','python')==('python', 0, 6)\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "f406a062c77cf84344afa0ff177ec39192cef48c7a74765405ce03f642d4b5a0"
+    },
+    {
+      "uid": "revise/10#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert these shelf quantities to a single JSON object. lake 38, mist 55, dune 92, fern 82, bay 78"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"lake\": 38, \"mist\": 55, \"dune\": 92, \"fern\": 82, \"bay\": 78}"
+        },
+        {
+          "role": "user",
+          "content": "Remove the bay entry. Move 1 units from fern to lake. Keep every other quantity the same. Output the revised JSON alone."
+        }
+      ],
+      "answer_hash": "3a319f2394a1e683c684d42b65383326c23d1f72e1c4ebe1b13bdf0b2ab86956"
+    },
+    {
+      "uid": "mbpp/740#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to convert the given tuple to a key-value dictionary using adjacent elements.\ndef tuple_to_dict(test_tup):\nExample usage: assert tuple_to_dict((1, 5, 7, 10, 13, 5)) == {1: 5, 7: 10, 13: 5}\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "c59a4d30531e7ada2955983a566d53e09073925c24b7d8ebc468de8eafe271a6"
+    },
+    {
+      "uid": "mbpp/789#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to calculate the perimeter of a regular polygon.\ndef perimeter_polygon(s, l):\nExample usage: assert perimeter_polygon(4,20)==80\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "0fc16be7f9ed10c8bdfdb702934ec70574e64213052959d854b879eb9f686000"
+    },
+    {
+      "uid": "mbpp/724#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to calculate the sum of all digits of the base to the specified power.\ndef power_base_sum(base, power):\nExample usage: assert power_base_sum(2,100)==115\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "618fe66de9fb448f21dca84d58eaae2c9eff2ba09632a9ada1fb553a016ffd4b"
+    },
+    {
+      "uid": "read/mbpp/969#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef join_tuples(test_list):\n    res = []\n    for sub in test_list:\n        if res and res[-1][0] == sub[0]:\n            res[-1].extend(sub[1:])\n        else:\n            res.append([ele for ele in sub])\n    res = list(map(tuple, res))\n    return res\n\njoin_tuples([(6, 7), (6, 8), (7, 9), (7, 11), (8, 14)])"
+        }
+      ],
+      "answer_hash": "733e7b98e142e644a485edc0a1ec7ac911dfff43f59006f1beacf29f597cfe61"
+    },
+    {
+      "uid": "mbpp/889#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to reverse each list in a given list of lists.\ndef reverse_list_lists(lists):\nExample usage: assert reverse_list_lists([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]])==[[4, 3, 2, 1], [8, 7, 6, 5], [12, 11, 10, 9], [16, 15, 14, 13]]\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "66a0d139cf514b69b3e13fc253ce61a807bc877d1e817cbec6d36c0dd05ac295"
+    },
+    {
+      "uid": "read/mbpp/928#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\nimport re\n\ndef change_date_format(dt):\n    return re.sub('(\\\\d{4})-(\\\\d{1,2})-(\\\\d{1,2})', '\\\\3-\\\\2-\\\\1', dt)\n    return change_date_format(dt)\n\nchange_date_format('2021-01-04')"
+        }
+      ],
+      "answer_hash": "55ec590a1738157777500a975f6442ed41549b43d69ab1bffb1925153c495c3f"
+    },
+    {
+      "uid": "read/mbpp/942#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef check_element(test_tup, check_list):\n    res = False\n    for ele in check_list:\n        if ele in test_tup:\n            res = True\n            break\n    return res\n\ncheck_element((1, 2, 3, 4), [4, 6, 7, 8, 9])"
+        }
+      ],
+      "answer_hash": "3cbc87c7681f34db4617feaa2c8801931bc5e42d8d0f560e756dd4cd92885f18"
+    },
+    {
+      "uid": "mbpp/798#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to find the sum of an array.\ndef _sum(arr):\nExample usage: assert _sum([1, 2, 3]) == 6\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "b93f0f7eb2ddc9c18f45b27c2857cec8c8c2487d9b5bbc61ee2bd87d94adc2b4"
+    },
+    {
+      "uid": "mbpp/778#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to pack consecutive duplicates of a given list elements into sublists.\ndef pack_consecutive_duplicates(list1):\nExample usage: assert pack_consecutive_duplicates([0, 0, 1, 2, 3, 4, 4, 5, 6, 6, 6, 7, 8, 9, 4, 4])==[[0, 0], [1], [2], [3], [4, 4], [5], [6, 6, 6], [7], [8], [9], [4, 4]]\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "6a35bb529261cf97febac7210df6c777366b47c8bcc4c7f57ff542b29292c562"
+    },
+    {
+      "uid": "read/mbpp/694#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef extract_unique(test_dict):\n    res = list(sorted({ele for val in test_dict.values() for ele in val}))\n    return res\n\nextract_unique({'Built': [7, 1, 9, 4], 'for': [11, 21, 36, 14, 9], 'ISP': [4, 1, 21, 39, 47], 'TV': [1, 32, 38]})"
+        }
+      ],
+      "answer_hash": "c45f9e4ffdab6528b2a38ee2a9be714b7d480cf9ad2b5a06f977c037e9bd623c"
+    },
+    {
+      "uid": "mbpp/666#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to count occurrence of a character in a string.\ndef count_char(string, char):\nExample usage: assert count_char(\"Python\",'o')==1\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "2c5baa009b19a89bb0cc54a3e0f0fbdb42437cd926be20d060834a56aaf464cd"
+    },
+    {
+      "uid": "mbpp/843#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find the nth super ugly number from a given prime list of size k using heap queue algorithm.\ndef nth_super_ugly_number(n, primes):\nExample usage: assert nth_super_ugly_number(12,[2,7,13,19])==32\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "e78faaac5ce4ae59c70b8c1d06766c2e2263808c449609c90719f86191486ddd"
+    },
+    {
+      "uid": "mbpp/694#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to extract unique values from the given dictionary values.\ndef extract_unique(test_dict):\nExample usage: assert extract_unique({'msm' : [5, 6, 7, 8],'is' : [10, 11, 7, 5],'best' : [6, 12, 10, 8],'for' : [1, 2, 5]} ) == [1, 2, 5, 6, 7, 8, 10, 11, 12]\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "6efb0e1f795eb61eb2e3cb93bda65ca109c0a09c537a5bedc6ce3a23df416def"
+    },
+    {
+      "uid": "read/mbpp/820#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef check_monthnum_number(monthnum1):\n    if monthnum1 == 2:\n        return True\n    else:\n        return False\n\ncheck_monthnum_number(1)"
+        }
+      ],
+      "answer_hash": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "uid": "mbpp/950#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to display sign of the chinese zodiac for given year.\ndef chinese_zodiac(year):\nExample usage: assert chinese_zodiac(1997)==('Ox')\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "081d696f307fce3c1dc67019ea24dd6fc4678bbedf0a296d183b4e7497227488"
+    },
+    {
+      "uid": "mbpp/974#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find the minimum total path sum in the given triangle.\ndef min_sum_path(A):\nExample usage: assert min_sum_path([[ 2 ], [3, 9 ], [1, 6, 7 ]]) == 6\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "55baaa8817ace4979198a33eea1c6fc2109b78c72c5a93c918ef99080e6388a7"
+    },
+    {
+      "uid": "read/mbpp/925#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef mutiple_tuple(nums):\n    temp = list(nums)\n    product = 1\n    for x in temp:\n        product *= x\n    return product\n\nmutiple_tuple((1, 2, 3))"
+        }
+      ],
+      "answer_hash": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683"
+    },
+    {
+      "uid": "read/mbpp/826#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef check_Type_Of_Triangle(a, b, c):\n    sqa = pow(a, 2)\n    sqb = pow(b, 2)\n    sqc = pow(c, 2)\n    if sqa == sqa + sqb or sqb == sqa + sqc or sqc == sqa + sqb:\n        return 'Right-angled Triangle'\n    elif sqa > sqc + sqb or sqb > sqa + sqc or sqc > sqa + sqb:\n        return 'Obtuse-angled Triangle'\n    else:\n        return 'Acute-angled Triangle'\n\ncheck_Type_Of_Triangle(2, 2, 2)"
+        }
+      ],
+      "answer_hash": "ceb105ba95072388ebf947ac4dc673951ba23e3bef2bc7ceb8d7dd6691243f15"
+    },
+    {
+      "uid": "mbpp/685#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to find sum of prime numbers between 1 to n.\ndef sum_Of_Primes(n):\nExample usage: assert sum_Of_Primes(10) == 17\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "880cfefdb54dc006eb3412f0342f4b7a73e841784e83c607144a28e2e95add92"
+    },
+    {
+      "uid": "mbpp/782#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to find the sum of all odd length subarrays.\ndef Odd_Length_Sum(arr):\nExample usage: assert Odd_Length_Sum([1,2,4]) == 14\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "9cd683b76375f203649144c0f53f537c897fc48111df9b4b93f34e996de43183"
+    },
+    {
+      "uid": "mbpp/637#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to check whether the given amount has no profit and no loss\ndef noprofit_noloss(actual_cost, sale_amount):\nExample usage: assert noprofit_noloss(1500,1200)==False\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "992cf26f079a93f06243105a2f54761d72b4aac80de2ab9d6229c582b82e6e90"
+    },
+    {
+      "uid": "mbpp/920#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to remove all tuples with all none values in the given tuple list.\ndef remove_tuple(test_list):\nExample usage: assert remove_tuple([(None, 2), (None, None), (3, 4), (12, 3), (None, )] ) == '[(None, 2), (3, 4), (12, 3)]'\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "2f58327efd766c9c731c517c3ac4656772b9661bb22a6cce11744eb548744d0d"
+    },
+    {
+      "uid": "revise/59#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List these station names in uppercase, one per line. key dune bay lake sun"
+        },
+        {
+          "role": "assistant",
+          "content": "KEY\nDUNE\nBAY\nLAKE\nSUN"
+        },
+        {
+          "role": "user",
+          "content": "Keep the order, remove KEY and SUN, and append the suffix -29 to each remaining name. Use the same one-per-line format."
+        }
+      ],
+      "answer_hash": "6bbd1d1bd40d2c4131420204d1059f97917ab0e9cf20d342fb513ff5bb927861"
+    },
+    {
+      "uid": "read/mbpp/795#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\nimport heapq\n\ndef cheap_items(items, n):\n    cheap_items = heapq.nsmallest(n, items, key=lambda s: s['price'])\n    return cheap_items\n\ncheap_items([{'name': 'Item-1', 'price': 101.1}, {'name': 'Item-2', 'price': 555.22}], 2)"
+        }
+      ],
+      "answer_hash": "ede3683f78cf7a955fe87edb69f60181f7ac7c295bc83dc342464466195e3174"
+    },
+    {
+      "uid": "read/mbpp/659#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef Repeat(x):\n    _size = len(x)\n    repeated = []\n    for i in range(_size):\n        k = i + 1\n        for j in range(k, _size):\n            if x[i] == x[j] and x[i] not in repeated:\n                repeated.append(x[i])\n    return repeated\n\nRepeat([-1, 1, -1, 8])"
+        }
+      ],
+      "answer_hash": "d124b23c696a85177dac41a7a28c853546e55caa5b4798fb917f2c3dc1b331ce"
+    },
+    {
+      "uid": "mbpp/932#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to remove duplicate words from a given list of strings.\ndef remove_duplic_list(l):\nExample usage: assert remove_duplic_list([\"Python\", \"Exercises\", \"Practice\", \"Solution\", \"Exercises\"])==['Python', 'Exercises', 'Practice', 'Solution']\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "c4ae02f950157576283bd37c44235d2801c29a6d70ae992a80860617194c1f8b"
+    },
+    {
+      "uid": "read/mbpp/831#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef count_Pairs(arr, n):\n    cnt = 0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if arr[i] == arr[j]:\n                cnt += 1\n    return cnt\n\ncount_Pairs([1, 5, 1], 3)"
+        }
+      ],
+      "answer_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    {
+      "uid": "read/mbpp/675#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef sum_nums(x, y, m, n):\n    sum_nums = x + y\n    if sum_nums in range(m, n):\n        return 20\n    else:\n        return sum_nums\n\nsum_nums(15, 17, 1, 10)"
+        }
+      ],
+      "answer_hash": "e29c9c180c6279b0b02abd6a1801c7c04082cf486ec027aa13515e4f3884bb6b"
+    },
+    {
+      "uid": "read/mbpp/772#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef remove_length(test_str, K):\n    temp = test_str.split()\n    res = [ele for ele in temp if len(ele) != K]\n    res = ' '.join(res)\n    return res\n\nremove_length('If you told me about this ok', 4)"
+        }
+      ],
+      "answer_hash": "5ad6dedf17a4314e338344d2ba15f6ce2aec10cf801ae77bd4f422295733d668"
+    },
+    {
+      "uid": "revise/15#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List these station names in uppercase, one per line. clay oak sun key arch"
+        },
+        {
+          "role": "assistant",
+          "content": "CLAY\nOAK\nSUN\nKEY\nARCH"
+        },
+        {
+          "role": "user",
+          "content": "Keep the order, remove CLAY and KEY, and append the suffix -37 to each remaining name. Use the same one-per-line format."
+        }
+      ],
+      "answer_hash": "12f782d803e3c1da6a6e817542f47489d8b68d72bbafc8ce6b0d7b07f0bd7d64"
+    },
+    {
+      "uid": "mbpp/687#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find the greatest common divisor (gcd) of two integers by using recursion.\ndef recur_gcd(a, b):\nExample usage: assert recur_gcd(12,14) == 2\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "555f3b15a2337a0722c071f5f2e1062ec53cb33616c90fb54f06ba4a559dea00"
+    },
+    {
+      "uid": "mbpp/956#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to split the given string at uppercase letters by using regex.\ndef split_list(text):\nExample usage: assert split_list(\"LearnToBuildAnythingWithGoogle\") == ['Learn', 'To', 'Build', 'Anything', 'With', 'Google']\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "809116cdc7583a6c2f7b4e44400f9c08ae4348798297069cd1e875e7e45b87e1"
+    },
+    {
+      "uid": "read/mbpp/680#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef increasing_trend(nums):\n    if sorted(nums) == nums:\n        return True\n    else:\n        return False\n\nincreasing_trend([4, 3, 2, 1])"
+        }
+      ],
+      "answer_hash": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe"
+    },
+    {
+      "uid": "read/mbpp/944#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\nimport re\n\ndef num_position(text):\n    for m in re.finditer('\\\\d+', text):\n        return m.start()\n\nnum_position('every adult have 32 teeth')"
+        }
+      ],
+      "answer_hash": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3"
+    },
+    {
+      "uid": "mbpp/923#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find the length of the shortest string that has both str1 and str2 as subsequences.\ndef super_seq(X, Y, m, n):\nExample usage: assert super_seq(\"AGGTAB\", \"GXTXAYB\", 6, 7) == 9\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "67fa9688d1a04a14d816c5ae38addf9397675d41764a179aab036b188bd41a2b"
+    },
+    {
+      "uid": "mbpp/965#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to convert camel case string to snake case string.\ndef camel_to_snake(text):\nExample usage: assert camel_to_snake('PythonProgram')==('python_program')\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "9bb121377e0c725bf17c8e1c654859f437e1a6900a5337661c7b188fa0c9e267"
+    },
+    {
+      "uid": "mbpp/870#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to calculate the sum of the positive numbers of a given list of numbers using lambda function.\ndef sum_positivenum(nums):\nExample usage: assert sum_positivenum([2, 4, -6, -9, 11, -12, 14, -5, 17])==48\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "a9f0865eed456cf65f25a945a5f13a1e60344971451efee67dc57eca5698b2f7"
+    },
+    {
+      "uid": "read/mbpp/708#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef Convert(string):\n    li = list(string.split(' '))\n    return li\n\nConvert('Data Analysis')"
+        }
+      ],
+      "answer_hash": "e2d42ced74c5d83a386556a80d7b9c69aae4520a5834a11fe67a90235d348728"
+    },
+    {
+      "uid": "mbpp/862#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find the occurrences of n most common words in a given text.\ndef n_common_words(text, n):\nExample usage: assert n_common_words(\"python is a programming language\",1)==[('python', 1)]\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "2e42bf77f36f7bc936e19c5bd315aa6f7e2d00ca645957d2955d40280a788285"
+    },
+    {
+      "uid": "read/mbpp/804#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef is_Product_Even(arr, n):\n    for i in range(0, n):\n        if arr[i] & 1 == 0:\n            return True\n    return False\n\nis_Product_Even([1, 2, 1, 4], 4)"
+        }
+      ],
+      "answer_hash": "3cbc87c7681f34db4617feaa2c8801931bc5e42d8d0f560e756dd4cd92885f18"
+    },
+    {
+      "uid": "mbpp/863#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find the length of the longest sub-sequence such that elements in the subsequences are consecutive integers.\ndef find_longest_conseq_subseq(arr, n):\nExample usage: assert find_longest_conseq_subseq([1, 2, 2, 3], 4) == 3\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "cfaef38d4cf4c68afb9330792f4f59532c59e24f67c7ab11762b1208e58e681c"
+    },
+    {
+      "uid": "mbpp/673#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to convert a list of multiple integers into a single integer.\ndef convert(list):\nExample usage: assert convert([1,2,3]) == 123\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "713a4bf78029c57728342b95690667ce27b57b085245a844264ab077c9cd31ec"
+    },
+    {
+      "uid": "mbpp/658#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find the item with maximum occurrences in a given list.\ndef max_occurrences(list1):\nExample usage: assert max_occurrences([2,3,8,4,7,9,8,2,6,5,1,6,1,2,3,4,6,9,1,2])==2\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "7d803952bfa3d821ee8fdebb7dc3fb98c2c772a043be14ccadb0de07104f451c"
+    },
+    {
+      "uid": "mbpp/651#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to check if one tuple is a subset of another tuple.\ndef check_subset(test_tup1, test_tup2):\nExample usage: assert check_subset((10, 4, 5, 6), (5, 10)) == True\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "09a1d991c7680723fe479ba86e0fa6d9de97807e64b9d85cfced9b60fee1e8c9"
+    },
+    {
+      "uid": "mbpp/874#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to check if the string is a concatenation of another string.\ndef check_Concat(str1, str2):\nExample usage: assert check_Concat(\"abcabcabc\",\"abc\") == True\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "2efe3171967a9fe0346d02d7babc15cbe57e56686afc51e69227f6b16e5ee5cb"
+    },
+    {
+      "uid": "read/mbpp/872#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef check_subset(list1, list2):\n    return all(map(list1.__contains__, list2))\n\ncheck_subset([[1, 2], [2, 3], [3, 4], [5, 6]], [[3, 4], [5, 6]])"
+        }
+      ],
+      "answer_hash": "3cbc87c7681f34db4617feaa2c8801931bc5e42d8d0f560e756dd4cd92885f18"
+    },
+    {
+      "uid": "mbpp/795#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find the n - cheap price items from a given dataset using heap queue algorithm.\ndef cheap_items(items, n):\nExample usage: assert cheap_items([{'name': 'Item-1', 'price': 101.1},{'name': 'Item-2', 'price': 555.22}],1)==[{'name': 'Item-1', 'price': 101.1}]\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "752906833e66c533d63a944f76024ba5779e2378509830c1f5bee876be170453"
+    },
+    {
+      "uid": "revise/72#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert these shelf quantities to a single JSON object. lake 38, oak 88, pine 30, cove 17, fern 23"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"lake\": 38, \"oak\": 88, \"pine\": 30, \"cove\": 17, \"fern\": 23}"
+        },
+        {
+          "role": "user",
+          "content": "Remove the fern entry. Move 2 units from cove to oak. Keep every other quantity the same. Output the revised JSON alone."
+        }
+      ],
+      "answer_hash": "784e219d4ec30881a8ae23655a341bbcba7d4825d3ee6e770e49547afabfa236"
+    },
+    {
+      "uid": "read/mbpp/706#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\ndef is_subset(arr1, m, arr2, n):\n    hashset = set()\n    for i in range(0, m):\n        hashset.add(arr1[i])\n    for i in range(0, n):\n        if arr2[i] in hashset:\n            continue\n        else:\n            return False\n    return True\n\nis_subset([1, 2, 3, 4, 5, 6], 6, [1, 2, 4], 3)"
+        }
+      ],
+      "answer_hash": "3cbc87c7681f34db4617feaa2c8801931bc5e42d8d0f560e756dd4cd92885f18"
+    },
+    {
+      "uid": "mbpp/904#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to return true if the given number is even else return false.\ndef even_num(x):\nExample usage: assert even_num(13.5)==False\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "1fb4d07351afafbbc2eb47de69b5aec56a0319cd7dcc47a3d0f158ffbd94e642"
+    },
+    {
+      "uid": "mbpp/611#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find the maximum of nth column from the given tuple list.\ndef max_of_nth(test_list, N):\nExample usage: assert max_of_nth([(5, 6, 7), (1, 3, 5), (8, 9, 19)], 2) == 19\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "1c56468fc20b432495bb36493ca3133b5b1eb468021a37e86bc360caed6bf643"
+    },
+    {
+      "uid": "mbpp/877#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to sort the given string.\ndef sort_String(str):\nExample usage: assert sort_String(\"cba\") == \"abc\"\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "50b3b459fde5776cc6ff2576ef14b1b665981678a928794a74967054412add66"
+    },
+    {
+      "uid": "mbpp/680#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to check whether a sequence of numbers has an increasing trend or not.\ndef increasing_trend(nums):\nExample usage: assert increasing_trend([1,2,3,4]) == True\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "570517cd5d980130dcf0b5af22a67544b45f9309b4486239ca7b3427ff902e0d"
+    },
+    {
+      "uid": "mbpp/608#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to find nth bell number.\ndef bell_Number(n):\nExample usage: assert bell_Number(2) == 2\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "305844588b72737bb08f79095e410c3ab2ecf1f8d940275cf806772bf04cae2a"
+    },
+    {
+      "uid": "revise/46#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert these shelf quantities to a single JSON object. cove 14, fern 24, lake 21, cloud 61, dock 20"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"cove\": 14, \"fern\": 24, \"lake\": 21, \"cloud\": 61, \"dock\": 20}"
+        },
+        {
+          "role": "user",
+          "content": "Remove the dock entry. Move 1 units from fern to cove. Keep every other quantity the same. Output the revised JSON alone."
+        }
+      ],
+      "answer_hash": "a2155840080f7562f471ffd7c88ece05c94f869fdea510d060caed8177b0c0f7"
+    },
+    {
+      "uid": "mbpp/936#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to re-arrange the given tuples based on the given ordered list.\ndef re_arrange_tuples(test_list, ord_list):\nExample usage: assert re_arrange_tuples([(4, 3), (1, 9), (2, 10), (3, 2)],  [1, 4, 2, 3]) == [(1, 9), (4, 3), (2, 10), (3, 2)]\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "2457d4c5ce9d228e59c03566015033aaad2765247a4ebb63ca6f579b21bb59a5"
+    },
+    {
+      "uid": "mbpp/953#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to find the minimun number of subsets with distinct elements.\ndef subset(ar, n):\nExample usage: assert subset([1, 2, 3, 4],4) == 1\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "db2fe7094864b39c3b9dd582cfeac08d3cd57e782d9d77db5007622b9a643479"
+    },
+    {
+      "uid": "revise/31#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List these station names in uppercase, one per line. cloud lake sun mist bay"
+        },
+        {
+          "role": "assistant",
+          "content": "CLOUD\nLAKE\nSUN\nMIST\nBAY"
+        },
+        {
+          "role": "user",
+          "content": "Keep the order, remove CLOUD and MIST, and append the suffix -57 to each remaining name. Use the same one-per-line format."
+        }
+      ],
+      "answer_hash": "0b0a8ab1cbff62dca49d1b33a06e66085355aafe5449d948b8be8b4c2a3580b9"
+    },
+    {
+      "uid": "mbpp/969#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to join the tuples if they have similar initial elements.\ndef join_tuples(test_list):\nExample usage: assert join_tuples([(5, 6), (5, 7), (6, 8), (6, 10), (7, 13)] ) == [(5, 6, 7), (6, 8, 10), (7, 13)]\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "6f6cbc0a20e0d33b6b4f738d3a11a6b5e6ddf8c31a15fa9d32d17437e8a35c04"
+    },
+    {
+      "uid": "mbpp/697#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find number of even elements in the given list using lambda function.\ndef count_even(array_nums):\nExample usage: assert count_even([1, 2, 3, 5, 7, 8, 9, 10])==3\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "96cc1da2577e745f53f6a6b71708a4ef691baf77f942c7624bbb585e64b0c876"
+    },
+    {
+      "uid": "mbpp/831#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to count equal element pairs from the given array.\ndef count_Pairs(arr, n):\nExample usage: assert count_Pairs([1,1,1,1],4) == 6\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "49ed929d47d9b6604ec745643000e391d3f910c06bb126ab2e135977980ec4bf"
+    },
+    {
+      "uid": "mbpp/916#0",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find if there is a triplet in the array whose sum is equal to a given value.\ndef find_triplet_array(A, arr_size, sum):\nExample usage: assert find_triplet_array([1, 4, 45, 6, 10, 8], 6, 22) == (4, 10, 8)\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "170311e131b51ae44e10d4ec17a5b4059521e9dd4d4d67b2a27881a30536a525"
+    },
+    {
+      "uid": "read/mbpp/691#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\nfrom itertools import groupby\n\ndef group_element(test_list):\n    res = dict()\n    for key, val in groupby(sorted(test_list, key=lambda ele: ele[1]), key=lambda ele: ele[1]):\n        res[key] = [ele[0] for ele in val]\n    return res\n\ngroup_element([(7, 6), (3, 8), (3, 6), (9, 8), (10, 9), (4, 8)])"
+        }
+      ],
+      "answer_hash": "ef265b4839949e6b75975619ee30ae666f75436e8e6bd019b054cfbd26aeceec"
+    },
+    {
+      "uid": "mbpp/737#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to check whether the given string is starting with a vowel or not using regex.\ndef check_str(string):\nExample usage: assert check_str(\"annie\") == 'Valid'\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "6adc587f7a89a673f0449b7319ba88c481557a20fc2dbe02c6af8780b16549be"
+    },
+    {
+      "uid": "read/mbpp/631#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Predict the result of the call at the bottom. Use a Python literal alone, with quotes for string values.\n\nimport re\ntext = 'Python Exercises'\n\ndef replace_spaces(text):\n    text = text.replace(' ', '_')\n    return text\n    text = text.replace('_', ' ')\n    return text\n\nreplace_spaces('The Avengers')"
+        }
+      ],
+      "answer_hash": "ad7212ef1c14761d750a879148ab9e94f73e4cec6b08d9f8f5d3c589d2cdc2df"
+    },
+    {
+      "uid": "mbpp/828#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to count alphabets,digits and special charactes in a given string.\ndef count_alpha_dig_spl(string):\nExample usage: assert count_alpha_dig_spl(\"abc!@#123\")==(3,3,3)\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "af3425dbe64ab10e2d7fc83fe408ae25aaa2f4f7c6022935ecb9bc322b1b002e"
+    },
+    {
+      "uid": "mbpp/824#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to remove even numbers from a given list.\ndef remove_even(l):\nExample usage: assert remove_even([1,3,5,2]) == [1,3,5]\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "02db910356d2a168641bd47bdcaa4ea6bc0720bc4532d85952ed89b453c014d2"
+    },
+    {
+      "uid": "revise/45#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List these station names in uppercase, one per line. dune cove mist arch cloud"
+        },
+        {
+          "role": "assistant",
+          "content": "DUNE\nCOVE\nMIST\nARCH\nCLOUD"
+        },
+        {
+          "role": "user",
+          "content": "Keep the order, remove COVE and CLOUD, and append the suffix -87 to each remaining name. Use the same one-per-line format."
+        }
+      ],
+      "answer_hash": "5efcfdd9039a8b3f63e3208261bdf3ba3490f2499caf51103ae9c8162c6d9413"
+    },
+    {
+      "uid": "mbpp/883#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find numbers divisible by m and n from a list of numbers using lambda function.\ndef div_of_nums(nums, m, n):\nExample usage: assert div_of_nums([19, 65, 57, 39, 152, 639, 121, 44, 90, 190],2,4)==[ 152,44]\nUse a single fenced code block. Omit the example calls."
+        }
+      ],
+      "answer_hash": "42899be82e4f423ed20b0cae6d0adca9442548170c1870814aa0d3b3a9bb2ddb"
+    },
+    {
+      "uid": "mbpp/895#2",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to find the maximum sum of subsequences of given array with no adjacent elements.\ndef max_sum_subseq(A):\nExample usage: assert max_sum_subseq([1, 2, 9, 4, 5, 0, 4, 11, 6]) == 26\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "33e257390da67582be8fa0723e1a4b7ae7bb7172b74791fd4ca2e8e63b0387ec"
+    },
+    {
+      "uid": "mbpp/677#1",
+      "effort": "none",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to check if the triangle is valid or not.\ndef validity_triangle(a, b, c):\nExample usage: assert validity_triangle(60,50,90)==False\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "ace792ddc6d2a8617e1caa6ce3673945f67f1205e74f0e24fa82bf0cd3b8f5fb"
+    },
+    {
+      "uid": "mbpp/791#1",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a function to remove the nested record from the given tuple.\ndef remove_nested(test_tup):\nExample usage: assert remove_nested((1, 5, 7, (4, 6), 10)) == (1, 5, 7, 10)\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "98050d06e1818a4e6953158e488526bddd30796ba86aa9626c822c214c539a8e"
+    },
+    {
+      "uid": "mbpp/633#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to find the sum of xor of all pairs of numbers in the given array.\ndef pair_OR_Sum(arr, n):\nExample usage: assert pair_OR_Sum([5,9,7,6],4) == 47\nGive only a Python code block with the working implementation and imports."
+        }
+      ],
+      "answer_hash": "f8c41efc348823271cb8a9a42459c36324485e9a9fd2239bb3a7315c2fbaddf4"
+    },
+    {
+      "uid": "mbpp/925#0",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a python function to calculate the product of all the numbers of a given tuple.\ndef mutiple_tuple(nums):\nExample usage: assert mutiple_tuple((4, 3, 2, 2, -1, 18)) == -864\nPlease implement this in Python. Return the code and nothing else."
+        }
+      ],
+      "answer_hash": "70b181bb5fa76b54c6d386e74b3829ae1fdf1081425cc776c61ebd20a0b6928b"
+    },
+    {
+      "uid": "revise/67#2",
+      "effort": "high",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List these station names in uppercase, one per line. clay dune arch cove oak"
+        },
+        {
+          "role": "assistant",
+          "content": "CLAY\nDUNE\nARCH\nCOVE\nOAK"
+        },
+        {
+          "role": "user",
+          "content": "Keep the order, remove CLAY and COVE, and append the suffix -19 to each remaining name. Use the same one-per-line format."
+        }
+      ],
+      "answer_hash": "6c3decdf6f8d1aca380ba8388578749f56a3a8e903f4ced06b45b363cff81b12"
+    }
+  ]
+}

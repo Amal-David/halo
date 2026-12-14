@@ -1,0 +1,37 @@
+{
+  "replays": {
+    "stock": {
+      "serial": 58.98502614696852,
+      "batched": 58.98502614696852
+    },
+    "v2b": {
+      "serial": 67.27762581871471,
+      "batched": 67.27762581871471
+    },
+    "kestrel-v2b": {
+      "serial": 68.90865965406772,
+      "batched": 68.9646820630313
+    },
+    "pace-01": {
+      "serial": 71.75863031353589,
+      "batched": 71.75863031353589
+    }
+  },
+  "verdict_differences": {
+    "kestrel-v2b/seed-37/mbpp/123": [
+      "pass",
+      "failed"
+    ],
+    "kestrel-v2b/seed-43/mbpp/123": [
+      "pass",
+      "failed"
+    ],
+    "kestrel-v2b/seed-71/mbpp/123": [
+      "pass",
+      "failed"
+    ]
+  },
+  "input_variants": 2910,
+  "graded_attempts": 36036,
+  "three_seed_attempts": 17460
+}

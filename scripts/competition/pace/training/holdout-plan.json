@@ -1,0 +1,13 @@
+{
+  "count": 357,
+  "excluded": {
+    "near_request": 55,
+    "name_or_gram": 62,
+    "shape": 21,
+    "tests": 3,
+    "scope": 2,
+    "reference_failed": 0
+  },
+  "sha256": "5346f9ff282aa836847f781eb54f4f6341d8ba1f5ae6c119b8ae47306a066032",
+  "source_sha256": "566fd53060ffba5766dace1d1e2f4c38906781526de222b0dfbdbc325b696c77"
+}

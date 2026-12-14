@@ -1,0 +1,643 @@
+{
+  "parent": "v2b",
+  "child": "pace-01",
+  "keys": 1244,
+  "changed": {
+    "model.llm.layers.0.attn.wk_dv.weight": [
+      512362,
+      2359296,
+      0.000651570298899624
+    ],
+    "model.llm.layers.0.attn.wo_ud.weight": [
+      1826941,
+      7077888,
+      0.0024002220328867433
+    ],
+    "model.llm.layers.0.attn.wq_du.weight": [
+      1537812,
+      7077888,
+      0.0021089732201140417
+    ],
+    "model.llm.layers.0.attn.wr_du.weight": [
+      196459,
+      884736,
+      0.0002752522121199953
+    ],
+    "model.llm.layers.0.attn.wv_dv.weight": [
+      554823,
+      2359296,
+      0.0009458640457599091
+    ],
+    "model.llm.layers.1.attn.wk_dv.weight": [
+      485863,
+      2359296,
+      0.0005327164216482416
+    ],
+    "model.llm.layers.1.attn.wo_ud.weight": [
+      1888591,
+      7077888,
+      0.002583241403925202
+    ],
+    "model.llm.layers.1.attn.wq_du.weight": [
+      1531374,
+      7077888,
+      0.0019664700540996567
+    ],
+    "model.llm.layers.1.attn.wr_du.weight": [
+      202139,
+      884736,
+      0.00026555667188413374
+    ],
+    "model.llm.layers.1.attn.wv_dv.weight": [
+      593717,
+      2359296,
+      0.0010956174635197297
+    ],
+    "model.llm.layers.10.attn.wk_dv.weight": [
+      562301,
+      2359296,
+      0.000821337537907512
+    ],
+    "model.llm.layers.10.attn.wo_ud.weight": [
+      2087586,
+      7077888,
+      0.0044758415312651685
+    ],
+    "model.llm.layers.10.attn.wq_du.weight": [
+      1669758,
+      7077888,
+      0.002571680023486361
+    ],
+    "model.llm.layers.10.attn.wr_du.weight": [
+      239692,
+      884736,
+      0.00041044798947934696
+    ],
+    "model.llm.layers.10.attn.wv_dv.weight": [
+      639059,
+      2359296,
+      0.001306911375406031
+    ],
+    "model.llm.layers.11.attn.wk_dv.weight": [
+      632650,
+      2359296,
+      0.0012457617555905872
+    ],
+    "model.llm.layers.11.attn.wo_ud.weight": [
+      2188711,
+      7077888,
+      0.004586939201869875
+    ],
+    "model.llm.layers.11.attn.wq_du.weight": [
+      1836025,
+      7077888,
+      0.0040129419172228635
+    ],
+    "model.llm.layers.11.attn.wr_du.weight": [
+      248727,
+      884736,
+      0.0005363627441260441
+    ],
+    "model.llm.layers.11.attn.wv_dv.weight": [
+      714126,
+      2359296,
+      0.0018603719985415532
+    ],
+    "model.llm.layers.12.attn.wk_dv.weight": [
+      572011,
+      2359296,
+      0.0008662695763061324
+    ],
+    "model.llm.layers.12.attn.wo_ud.weight": [
+      1944364,
+      7077888,
+      0.0035382202491173356
+    ],
+    "model.llm.layers.12.attn.wq_du.weight": [
+      1657744,
+      7077888,
+      0.0025554902641150637
+    ],
+    "model.llm.layers.12.attn.wr_du.weight": [
+      249961,
+      884736,
+      0.0004460702462784086
+    ],
+    "model.llm.layers.12.attn.wv_dv.weight": [
+      643145,
+      2359296,
+      0.0013578995643565915
+    ],
+    "model.llm.layers.13.attn.wk_dv.weight": [
+      597481,
+      2359296,
+      0.0009957456301413793
+    ],
+    "model.llm.layers.13.attn.wo_ud.weight": [
+      2070916,
+      7077888,
+      0.003817477334050948
+    ],
+    "model.llm.layers.13.attn.wq_du.weight": [
+      1774989,
+      7077888,
+      0.003317229579517093
+    ],
+    "model.llm.layers.13.attn.wr_du.weight": [
+      258419,
+      884736,
+      0.0005156252003166448
+    ],
+    "model.llm.layers.13.attn.wv_dv.weight": [
+      667772,
+      2359296,
+      0.0015517565334448875
+    ],
+    "model.llm.layers.14.attn.wk_dv.weight": [
+      576739,
+      2359296,
+      0.0008799563529592472
+    ],
+    "model.llm.layers.14.attn.wo_ud.weight": [
+      2208220,
+      7077888,
+      0.005061710507906394
+    ],
+    "model.llm.layers.14.attn.wq_du.weight": [
+      1797087,
+      7077888,
+      0.0034834458397724694
+    ],
+    "model.llm.layers.14.attn.wr_du.weight": [
+      252910,
+      884736,
+      0.0005175243255156553
+    ],
+    "model.llm.layers.14.attn.wv_dv.weight": [
+      690851,
+      2359296,
+      0.0016226368599267379
+    ],
+    "model.llm.layers.15.attn.wk_dv.weight": [
+      600772,
+      2359296,
+      0.0010080814058933665
+    ],
+    "model.llm.layers.15.attn.wo_ud.weight": [
+      2219823,
+      7077888,
+      0.0047950917243642505
+    ],
+    "model.llm.layers.15.attn.wq_du.weight": [
+      1857676,
+      7077888,
+      0.003626430872776233
+    ],
+    "model.llm.layers.15.attn.wr_du.weight": [
+      257071,
+      884736,
+      0.0005261084309081485
+    ],
+    "model.llm.layers.15.attn.wv_dv.weight": [
+      728295,
+      2359296,
+      0.0019734513785786157
+    ],
+    "model.llm.layers.16.attn.wk_dv.weight": [
+      602431,
+      2359296,
+      0.0010259270095432746
+    ],
+    "model.llm.layers.16.attn.wo_ud.weight": [
+      2431721,
+      7077888,
+      0.006430565665745387
+    ],
+    "model.llm.layers.16.attn.wq_du.weight": [
+      1884060,
+      7077888,
+      0.003753999861805904
+    ],
+    "model.llm.layers.16.attn.wr_du.weight": [
+      255674,
+      884736,
+      0.0004964754820840304
+    ],
+    "model.llm.layers.16.attn.wv_dv.weight": [
+      817239,
+      2359296,
+      0.002806026924719189
+    ],
+    "model.llm.layers.17.attn.wk_dv.weight": [
+      658518,
+      2359296,
+      0.001310222314485009
+    ],
+    "model.llm.layers.17.attn.wo_ud.weight": [
+      2528243,
+      7077888,
+      0.007374727029649987
+    ],
+    "model.llm.layers.17.attn.wq_du.weight": [
+      1939750,
+      7077888,
+      0.004079911747211287
+    ],
+    "model.llm.layers.17.attn.wr_du.weight": [
+      269483,
+      884736,
+      0.0006991404710873375
+    ],
+    "model.llm.layers.17.attn.wv_dv.weight": [
+      823590,
+      2359296,
+      0.0029301917043769304
+    ],
+    "model.llm.layers.18.attn.wk_dv.weight": [
+      737414,
+      2359296,
+      0.0018539818958140204
+    ],
+    "model.llm.layers.18.attn.wo_ud.weight": [
+      2384280,
+      7077888,
+      0.006309541655292095
+    ],
+    "model.llm.layers.18.attn.wq_du.weight": [
+      2102416,
+      7077888,
+      0.005696052381221247
+    ],
+    "model.llm.layers.18.attn.wr_du.weight": [
+      275741,
+      884736,
+      0.0006236376894083748
+    ],
+    "model.llm.layers.18.attn.wv_dv.weight": [
+      819425,
+      2359296,
+      0.002813883045101772
+    ],
+    "model.llm.layers.19.attn.wk_dv.weight": [
+      675758,
+      2359296,
+      0.0014065500318430565
+    ],
+    "model.llm.layers.19.attn.wo_ud.weight": [
+      2313398,
+      7077888,
+      0.005684023508076518
+    ],
+    "model.llm.layers.19.attn.wq_du.weight": [
+      1939195,
+      7077888,
+      0.004206991328516247
+    ],
+    "model.llm.layers.19.attn.wr_du.weight": [
+      254786,
+      884736,
+      0.0005252555554121096
+    ],
+    "model.llm.layers.19.attn.wv_dv.weight": [
+      814684,
+      2359296,
+      0.0026863432844516522
+    ],
+    "model.llm.layers.2.attn.wk_dv.weight": [
+      524115,
+      2359296,
+      0.000687129267914464
+    ],
+    "model.llm.layers.2.attn.wo_ud.weight": [
+      2021492,
+      7077888,
+      0.003270284748295632
+    ],
+    "model.llm.layers.2.attn.wq_du.weight": [
+      1530115,
+      7077888,
+      0.001965950782966733
+    ],
+    "model.llm.layers.2.attn.wr_du.weight": [
+      213478,
+      884736,
+      0.00032756537190642854
+    ],
+    "model.llm.layers.2.attn.wv_dv.weight": [
+      600479,
+      2359296,
+      0.001134868770564348
+    ],
+    "model.llm.layers.20.attn.wk_dv.weight": [
+      651498,
+      2359296,
+      0.0012765248878295373
+    ],
+    "model.llm.layers.20.attn.wo_ud.weight": [
+      2598102,
+      7077888,
+      0.00807179436628876
+    ],
+    "model.llm.layers.20.attn.wq_du.weight": [
+      1995099,
+      7077888,
+      0.004979329699120013
+    ],
+    "model.llm.layers.20.attn.wr_du.weight": [
+      266162,
+      884736,
+      0.0006228016015056683
+    ],
+    "model.llm.layers.20.attn.wv_dv.weight": [
+      835205,
+      2359296,
+      0.0031798230848570763
+    ],
+    "model.llm.layers.21.attn.wk_dv.weight": [
+      711830,
+      2359296,
+      0.0017077813390319154
+    ],
+    "model.llm.layers.21.attn.wo_ud.weight": [
+      2759893,
+      7077888,
+      0.009459710175289689
+    ],
+    "model.llm.layers.21.attn.wq_du.weight": [
+      2080315,
+      7077888,
+      0.00532452432373115
+    ],
+    "model.llm.layers.21.attn.wr_du.weight": [
+      271387,
+      884736,
+      0.0006503756615466498
+    ],
+    "model.llm.layers.21.attn.wv_dv.weight": [
+      859376,
+      2359296,
+      0.0033868504300940804
+    ],
+    "model.llm.layers.22.attn.wk_dv.weight": [
+      738748,
+      2359296,
+      0.001974849596164968
+    ],
+    "model.llm.layers.22.attn.wo_ud.weight": [
+      2816436,
+      7077888,
+      0.009498733265784043
+    ],
+    "model.llm.layers.22.attn.wq_du.weight": [
+      2068761,
+      7077888,
+      0.005528832569256517
+    ],
+    "model.llm.layers.22.attn.wr_du.weight": [
+      263745,
+      884736,
+      0.0006537152604177247
+    ],
+    "model.llm.layers.22.attn.wv_dv.weight": [
+      925984,
+      2359296,
+      0.00409818959281623
+    ],
+    "model.llm.layers.23.attn.wk_dv.weight": [
+      806566,
+      2359296,
+      0.002388741451066872
+    ],
+    "model.llm.layers.23.attn.wo_ud.weight": [
+      2988761,
+      7077888,
+      0.011159005865471262
+    ],
+    "model.llm.layers.23.attn.wq_du.weight": [
+      2310535,
+      7077888,
+      0.0070775793606239566
+    ],
+    "model.llm.layers.23.attn.wr_du.weight": [
+      290089,
+      884736,
+      0.0009195278005477295
+    ],
+    "model.llm.layers.23.attn.wv_dv.weight": [
+      880368,
+      2359296,
+      0.003309140015273912
+    ],
+    "model.llm.layers.3.attn.wk_dv.weight": [
+      547709,
+      2359296,
+      0.0008138682556681565
+    ],
+    "model.llm.layers.3.attn.wo_ud.weight": [
+      2034073,
+      7077888,
+      0.0034965305998332303
+    ],
+    "model.llm.layers.3.attn.wq_du.weight": [
+      1609499,
+      7077888,
+      0.0024428374058342
+    ],
+    "model.llm.layers.3.attn.wr_du.weight": [
+      222970,
+      884736,
+      0.0003936551777872412
+    ],
+    "model.llm.layers.3.attn.wv_dv.weight": [
+      600793,
+      2359296,
+      0.0011271767631869664
+    ],
+    "model.llm.layers.4.attn.wk_dv.weight": [
+      598219,
+      2359296,
+      0.0010810723898235647
+    ],
+    "model.llm.layers.4.attn.wo_ud.weight": [
+      2124770,
+      7077888,
+      0.004007910182092562
+    ],
+    "model.llm.layers.4.attn.wq_du.weight": [
+      1812477,
+      7077888,
+      0.0038189552209160526
+    ],
+    "model.llm.layers.4.attn.wr_du.weight": [
+      244745,
+      884736,
+      0.0005370388880870484
+    ],
+    "model.llm.layers.4.attn.wv_dv.weight": [
+      684303,
+      2359296,
+      0.0016705420667846452
+    ],
+    "model.llm.layers.5.attn.wk_dv.weight": [
+      542709,
+      2359296,
+      0.0008605202359476562
+    ],
+    "model.llm.layers.5.attn.wo_ud.weight": [
+      1935716,
+      7077888,
+      0.002843589559750217
+    ],
+    "model.llm.layers.5.attn.wq_du.weight": [
+      1631760,
+      7077888,
+      0.002708537269692248
+    ],
+    "model.llm.layers.5.attn.wr_du.weight": [
+      211379,
+      884736,
+      0.0003800930497497312
+    ],
+    "model.llm.layers.5.attn.wv_dv.weight": [
+      559898,
+      2359296,
+      0.0009181862256601328
+    ],
+    "model.llm.layers.6.attn.wk_dv.weight": [
+      491700,
+      2359296,
+      0.0005441711529777672
+    ],
+    "model.llm.layers.6.attn.wo_ud.weight": [
+      1684867,
+      7077888,
+      0.0021956212727977436
+    ],
+    "model.llm.layers.6.attn.wq_du.weight": [
+      1511338,
+      7077888,
+      0.0018555264910145963
+    ],
+    "model.llm.layers.6.attn.wr_du.weight": [
+      195211,
+      884736,
+      0.00024100236399307606
+    ],
+    "model.llm.layers.6.attn.wv_dv.weight": [
+      585191,
+      2359296,
+      0.0011248481083827977
+    ],
+    "model.llm.layers.7.attn.wk_dv.weight": [
+      492719,
+      2359296,
+      0.0005623961987968782
+    ],
+    "model.llm.layers.7.attn.wo_ud.weight": [
+      1794248,
+      7077888,
+      0.002307840311091912
+    ],
+    "model.llm.layers.7.attn.wq_du.weight": [
+      1460673,
+      7077888,
+      0.0017290894175881692
+    ],
+    "model.llm.layers.7.attn.wr_du.weight": [
+      196904,
+      884736,
+      0.00023495701298114073
+    ],
+    "model.llm.layers.7.attn.wv_dv.weight": [
+      584272,
+      2359296,
+      0.0009872872372356412
+    ],
+    "model.llm.layers.8.attn.wk_dv.weight": [
+      518976,
+      2359296,
+      0.0006601974280844997
+    ],
+    "model.llm.layers.8.attn.wo_ud.weight": [
+      1937073,
+      7077888,
+      0.003075696048469455
+    ],
+    "model.llm.layers.8.attn.wq_du.weight": [
+      1588624,
+      7077888,
+      0.002326497611363094
+    ],
+    "model.llm.layers.8.attn.wr_du.weight": [
+      211474,
+      884736,
+      0.0003067610495294318
+    ],
+    "model.llm.layers.8.attn.wv_dv.weight": [
+      606047,
+      2359296,
+      0.001133855570602018
+    ],
+    "model.llm.layers.9.attn.wk_dv.weight": [
+      518714,
+      2359296,
+      0.0006533924507107075
+    ],
+    "model.llm.layers.9.attn.wo_ud.weight": [
+      1909665,
+      7077888,
+      0.003122086954833388
+    ],
+    "model.llm.layers.9.attn.wq_du.weight": [
+      1587986,
+      7077888,
+      0.0022480823035518314
+    ],
+    "model.llm.layers.9.attn.wr_du.weight": [
+      238146,
+      884736,
+      0.0003996830639126621
+    ],
+    "model.llm.layers.9.attn.wv_dv.weight": [
+      623146,
+      2359296,
+      0.0012090766006080942
+    ]
+  },
+  "outside": [],
+  "rne_errors": {},
+  "truncation_disagreements": 236822101,
+  "experts": 176,
+  "bands": {
+    "0-5": {
+      "n": 30,
+      "changed": 29580780,
+      "sum_sq": 0.04731179605731853,
+      "elements": 118554624,
+      "base_sq": 46847.56222256143,
+      "norm": 0.21751274918339505,
+      "rms": 1.9976779170554506e-05,
+      "relative": 0.0010049425135473051
+    },
+    "6-17": {
+      "n": 60,
+      "changed": 63392564,
+      "sum_sq": 0.12211007481037418,
+      "elements": 237109248,
+      "base_sq": 93695.92178855375,
+      "norm": 0.34944252003780846,
+      "rms": 2.2693501052779465e-05,
+      "relative": 0.0011416037969501946
+    },
+    "18-23": {
+      "n": 30,
+      "changed": 39435957,
+      "sum_sq": 0.11707409072185486,
+      "elements": 118554624,
+      "base_sq": 46848.527075832084,
+      "norm": 0.34216091349225564,
+      "rms": 3.142470055337704e-05,
+      "relative": 0.0015808200156998903
+    }
+  }
+}

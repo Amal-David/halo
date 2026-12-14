@@ -1,0 +1,3026 @@
+{
+  "summary": {
+    "stock": {
+      "512": {
+        "passes": 53,
+        "total": 96,
+        "both": 20,
+        "total_pairs": 48,
+        "by_seed": [
+          6,
+          7,
+          7
+        ],
+        "cutoffs": 43,
+        "mean_tokens": 438.15625,
+        "tokens_per_pass": 793.6415094339623
+      },
+      "1536": {
+        "passes": 93,
+        "total": 96,
+        "both": 45,
+        "total_pairs": 48,
+        "by_seed": [
+          16,
+          15,
+          14
+        ],
+        "cutoffs": 2,
+        "mean_tokens": 590.40625,
+        "tokens_per_pass": 609.4516129032259
+      }
+    },
+    "v2b": {
+      "512": {
+        "passes": 63,
+        "total": 96,
+        "both": 28,
+        "total_pairs": 48,
+        "by_seed": [
+          9,
+          8,
+          11
+        ],
+        "cutoffs": 32,
+        "mean_tokens": 399.8125,
+        "tokens_per_pass": 609.2380952380952
+      },
+      "1536": {
+        "passes": 89,
+        "total": 96,
+        "both": 41,
+        "total_pairs": 48,
+        "by_seed": [
+          15,
+          13,
+          13
+        ],
+        "cutoffs": 3,
+        "mean_tokens": 511.6145833333333,
+        "tokens_per_pass": 551.8539325842696
+      }
+    },
+    "pace-01": {
+      "512": {
+        "passes": 73,
+        "total": 96,
+        "both": 31,
+        "total_pairs": 48,
+        "by_seed": [
+          10,
+          9,
+          12
+        ],
+        "cutoffs": 23,
+        "mean_tokens": 363.8645833333333,
+        "tokens_per_pass": 478.5068493150685
+      },
+      "1536": {
+        "passes": 93,
+        "total": 96,
+        "both": 45,
+        "total_pairs": 48,
+        "by_seed": [
+          15,
+          15,
+          15
+        ],
+        "cutoffs": 0,
+        "mean_tokens": 394.2291666666667,
+        "tokens_per_pass": 406.9462365591398
+      }
+    }
+  },
+  "executed_programs": 156,
+  "inputs": "9e1224271f238089108b78ff759325b709e185a2f568a732ecba75af582ab603",
+  "devices": [
+    [
+      "NVIDIA B200",
+      "0.1.dev25855+g7cb5dae22"
+    ]
+  ],
+  "items": {
+    "stock": {
+      "512-37": {
+        "beacons/1": {
+          "status": "pass",
+          "tokens": 253,
+          "prompt_hash": "0d4b39b5dbf5870025f871d662f14cac23a032084b0b9dfe7530dfc4006a410f"
+        },
+        "runs_by_gap/0": {
+          "status": "pass",
+          "tokens": 464,
+          "prompt_hash": "4f54fd3ddba46590016f497e1bcc9f335498f7f5bc1172c8591f37dd8c2b3fb3"
+        },
+        "meters/0": {
+          "status": "pass",
+          "tokens": 483,
+          "prompt_hash": "4942995522f506126a9ade25b01a9c6bd3a7e7ab9f36e880022cfc3881b406a5"
+        },
+        "recent_stops/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "cf6c01dbdf88697a43b9998c671115c06a0ff3b536fb6e3c2163f8661efe4bba"
+        },
+        "active_shelves/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "cc32f7ef5ba977fcb2c79135e7aa9165f61ac4bfd9f2ecebfb08bbc9c149c491"
+        },
+        "pending_tickets/0": {
+          "status": "pass",
+          "tokens": 424,
+          "prompt_hash": "35ddbbd48e0745754ad12f09a4ec290e9930a6645cb28eb9450c762c9de4ce56"
+        },
+        "runs_by_gap/1": {
+          "status": "pass",
+          "tokens": 305,
+          "prompt_hash": "5f39e87eac5e4a7f5096852ef20626fdadb2568089b6d914b141ee5e27068ebf"
+        },
+        "meters/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "1b561fdc63918bfb6e31433b40c2d06db9ce570e8cdd11ff205ab1825135664b"
+        },
+        "scratchpad/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "407bc94f24539fba085bc06b523857386783aead79b95f35adeeb08ffb7f8063"
+        },
+        "active_shelves/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "b02e25713bb94031013c96ac6754b4de5aa6d0ad85077252ae70cbc6a859f870"
+        },
+        "moving_load/0": {
+          "status": "pass",
+          "tokens": 490,
+          "prompt_hash": "a0e9162b5352a4eb2a851c2d66b543d6a97d20ddb100cd8a1e7f321dfcfa9335"
+        },
+        "loudest/1": {
+          "status": "pass",
+          "tokens": 351,
+          "prompt_hash": "32eabbe26c4260f22b074e4d69cc849e942c8e8e2de4378fbaec5bd0b0d54eaf"
+        },
+        "podium/0": {
+          "status": "pass",
+          "tokens": 323,
+          "prompt_hash": "93a0ca52b30df10ce019c71e9c87d42c784fa56e8f2464eb7e87e652cd237c88"
+        },
+        "parcel_round/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "a2980c0483eb268451c7432090f527bb6b3ab925649cf82f35007a4b1524b2ee"
+        },
+        "loudest/0": {
+          "status": "pass",
+          "tokens": 299,
+          "prompt_hash": "5262e1025ad3cc2d962db64f981ccf82a564c43480035f03efbc5ef62954bd71"
+        },
+        "moving_load/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "3ee89fc1715fcfa751bcfff202d96d35f0173e0753f6f014cccc7f27373ed0b2"
+        },
+        "stock_levels/0": {
+          "status": "pass",
+          "tokens": 359,
+          "prompt_hash": "08b2bbfc757c2588a2f697cc6081e8b505ab04058dc8a5a63bc4b5e38dc98757"
+        },
+        "fit_cart/1": {
+          "status": "pass",
+          "tokens": 423,
+          "prompt_hash": "63f7b928056b0e75e0341b66351eb2efaceb41cfd30730ffaae5a397571124ab"
+        },
+        "recent_stops/0": {
+          "status": "pass",
+          "tokens": 385,
+          "prompt_hash": "5fd51040a4473e0851387aba220ab317bd67619035762b1b0bd2a55ceea4b339"
+        },
+        "bin_spans/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "304a5715287ac33308b9f2f19bd2b2049dc0bd85a2e48d930ad8399d561703d9"
+        },
+        "bin_spans/0": {
+          "status": "pass",
+          "tokens": 437,
+          "prompt_hash": "a9cb77a786726b331b7474dbcf100b6bb084ba7ef56862040657f62492c63f4a"
+        },
+        "subtotals/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "e72e5ce3efb61fb70aad65d41880f2fab0f789ccf2c6392ba0df29c35c88bacd"
+        },
+        "stock_levels/1": {
+          "status": "pass",
+          "tokens": 244,
+          "prompt_hash": "ba0806658203851aa92a78169c12095576e7eda58395254ad518bb53243338f7"
+        },
+        "subtotals/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "c60ebe9c6d4f7f9561d830a9ac4ebd3cdd1ec948c535875f7ef5cc1971bca8a8"
+        },
+        "pending_tickets/1": {
+          "status": "pass",
+          "tokens": 456,
+          "prompt_hash": "0d2139652a36deef554dd8d018b60b1c8807c9a630b39186a5ea76180e0ce87f"
+        },
+        "fit_cart/0": {
+          "status": "pass",
+          "tokens": 339,
+          "prompt_hash": "b21e5111d013409872ac66473210501945c3b55dff0cc00388aaa9c756156a91"
+        },
+        "parcel_round/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "339ee49b59e0866a4f82b2f857dbbf04a20d0d7c2d2f123eea484d6f467fbebb"
+        },
+        "draft_total/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "1c008a019b69f37987942c854ffac63520b4a5f358ef5978e23b612c9504460b"
+        },
+        "beacons/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "f6223d3d8cd6f847fad398f2efc03f718349c19bdf4625d9a15b5f948ee1e115"
+        },
+        "scratchpad/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "7f82dacf5046a855dda7d80adaca2c77b14ccfd86269f5c96453e07b4b28e188"
+        },
+        "podium/1": {
+          "status": "pass",
+          "tokens": 364,
+          "prompt_hash": "6a51867b9880256993b55dad90a9f12bb4fa556ae57247a418b3b05af90ffb3e"
+        },
+        "draft_total/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "b36811b27670632d3a4c9698a1e5d96abed5f1e9eac8552bcfa7bd5d11190356"
+        }
+      },
+      "512-43": {
+        "beacons/1": {
+          "status": "pass",
+          "tokens": 227,
+          "prompt_hash": "0d4b39b5dbf5870025f871d662f14cac23a032084b0b9dfe7530dfc4006a410f"
+        },
+        "runs_by_gap/0": {
+          "status": "pass",
+          "tokens": 349,
+          "prompt_hash": "4f54fd3ddba46590016f497e1bcc9f335498f7f5bc1172c8591f37dd8c2b3fb3"
+        },
+        "meters/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "4942995522f506126a9ade25b01a9c6bd3a7e7ab9f36e880022cfc3881b406a5"
+        },
+        "recent_stops/1": {
+          "status": "pass",
+          "tokens": 490,
+          "prompt_hash": "cf6c01dbdf88697a43b9998c671115c06a0ff3b536fb6e3c2163f8661efe4bba"
+        },
+        "active_shelves/0": {
+          "status": "pass",
+          "tokens": 474,
+          "prompt_hash": "cc32f7ef5ba977fcb2c79135e7aa9165f61ac4bfd9f2ecebfb08bbc9c149c491"
+        },
+        "pending_tickets/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "35ddbbd48e0745754ad12f09a4ec290e9930a6645cb28eb9450c762c9de4ce56"
+        },
+        "runs_by_gap/1": {
+          "status": "pass",
+          "tokens": 427,
+          "prompt_hash": "5f39e87eac5e4a7f5096852ef20626fdadb2568089b6d914b141ee5e27068ebf"
+        },
+        "meters/1": {
+          "status": "pass",
+          "tokens": 511,
+          "prompt_hash": "1b561fdc63918bfb6e31433b40c2d06db9ce570e8cdd11ff205ab1825135664b"
+        },
+        "scratchpad/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "407bc94f24539fba085bc06b523857386783aead79b95f35adeeb08ffb7f8063"
+        },
+        "active_shelves/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "b02e25713bb94031013c96ac6754b4de5aa6d0ad85077252ae70cbc6a859f870"
+        },
+        "moving_load/0": {
+          "status": "pass",
+          "tokens": 350,
+          "prompt_hash": "a0e9162b5352a4eb2a851c2d66b543d6a97d20ddb100cd8a1e7f321dfcfa9335"
+        },
+        "loudest/1": {
+          "status": "pass",
+          "tokens": 409,
+          "prompt_hash": "32eabbe26c4260f22b074e4d69cc849e942c8e8e2de4378fbaec5bd0b0d54eaf"
+        },
+        "podium/0": {
+          "status": "pass",
+          "tokens": 349,
+          "prompt_hash": "93a0ca52b30df10ce019c71e9c87d42c784fa56e8f2464eb7e87e652cd237c88"
+        },
+        "parcel_round/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "a2980c0483eb268451c7432090f527bb6b3ab925649cf82f35007a4b1524b2ee"
+        },
+        "loudest/0": {
+          "status": "pass",
+          "tokens": 309,
+          "prompt_hash": "5262e1025ad3cc2d962db64f981ccf82a564c43480035f03efbc5ef62954bd71"
+        },
+        "moving_load/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "3ee89fc1715fcfa751bcfff202d96d35f0173e0753f6f014cccc7f27373ed0b2"
+        },
+        "stock_levels/0": {
+          "status": "pass",
+          "tokens": 403,
+          "prompt_hash": "08b2bbfc757c2588a2f697cc6081e8b505ab04058dc8a5a63bc4b5e38dc98757"
+        },
+        "fit_cart/1": {
+          "status": "pass",
+          "tokens": 439,
+          "prompt_hash": "63f7b928056b0e75e0341b66351eb2efaceb41cfd30730ffaae5a397571124ab"
+        },
+        "recent_stops/0": {
+          "status": "pass",
+          "tokens": 423,
+          "prompt_hash": "5fd51040a4473e0851387aba220ab317bd67619035762b1b0bd2a55ceea4b339"
+        },
+        "bin_spans/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "304a5715287ac33308b9f2f19bd2b2049dc0bd85a2e48d930ad8399d561703d9"
+        },
+        "bin_spans/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "a9cb77a786726b331b7474dbcf100b6bb084ba7ef56862040657f62492c63f4a"
+        },
+        "subtotals/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "e72e5ce3efb61fb70aad65d41880f2fab0f789ccf2c6392ba0df29c35c88bacd"
+        },
+        "stock_levels/1": {
+          "status": "pass",
+          "tokens": 338,
+          "prompt_hash": "ba0806658203851aa92a78169c12095576e7eda58395254ad518bb53243338f7"
+        },
+        "subtotals/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "c60ebe9c6d4f7f9561d830a9ac4ebd3cdd1ec948c535875f7ef5cc1971bca8a8"
+        },
+        "pending_tickets/1": {
+          "status": "pass",
+          "tokens": 288,
+          "prompt_hash": "0d2139652a36deef554dd8d018b60b1c8807c9a630b39186a5ea76180e0ce87f"
+        },
+        "fit_cart/0": {
+          "status": "pass",
+          "tokens": 361,
+          "prompt_hash": "b21e5111d013409872ac66473210501945c3b55dff0cc00388aaa9c756156a91"
+        },
+        "parcel_round/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "339ee49b59e0866a4f82b2f857dbbf04a20d0d7c2d2f123eea484d6f467fbebb"
+        },
+        "draft_total/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "1c008a019b69f37987942c854ffac63520b4a5f358ef5978e23b612c9504460b"
+        },
+        "beacons/0": {
+          "status": "pass",
+          "tokens": 339,
+          "prompt_hash": "f6223d3d8cd6f847fad398f2efc03f718349c19bdf4625d9a15b5f948ee1e115"
+        },
+        "scratchpad/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "7f82dacf5046a855dda7d80adaca2c77b14ccfd86269f5c96453e07b4b28e188"
+        },
+        "podium/1": {
+          "status": "pass",
+          "tokens": 342,
+          "prompt_hash": "6a51867b9880256993b55dad90a9f12bb4fa556ae57247a418b3b05af90ffb3e"
+        },
+        "draft_total/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "b36811b27670632d3a4c9698a1e5d96abed5f1e9eac8552bcfa7bd5d11190356"
+        }
+      },
+      "512-71": {
+        "beacons/1": {
+          "status": "pass",
+          "tokens": 232,
+          "prompt_hash": "0d4b39b5dbf5870025f871d662f14cac23a032084b0b9dfe7530dfc4006a410f"
+        },
+        "runs_by_gap/0": {
+          "status": "pass",
+          "tokens": 315,
+          "prompt_hash": "4f54fd3ddba46590016f497e1bcc9f335498f7f5bc1172c8591f37dd8c2b3fb3"
+        },
+        "meters/0": {
+          "status": "pass",
+          "tokens": 344,
+          "prompt_hash": "4942995522f506126a9ade25b01a9c6bd3a7e7ab9f36e880022cfc3881b406a5"
+        },
+        "recent_stops/1": {
+          "status": "pass",
+          "tokens": 503,
+          "prompt_hash": "cf6c01dbdf88697a43b9998c671115c06a0ff3b536fb6e3c2163f8661efe4bba"
+        },
+        "active_shelves/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "cc32f7ef5ba977fcb2c79135e7aa9165f61ac4bfd9f2ecebfb08bbc9c149c491"
+        },
+        "pending_tickets/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "35ddbbd48e0745754ad12f09a4ec290e9930a6645cb28eb9450c762c9de4ce56"
+        },
+        "runs_by_gap/1": {
+          "status": "pass",
+          "tokens": 377,
+          "prompt_hash": "5f39e87eac5e4a7f5096852ef20626fdadb2568089b6d914b141ee5e27068ebf"
+        },
+        "meters/1": {
+          "status": "pass",
+          "tokens": 492,
+          "prompt_hash": "1b561fdc63918bfb6e31433b40c2d06db9ce570e8cdd11ff205ab1825135664b"
+        },
+        "scratchpad/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "407bc94f24539fba085bc06b523857386783aead79b95f35adeeb08ffb7f8063"
+        },
+        "active_shelves/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "b02e25713bb94031013c96ac6754b4de5aa6d0ad85077252ae70cbc6a859f870"
+        },
+        "moving_load/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "a0e9162b5352a4eb2a851c2d66b543d6a97d20ddb100cd8a1e7f321dfcfa9335"
+        },
+        "loudest/1": {
+          "status": "pass",
+          "tokens": 418,
+          "prompt_hash": "32eabbe26c4260f22b074e4d69cc849e942c8e8e2de4378fbaec5bd0b0d54eaf"
+        },
+        "podium/0": {
+          "status": "pass",
+          "tokens": 437,
+          "prompt_hash": "93a0ca52b30df10ce019c71e9c87d42c784fa56e8f2464eb7e87e652cd237c88"
+        },
+        "parcel_round/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "a2980c0483eb268451c7432090f527bb6b3ab925649cf82f35007a4b1524b2ee"
+        },
+        "loudest/0": {
+          "status": "pass",
+          "tokens": 343,
+          "prompt_hash": "5262e1025ad3cc2d962db64f981ccf82a564c43480035f03efbc5ef62954bd71"
+        },
+        "moving_load/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "3ee89fc1715fcfa751bcfff202d96d35f0173e0753f6f014cccc7f27373ed0b2"
+        },
+        "stock_levels/0": {
+          "status": "pass",
+          "tokens": 383,
+          "prompt_hash": "08b2bbfc757c2588a2f697cc6081e8b505ab04058dc8a5a63bc4b5e38dc98757"
+        },
+        "fit_cart/1": {
+          "status": "pass",
+          "tokens": 329,
+          "prompt_hash": "63f7b928056b0e75e0341b66351eb2efaceb41cfd30730ffaae5a397571124ab"
+        },
+        "recent_stops/0": {
+          "status": "pass",
+          "tokens": 450,
+          "prompt_hash": "5fd51040a4473e0851387aba220ab317bd67619035762b1b0bd2a55ceea4b339"
+        },
+        "bin_spans/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "304a5715287ac33308b9f2f19bd2b2049dc0bd85a2e48d930ad8399d561703d9"
+        },
+        "bin_spans/0": {
+          "status": "pass",
+          "tokens": 364,
+          "prompt_hash": "a9cb77a786726b331b7474dbcf100b6bb084ba7ef56862040657f62492c63f4a"
+        },
+        "subtotals/1": {
+          "status": "pass",
+          "tokens": 484,
+          "prompt_hash": "e72e5ce3efb61fb70aad65d41880f2fab0f789ccf2c6392ba0df29c35c88bacd"
+        },
+        "stock_levels/1": {
+          "status": "pass",
+          "tokens": 315,
+          "prompt_hash": "ba0806658203851aa92a78169c12095576e7eda58395254ad518bb53243338f7"
+        },
+        "subtotals/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "c60ebe9c6d4f7f9561d830a9ac4ebd3cdd1ec948c535875f7ef5cc1971bca8a8"
+        },
+        "pending_tickets/1": {
+          "status": "pass",
+          "tokens": 328,
+          "prompt_hash": "0d2139652a36deef554dd8d018b60b1c8807c9a630b39186a5ea76180e0ce87f"
+        },
+        "fit_cart/0": {
+          "status": "pass",
+          "tokens": 258,
+          "prompt_hash": "b21e5111d013409872ac66473210501945c3b55dff0cc00388aaa9c756156a91"
+        },
+        "parcel_round/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "339ee49b59e0866a4f82b2f857dbbf04a20d0d7c2d2f123eea484d6f467fbebb"
+        },
+        "draft_total/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "1c008a019b69f37987942c854ffac63520b4a5f358ef5978e23b612c9504460b"
+        },
+        "beacons/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "f6223d3d8cd6f847fad398f2efc03f718349c19bdf4625d9a15b5f948ee1e115"
+        },
+        "scratchpad/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "7f82dacf5046a855dda7d80adaca2c77b14ccfd86269f5c96453e07b4b28e188"
+        },
+        "podium/1": {
+          "status": "pass",
+          "tokens": 448,
+          "prompt_hash": "6a51867b9880256993b55dad90a9f12bb4fa556ae57247a418b3b05af90ffb3e"
+        },
+        "draft_total/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "b36811b27670632d3a4c9698a1e5d96abed5f1e9eac8552bcfa7bd5d11190356"
+        }
+      },
+      "1536-37": {
+        "beacons/1": {
+          "status": "pass",
+          "tokens": 268,
+          "prompt_hash": "0d4b39b5dbf5870025f871d662f14cac23a032084b0b9dfe7530dfc4006a410f"
+        },
+        "runs_by_gap/0": {
+          "status": "pass",
+          "tokens": 364,
+          "prompt_hash": "4f54fd3ddba46590016f497e1bcc9f335498f7f5bc1172c8591f37dd8c2b3fb3"
+        },
+        "meters/0": {
+          "status": "pass",
+          "tokens": 623,
+          "prompt_hash": "4942995522f506126a9ade25b01a9c6bd3a7e7ab9f36e880022cfc3881b406a5"
+        },
+        "recent_stops/1": {
+          "status": "pass",
+          "tokens": 339,
+          "prompt_hash": "cf6c01dbdf88697a43b9998c671115c06a0ff3b536fb6e3c2163f8661efe4bba"
+        },
+        "active_shelves/0": {
+          "status": "pass",
+          "tokens": 482,
+          "prompt_hash": "cc32f7ef5ba977fcb2c79135e7aa9165f61ac4bfd9f2ecebfb08bbc9c149c491"
+        },
+        "pending_tickets/0": {
+          "status": "pass",
+          "tokens": 426,
+          "prompt_hash": "35ddbbd48e0745754ad12f09a4ec290e9930a6645cb28eb9450c762c9de4ce56"
+        },
+        "runs_by_gap/1": {
+          "status": "pass",
+          "tokens": 419,
+          "prompt_hash": "5f39e87eac5e4a7f5096852ef20626fdadb2568089b6d914b141ee5e27068ebf"
+        },
+        "meters/1": {
+          "status": "pass",
+          "tokens": 404,
+          "prompt_hash": "1b561fdc63918bfb6e31433b40c2d06db9ce570e8cdd11ff205ab1825135664b"
+        },
+        "scratchpad/0": {
+          "status": "pass",
+          "tokens": 901,
+          "prompt_hash": "407bc94f24539fba085bc06b523857386783aead79b95f35adeeb08ffb7f8063"
+        },
+        "active_shelves/1": {
+          "status": "pass",
+          "tokens": 509,
+          "prompt_hash": "b02e25713bb94031013c96ac6754b4de5aa6d0ad85077252ae70cbc6a859f870"
+        },
+        "moving_load/0": {
+          "status": "pass",
+          "tokens": 477,
+          "prompt_hash": "a0e9162b5352a4eb2a851c2d66b543d6a97d20ddb100cd8a1e7f321dfcfa9335"
+        },
+        "loudest/1": {
+          "status": "pass",
+          "tokens": 356,
+          "prompt_hash": "32eabbe26c4260f22b074e4d69cc849e942c8e8e2de4378fbaec5bd0b0d54eaf"
+        },
+        "podium/0": {
+          "status": "pass",
+          "tokens": 315,
+          "prompt_hash": "93a0ca52b30df10ce019c71e9c87d42c784fa56e8f2464eb7e87e652cd237c88"
+        },
+        "parcel_round/1": {
+          "status": "pass",
+          "tokens": 1148,
+          "prompt_hash": "a2980c0483eb268451c7432090f527bb6b3ab925649cf82f35007a4b1524b2ee"
+        },
+        "loudest/0": {
+          "status": "pass",
+          "tokens": 319,
+          "prompt_hash": "5262e1025ad3cc2d962db64f981ccf82a564c43480035f03efbc5ef62954bd71"
+        },
+        "moving_load/1": {
+          "status": "pass",
+          "tokens": 607,
+          "prompt_hash": "3ee89fc1715fcfa751bcfff202d96d35f0173e0753f6f014cccc7f27373ed0b2"
+        },
+        "stock_levels/0": {
+          "status": "pass",
+          "tokens": 364,
+          "prompt_hash": "08b2bbfc757c2588a2f697cc6081e8b505ab04058dc8a5a63bc4b5e38dc98757"
+        },
+        "fit_cart/1": {
+          "status": "pass",
+          "tokens": 498,
+          "prompt_hash": "63f7b928056b0e75e0341b66351eb2efaceb41cfd30730ffaae5a397571124ab"
+        },
+        "recent_stops/0": {
+          "status": "pass",
+          "tokens": 435,
+          "prompt_hash": "5fd51040a4473e0851387aba220ab317bd67619035762b1b0bd2a55ceea4b339"
+        },
+        "bin_spans/1": {
+          "status": "pass",
+          "tokens": 547,
+          "prompt_hash": "304a5715287ac33308b9f2f19bd2b2049dc0bd85a2e48d930ad8399d561703d9"
+        },
+        "bin_spans/0": {
+          "status": "pass",
+          "tokens": 315,
+          "prompt_hash": "a9cb77a786726b331b7474dbcf100b6bb084ba7ef56862040657f62492c63f4a"
+        },
+        "subtotals/1": {
+          "status": "pass",
+          "tokens": 813,
+          "prompt_hash": "e72e5ce3efb61fb70aad65d41880f2fab0f789ccf2c6392ba0df29c35c88bacd"
+        },
+        "stock_levels/1": {
+          "status": "pass",
+          "tokens": 278,
+          "prompt_hash": "ba0806658203851aa92a78169c12095576e7eda58395254ad518bb53243338f7"
+        },
+        "subtotals/0": {
+          "status": "pass",
+          "tokens": 1406,
+          "prompt_hash": "c60ebe9c6d4f7f9561d830a9ac4ebd3cdd1ec948c535875f7ef5cc1971bca8a8"
+        },
+        "pending_tickets/1": {
+          "status": "pass",
+          "tokens": 334,
+          "prompt_hash": "0d2139652a36deef554dd8d018b60b1c8807c9a630b39186a5ea76180e0ce87f"
+        },
+        "fit_cart/0": {
+          "status": "pass",
+          "tokens": 258,
+          "prompt_hash": "b21e5111d013409872ac66473210501945c3b55dff0cc00388aaa9c756156a91"
+        },
+        "parcel_round/0": {
+          "status": "pass",
+          "tokens": 600,
+          "prompt_hash": "339ee49b59e0866a4f82b2f857dbbf04a20d0d7c2d2f123eea484d6f467fbebb"
+        },
+        "draft_total/0": {
+          "status": "pass",
+          "tokens": 1126,
+          "prompt_hash": "1c008a019b69f37987942c854ffac63520b4a5f358ef5978e23b612c9504460b"
+        },
+        "beacons/0": {
+          "status": "pass",
+          "tokens": 530,
+          "prompt_hash": "f6223d3d8cd6f847fad398f2efc03f718349c19bdf4625d9a15b5f948ee1e115"
+        },
+        "scratchpad/1": {
+          "status": "pass",
+          "tokens": 1175,
+          "prompt_hash": "7f82dacf5046a855dda7d80adaca2c77b14ccfd86269f5c96453e07b4b28e188"
+        },
+        "podium/1": {
+          "status": "pass",
+          "tokens": 292,
+          "prompt_hash": "6a51867b9880256993b55dad90a9f12bb4fa556ae57247a418b3b05af90ffb3e"
+        },
+        "draft_total/1": {
+          "status": "pass",
+          "tokens": 1301,
+          "prompt_hash": "b36811b27670632d3a4c9698a1e5d96abed5f1e9eac8552bcfa7bd5d11190356"
+        }
+      },
+      "1536-43": {
+        "beacons/1": {
+          "status": "pass",
+          "tokens": 243,
+          "prompt_hash": "0d4b39b5dbf5870025f871d662f14cac23a032084b0b9dfe7530dfc4006a410f"
+        },
+        "runs_by_gap/0": {
+          "status": "pass",
+          "tokens": 362,
+          "prompt_hash": "4f54fd3ddba46590016f497e1bcc9f335498f7f5bc1172c8591f37dd8c2b3fb3"
+        },
+        "meters/0": {
+          "status": "pass",
+          "tokens": 459,
+          "prompt_hash": "4942995522f506126a9ade25b01a9c6bd3a7e7ab9f36e880022cfc3881b406a5"
+        },
+        "recent_stops/1": {
+          "status": "pass",
+          "tokens": 490,
+          "prompt_hash": "cf6c01dbdf88697a43b9998c671115c06a0ff3b536fb6e3c2163f8661efe4bba"
+        },
+        "active_shelves/0": {
+          "status": "pass",
+          "tokens": 476,
+          "prompt_hash": "cc32f7ef5ba977fcb2c79135e7aa9165f61ac4bfd9f2ecebfb08bbc9c149c491"
+        },
+        "pending_tickets/0": {
+          "status": "pass",
+          "tokens": 698,
+          "prompt_hash": "35ddbbd48e0745754ad12f09a4ec290e9930a6645cb28eb9450c762c9de4ce56"
+        },
+        "runs_by_gap/1": {
+          "status": "pass",
+          "tokens": 427,
+          "prompt_hash": "5f39e87eac5e4a7f5096852ef20626fdadb2568089b6d914b141ee5e27068ebf"
+        },
+        "meters/1": {
+          "status": "pass",
+          "tokens": 511,
+          "prompt_hash": "1b561fdc63918bfb6e31433b40c2d06db9ce570e8cdd11ff205ab1825135664b"
+        },
+        "scratchpad/0": {
+          "status": "pass",
+          "tokens": 1308,
+          "prompt_hash": "407bc94f24539fba085bc06b523857386783aead79b95f35adeeb08ffb7f8063"
+        },
+        "active_shelves/1": {
+          "status": "pass",
+          "tokens": 1044,
+          "prompt_hash": "b02e25713bb94031013c96ac6754b4de5aa6d0ad85077252ae70cbc6a859f870"
+        },
+        "moving_load/0": {
+          "status": "pass",
+          "tokens": 350,
+          "prompt_hash": "a0e9162b5352a4eb2a851c2d66b543d6a97d20ddb100cd8a1e7f321dfcfa9335"
+        },
+        "loudest/1": {
+          "status": "pass",
+          "tokens": 409,
+          "prompt_hash": "32eabbe26c4260f22b074e4d69cc849e942c8e8e2de4378fbaec5bd0b0d54eaf"
+        },
+        "podium/0": {
+          "status": "pass",
+          "tokens": 349,
+          "prompt_hash": "93a0ca52b30df10ce019c71e9c87d42c784fa56e8f2464eb7e87e652cd237c88"
+        },
+        "parcel_round/1": {
+          "status": "pass",
+          "tokens": 1276,
+          "prompt_hash": "a2980c0483eb268451c7432090f527bb6b3ab925649cf82f35007a4b1524b2ee"
+        },
+        "loudest/0": {
+          "status": "pass",
+          "tokens": 309,
+          "prompt_hash": "5262e1025ad3cc2d962db64f981ccf82a564c43480035f03efbc5ef62954bd71"
+        },
+        "moving_load/1": {
+          "status": "pass",
+          "tokens": 706,
+          "prompt_hash": "3ee89fc1715fcfa751bcfff202d96d35f0173e0753f6f014cccc7f27373ed0b2"
+        },
+        "stock_levels/0": {
+          "status": "pass",
+          "tokens": 403,
+          "prompt_hash": "08b2bbfc757c2588a2f697cc6081e8b505ab04058dc8a5a63bc4b5e38dc98757"
+        },
+        "fit_cart/1": {
+          "status": "pass",
+          "tokens": 439,
+          "prompt_hash": "63f7b928056b0e75e0341b66351eb2efaceb41cfd30730ffaae5a397571124ab"
+        },
+        "recent_stops/0": {
+          "status": "pass",
+          "tokens": 423,
+          "prompt_hash": "5fd51040a4473e0851387aba220ab317bd67619035762b1b0bd2a55ceea4b339"
+        },
+        "bin_spans/1": {
+          "status": "pass",
+          "tokens": 667,
+          "prompt_hash": "304a5715287ac33308b9f2f19bd2b2049dc0bd85a2e48d930ad8399d561703d9"
+        },
+        "bin_spans/0": {
+          "status": "pass",
+          "tokens": 542,
+          "prompt_hash": "a9cb77a786726b331b7474dbcf100b6bb084ba7ef56862040657f62492c63f4a"
+        },
+        "subtotals/1": {
+          "status": "pass",
+          "tokens": 873,
+          "prompt_hash": "e72e5ce3efb61fb70aad65d41880f2fab0f789ccf2c6392ba0df29c35c88bacd"
+        },
+        "stock_levels/1": {
+          "status": "pass",
+          "tokens": 338,
+          "prompt_hash": "ba0806658203851aa92a78169c12095576e7eda58395254ad518bb53243338f7"
+        },
+        "subtotals/0": {
+          "status": "cutoff",
+          "tokens": 1536,
+          "prompt_hash": "c60ebe9c6d4f7f9561d830a9ac4ebd3cdd1ec948c535875f7ef5cc1971bca8a8"
+        },
+        "pending_tickets/1": {
+          "status": "pass",
+          "tokens": 288,
+          "prompt_hash": "0d2139652a36deef554dd8d018b60b1c8807c9a630b39186a5ea76180e0ce87f"
+        },
+        "fit_cart/0": {
+          "status": "pass",
+          "tokens": 361,
+          "prompt_hash": "b21e5111d013409872ac66473210501945c3b55dff0cc00388aaa9c756156a91"
+        },
+        "parcel_round/0": {
+          "status": "pass",
+          "tokens": 582,
+          "prompt_hash": "339ee49b59e0866a4f82b2f857dbbf04a20d0d7c2d2f123eea484d6f467fbebb"
+        },
+        "draft_total/0": {
+          "status": "pass",
+          "tokens": 753,
+          "prompt_hash": "1c008a019b69f37987942c854ffac63520b4a5f358ef5978e23b612c9504460b"
+        },
+        "beacons/0": {
+          "status": "pass",
+          "tokens": 339,
+          "prompt_hash": "f6223d3d8cd6f847fad398f2efc03f718349c19bdf4625d9a15b5f948ee1e115"
+        },
+        "scratchpad/1": {
+          "status": "pass",
+          "tokens": 967,
+          "prompt_hash": "7f82dacf5046a855dda7d80adaca2c77b14ccfd86269f5c96453e07b4b28e188"
+        },
+        "podium/1": {
+          "status": "pass",
+          "tokens": 342,
+          "prompt_hash": "6a51867b9880256993b55dad90a9f12bb4fa556ae57247a418b3b05af90ffb3e"
+        },
+        "draft_total/1": {
+          "status": "pass",
+          "tokens": 1031,
+          "prompt_hash": "b36811b27670632d3a4c9698a1e5d96abed5f1e9eac8552bcfa7bd5d11190356"
+        }
+      },
+      "1536-71": {
+        "beacons/1": {
+          "status": "pass",
+          "tokens": 228,
+          "prompt_hash": "0d4b39b5dbf5870025f871d662f14cac23a032084b0b9dfe7530dfc4006a410f"
+        },
+        "runs_by_gap/0": {
+          "status": "pass",
+          "tokens": 523,
+          "prompt_hash": "4f54fd3ddba46590016f497e1bcc9f335498f7f5bc1172c8591f37dd8c2b3fb3"
+        },
+        "meters/0": {
+          "status": "pass",
+          "tokens": 344,
+          "prompt_hash": "4942995522f506126a9ade25b01a9c6bd3a7e7ab9f36e880022cfc3881b406a5"
+        },
+        "recent_stops/1": {
+          "status": "pass",
+          "tokens": 485,
+          "prompt_hash": "cf6c01dbdf88697a43b9998c671115c06a0ff3b536fb6e3c2163f8661efe4bba"
+        },
+        "active_shelves/0": {
+          "status": "pass",
+          "tokens": 875,
+          "prompt_hash": "cc32f7ef5ba977fcb2c79135e7aa9165f61ac4bfd9f2ecebfb08bbc9c149c491"
+        },
+        "pending_tickets/0": {
+          "status": "pass",
+          "tokens": 593,
+          "prompt_hash": "35ddbbd48e0745754ad12f09a4ec290e9930a6645cb28eb9450c762c9de4ce56"
+        },
+        "runs_by_gap/1": {
+          "status": "pass",
+          "tokens": 377,
+          "prompt_hash": "5f39e87eac5e4a7f5096852ef20626fdadb2568089b6d914b141ee5e27068ebf"
+        },
+        "meters/1": {
+          "status": "pass",
+          "tokens": 619,
+          "prompt_hash": "1b561fdc63918bfb6e31433b40c2d06db9ce570e8cdd11ff205ab1825135664b"
+        },
+        "scratchpad/0": {
+          "status": "pass",
+          "tokens": 1418,
+          "prompt_hash": "407bc94f24539fba085bc06b523857386783aead79b95f35adeeb08ffb7f8063"
+        },
+        "active_shelves/1": {
+          "status": "pass",
+          "tokens": 1118,
+          "prompt_hash": "b02e25713bb94031013c96ac6754b4de5aa6d0ad85077252ae70cbc6a859f870"
+        },
+        "moving_load/0": {
+          "status": "pass",
+          "tokens": 459,
+          "prompt_hash": "a0e9162b5352a4eb2a851c2d66b543d6a97d20ddb100cd8a1e7f321dfcfa9335"
+        },
+        "loudest/1": {
+          "status": "pass",
+          "tokens": 421,
+          "prompt_hash": "32eabbe26c4260f22b074e4d69cc849e942c8e8e2de4378fbaec5bd0b0d54eaf"
+        },
+        "podium/0": {
+          "status": "pass",
+          "tokens": 437,
+          "prompt_hash": "93a0ca52b30df10ce019c71e9c87d42c784fa56e8f2464eb7e87e652cd237c88"
+        },
+        "parcel_round/1": {
+          "status": "pass",
+          "tokens": 540,
+          "prompt_hash": "a2980c0483eb268451c7432090f527bb6b3ab925649cf82f35007a4b1524b2ee"
+        },
+        "loudest/0": {
+          "status": "pass",
+          "tokens": 343,
+          "prompt_hash": "5262e1025ad3cc2d962db64f981ccf82a564c43480035f03efbc5ef62954bd71"
+        },
+        "moving_load/1": {
+          "status": "pass",
+          "tokens": 630,
+          "prompt_hash": "3ee89fc1715fcfa751bcfff202d96d35f0173e0753f6f014cccc7f27373ed0b2"
+        },
+        "stock_levels/0": {
+          "status": "pass",
+          "tokens": 383,
+          "prompt_hash": "08b2bbfc757c2588a2f697cc6081e8b505ab04058dc8a5a63bc4b5e38dc98757"
+        },
+        "fit_cart/1": {
+          "status": "pass",
+          "tokens": 329,
+          "prompt_hash": "63f7b928056b0e75e0341b66351eb2efaceb41cfd30730ffaae5a397571124ab"
+        },
+        "recent_stops/0": {
+          "status": "pass",
+          "tokens": 478,
+          "prompt_hash": "5fd51040a4473e0851387aba220ab317bd67619035762b1b0bd2a55ceea4b339"
+        },
+        "bin_spans/1": {
+          "status": "pass",
+          "tokens": 846,
+          "prompt_hash": "304a5715287ac33308b9f2f19bd2b2049dc0bd85a2e48d930ad8399d561703d9"
+        },
+        "bin_spans/0": {
+          "status": "pass",
+          "tokens": 364,
+          "prompt_hash": "a9cb77a786726b331b7474dbcf100b6bb084ba7ef56862040657f62492c63f4a"
+        },
+        "subtotals/1": {
+          "status": "pass",
+          "tokens": 484,
+          "prompt_hash": "e72e5ce3efb61fb70aad65d41880f2fab0f789ccf2c6392ba0df29c35c88bacd"
+        },
+        "stock_levels/1": {
+          "status": "pass",
+          "tokens": 315,
+          "prompt_hash": "ba0806658203851aa92a78169c12095576e7eda58395254ad518bb53243338f7"
+        },
+        "subtotals/0": {
+          "status": "AssertionError",
+          "tokens": 1021,
+          "prompt_hash": "c60ebe9c6d4f7f9561d830a9ac4ebd3cdd1ec948c535875f7ef5cc1971bca8a8"
+        },
+        "pending_tickets/1": {
+          "status": "pass",
+          "tokens": 328,
+          "prompt_hash": "0d2139652a36deef554dd8d018b60b1c8807c9a630b39186a5ea76180e0ce87f"
+        },
+        "fit_cart/0": {
+          "status": "pass",
+          "tokens": 258,
+          "prompt_hash": "b21e5111d013409872ac66473210501945c3b55dff0cc00388aaa9c756156a91"
+        },
+        "parcel_round/0": {
+          "status": "pass",
+          "tokens": 569,
+          "prompt_hash": "339ee49b59e0866a4f82b2f857dbbf04a20d0d7c2d2f123eea484d6f467fbebb"
+        },
+        "draft_total/0": {
+          "status": "cutoff",
+          "tokens": 1536,
+          "prompt_hash": "1c008a019b69f37987942c854ffac63520b4a5f358ef5978e23b612c9504460b"
+        },
+        "beacons/0": {
+          "status": "pass",
+          "tokens": 730,
+          "prompt_hash": "f6223d3d8cd6f847fad398f2efc03f718349c19bdf4625d9a15b5f948ee1e115"
+        },
+        "scratchpad/1": {
+          "status": "pass",
+          "tokens": 1063,
+          "prompt_hash": "7f82dacf5046a855dda7d80adaca2c77b14ccfd86269f5c96453e07b4b28e188"
+        },
+        "podium/1": {
+          "status": "pass",
+          "tokens": 441,
+          "prompt_hash": "6a51867b9880256993b55dad90a9f12bb4fa556ae57247a418b3b05af90ffb3e"
+        },
+        "draft_total/1": {
+          "status": "pass",
+          "tokens": 594,
+          "prompt_hash": "b36811b27670632d3a4c9698a1e5d96abed5f1e9eac8552bcfa7bd5d11190356"
+        }
+      }
+    },
+    "v2b": {
+      "512-37": {
+        "beacons/1": {
+          "status": "pass",
+          "tokens": 216,
+          "prompt_hash": "0d4b39b5dbf5870025f871d662f14cac23a032084b0b9dfe7530dfc4006a410f"
+        },
+        "runs_by_gap/0": {
+          "status": "pass",
+          "tokens": 397,
+          "prompt_hash": "4f54fd3ddba46590016f497e1bcc9f335498f7f5bc1172c8591f37dd8c2b3fb3"
+        },
+        "meters/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "4942995522f506126a9ade25b01a9c6bd3a7e7ab9f36e880022cfc3881b406a5"
+        },
+        "recent_stops/1": {
+          "status": "pass",
+          "tokens": 352,
+          "prompt_hash": "cf6c01dbdf88697a43b9998c671115c06a0ff3b536fb6e3c2163f8661efe4bba"
+        },
+        "active_shelves/0": {
+          "status": "pass",
+          "tokens": 512,
+          "prompt_hash": "cc32f7ef5ba977fcb2c79135e7aa9165f61ac4bfd9f2ecebfb08bbc9c149c491"
+        },
+        "pending_tickets/0": {
+          "status": "pass",
+          "tokens": 419,
+          "prompt_hash": "35ddbbd48e0745754ad12f09a4ec290e9930a6645cb28eb9450c762c9de4ce56"
+        },
+        "runs_by_gap/1": {
+          "status": "pass",
+          "tokens": 291,
+          "prompt_hash": "5f39e87eac5e4a7f5096852ef20626fdadb2568089b6d914b141ee5e27068ebf"
+        },
+        "meters/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "1b561fdc63918bfb6e31433b40c2d06db9ce570e8cdd11ff205ab1825135664b"
+        },
+        "scratchpad/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "407bc94f24539fba085bc06b523857386783aead79b95f35adeeb08ffb7f8063"
+        },
+        "active_shelves/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "b02e25713bb94031013c96ac6754b4de5aa6d0ad85077252ae70cbc6a859f870"
+        },
+        "moving_load/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "a0e9162b5352a4eb2a851c2d66b543d6a97d20ddb100cd8a1e7f321dfcfa9335"
+        },
+        "loudest/1": {
+          "status": "pass",
+          "tokens": 448,
+          "prompt_hash": "32eabbe26c4260f22b074e4d69cc849e942c8e8e2de4378fbaec5bd0b0d54eaf"
+        },
+        "podium/0": {
+          "status": "pass",
+          "tokens": 256,
+          "prompt_hash": "93a0ca52b30df10ce019c71e9c87d42c784fa56e8f2464eb7e87e652cd237c88"
+        },
+        "parcel_round/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "a2980c0483eb268451c7432090f527bb6b3ab925649cf82f35007a4b1524b2ee"
+        },
+        "loudest/0": {
+          "status": "pass",
+          "tokens": 312,
+          "prompt_hash": "5262e1025ad3cc2d962db64f981ccf82a564c43480035f03efbc5ef62954bd71"
+        },
+        "moving_load/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "3ee89fc1715fcfa751bcfff202d96d35f0173e0753f6f014cccc7f27373ed0b2"
+        },
+        "stock_levels/0": {
+          "status": "pass",
+          "tokens": 289,
+          "prompt_hash": "08b2bbfc757c2588a2f697cc6081e8b505ab04058dc8a5a63bc4b5e38dc98757"
+        },
+        "fit_cart/1": {
+          "status": "pass",
+          "tokens": 222,
+          "prompt_hash": "63f7b928056b0e75e0341b66351eb2efaceb41cfd30730ffaae5a397571124ab"
+        },
+        "recent_stops/0": {
+          "status": "pass",
+          "tokens": 310,
+          "prompt_hash": "5fd51040a4473e0851387aba220ab317bd67619035762b1b0bd2a55ceea4b339"
+        },
+        "bin_spans/1": {
+          "status": "pass",
+          "tokens": 317,
+          "prompt_hash": "304a5715287ac33308b9f2f19bd2b2049dc0bd85a2e48d930ad8399d561703d9"
+        },
+        "bin_spans/0": {
+          "status": "pass",
+          "tokens": 419,
+          "prompt_hash": "a9cb77a786726b331b7474dbcf100b6bb084ba7ef56862040657f62492c63f4a"
+        },
+        "subtotals/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "e72e5ce3efb61fb70aad65d41880f2fab0f789ccf2c6392ba0df29c35c88bacd"
+        },
+        "stock_levels/1": {
+          "status": "pass",
+          "tokens": 252,
+          "prompt_hash": "ba0806658203851aa92a78169c12095576e7eda58395254ad518bb53243338f7"
+        },
+        "subtotals/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "c60ebe9c6d4f7f9561d830a9ac4ebd3cdd1ec948c535875f7ef5cc1971bca8a8"
+        },
+        "pending_tickets/1": {
+          "status": "pass",
+          "tokens": 453,
+          "prompt_hash": "0d2139652a36deef554dd8d018b60b1c8807c9a630b39186a5ea76180e0ce87f"
+        },
+        "fit_cart/0": {
+          "status": "pass",
+          "tokens": 175,
+          "prompt_hash": "b21e5111d013409872ac66473210501945c3b55dff0cc00388aaa9c756156a91"
+        },
+        "parcel_round/0": {
+          "status": "pass",
+          "tokens": 438,
+          "prompt_hash": "339ee49b59e0866a4f82b2f857dbbf04a20d0d7c2d2f123eea484d6f467fbebb"
+        },
+        "draft_total/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "1c008a019b69f37987942c854ffac63520b4a5f358ef5978e23b612c9504460b"
+        },
+        "beacons/0": {
+          "status": "pass",
+          "tokens": 452,
+          "prompt_hash": "f6223d3d8cd6f847fad398f2efc03f718349c19bdf4625d9a15b5f948ee1e115"
+        },
+        "scratchpad/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "7f82dacf5046a855dda7d80adaca2c77b14ccfd86269f5c96453e07b4b28e188"
+        },
+        "podium/1": {
+          "status": "pass",
+          "tokens": 248,
+          "prompt_hash": "6a51867b9880256993b55dad90a9f12bb4fa556ae57247a418b3b05af90ffb3e"
+        },
+        "draft_total/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "b36811b27670632d3a4c9698a1e5d96abed5f1e9eac8552bcfa7bd5d11190356"
+        }
+      },
+      "512-43": {
+        "beacons/1": {
+          "status": "pass",
+          "tokens": 204,
+          "prompt_hash": "0d4b39b5dbf5870025f871d662f14cac23a032084b0b9dfe7530dfc4006a410f"
+        },
+        "runs_by_gap/0": {
+          "status": "pass",
+          "tokens": 278,
+          "prompt_hash": "4f54fd3ddba46590016f497e1bcc9f335498f7f5bc1172c8591f37dd8c2b3fb3"
+        },
+        "meters/0": {
+          "status": "pass",
+          "tokens": 412,
+          "prompt_hash": "4942995522f506126a9ade25b01a9c6bd3a7e7ab9f36e880022cfc3881b406a5"
+        },
+        "recent_stops/1": {
+          "status": "pass",
+          "tokens": 384,
+          "prompt_hash": "cf6c01dbdf88697a43b9998c671115c06a0ff3b536fb6e3c2163f8661efe4bba"
+        },
+        "active_shelves/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "cc32f7ef5ba977fcb2c79135e7aa9165f61ac4bfd9f2ecebfb08bbc9c149c491"
+        },
+        "pending_tickets/0": {
+          "status": "pass",
+          "tokens": 410,
+          "prompt_hash": "35ddbbd48e0745754ad12f09a4ec290e9930a6645cb28eb9450c762c9de4ce56"
+        },
+        "runs_by_gap/1": {
+          "status": "pass",
+          "tokens": 275,
+          "prompt_hash": "5f39e87eac5e4a7f5096852ef20626fdadb2568089b6d914b141ee5e27068ebf"
+        },
+        "meters/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "1b561fdc63918bfb6e31433b40c2d06db9ce570e8cdd11ff205ab1825135664b"
+        },
+        "scratchpad/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "407bc94f24539fba085bc06b523857386783aead79b95f35adeeb08ffb7f8063"
+        },
+        "active_shelves/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "b02e25713bb94031013c96ac6754b4de5aa6d0ad85077252ae70cbc6a859f870"
+        },
+        "moving_load/0": {
+          "status": "pass",
+          "tokens": 411,
+          "prompt_hash": "a0e9162b5352a4eb2a851c2d66b543d6a97d20ddb100cd8a1e7f321dfcfa9335"
+        },
+        "loudest/1": {
+          "status": "pass",
+          "tokens": 285,
+          "prompt_hash": "32eabbe26c4260f22b074e4d69cc849e942c8e8e2de4378fbaec5bd0b0d54eaf"
+        },
+        "podium/0": {
+          "status": "pass",
+          "tokens": 314,
+          "prompt_hash": "93a0ca52b30df10ce019c71e9c87d42c784fa56e8f2464eb7e87e652cd237c88"
+        },
+        "parcel_round/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "a2980c0483eb268451c7432090f527bb6b3ab925649cf82f35007a4b1524b2ee"
+        },
+        "loudest/0": {
+          "status": "pass",
+          "tokens": 312,
+          "prompt_hash": "5262e1025ad3cc2d962db64f981ccf82a564c43480035f03efbc5ef62954bd71"
+        },
+        "moving_load/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "3ee89fc1715fcfa751bcfff202d96d35f0173e0753f6f014cccc7f27373ed0b2"
+        },
+        "stock_levels/0": {
+          "status": "pass",
+          "tokens": 356,
+          "prompt_hash": "08b2bbfc757c2588a2f697cc6081e8b505ab04058dc8a5a63bc4b5e38dc98757"
+        },
+        "fit_cart/1": {
+          "status": "pass",
+          "tokens": 253,
+          "prompt_hash": "63f7b928056b0e75e0341b66351eb2efaceb41cfd30730ffaae5a397571124ab"
+        },
+        "recent_stops/0": {
+          "status": "pass",
+          "tokens": 375,
+          "prompt_hash": "5fd51040a4473e0851387aba220ab317bd67619035762b1b0bd2a55ceea4b339"
+        },
+        "bin_spans/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "304a5715287ac33308b9f2f19bd2b2049dc0bd85a2e48d930ad8399d561703d9"
+        },
+        "bin_spans/0": {
+          "status": "pass",
+          "tokens": 401,
+          "prompt_hash": "a9cb77a786726b331b7474dbcf100b6bb084ba7ef56862040657f62492c63f4a"
+        },
+        "subtotals/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "e72e5ce3efb61fb70aad65d41880f2fab0f789ccf2c6392ba0df29c35c88bacd"
+        },
+        "stock_levels/1": {
+          "status": "pass",
+          "tokens": 265,
+          "prompt_hash": "ba0806658203851aa92a78169c12095576e7eda58395254ad518bb53243338f7"
+        },
+        "subtotals/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "c60ebe9c6d4f7f9561d830a9ac4ebd3cdd1ec948c535875f7ef5cc1971bca8a8"
+        },
+        "pending_tickets/1": {
+          "status": "pass",
+          "tokens": 387,
+          "prompt_hash": "0d2139652a36deef554dd8d018b60b1c8807c9a630b39186a5ea76180e0ce87f"
+        },
+        "fit_cart/0": {
+          "status": "pass",
+          "tokens": 268,
+          "prompt_hash": "b21e5111d013409872ac66473210501945c3b55dff0cc00388aaa9c756156a91"
+        },
+        "parcel_round/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "339ee49b59e0866a4f82b2f857dbbf04a20d0d7c2d2f123eea484d6f467fbebb"
+        },
+        "draft_total/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "1c008a019b69f37987942c854ffac63520b4a5f358ef5978e23b612c9504460b"
+        },
+        "beacons/0": {
+          "status": "pass",
+          "tokens": 373,
+          "prompt_hash": "f6223d3d8cd6f847fad398f2efc03f718349c19bdf4625d9a15b5f948ee1e115"
+        },
+        "scratchpad/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "7f82dacf5046a855dda7d80adaca2c77b14ccfd86269f5c96453e07b4b28e188"
+        },
+        "podium/1": {
+          "status": "pass",
+          "tokens": 225,
+          "prompt_hash": "6a51867b9880256993b55dad90a9f12bb4fa556ae57247a418b3b05af90ffb3e"
+        },
+        "draft_total/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "b36811b27670632d3a4c9698a1e5d96abed5f1e9eac8552bcfa7bd5d11190356"
+        }
+      },
+      "512-71": {
+        "beacons/1": {
+          "status": "pass",
+          "tokens": 231,
+          "prompt_hash": "0d4b39b5dbf5870025f871d662f14cac23a032084b0b9dfe7530dfc4006a410f"
+        },
+        "runs_by_gap/0": {
+          "status": "pass",
+          "tokens": 339,
+          "prompt_hash": "4f54fd3ddba46590016f497e1bcc9f335498f7f5bc1172c8591f37dd8c2b3fb3"
+        },
+        "meters/0": {
+          "status": "pass",
+          "tokens": 507,
+          "prompt_hash": "4942995522f506126a9ade25b01a9c6bd3a7e7ab9f36e880022cfc3881b406a5"
+        },
+        "recent_stops/1": {
+          "status": "pass",
+          "tokens": 304,
+          "prompt_hash": "cf6c01dbdf88697a43b9998c671115c06a0ff3b536fb6e3c2163f8661efe4bba"
+        },
+        "active_shelves/0": {
+          "status": "pass",
+          "tokens": 500,
+          "prompt_hash": "cc32f7ef5ba977fcb2c79135e7aa9165f61ac4bfd9f2ecebfb08bbc9c149c491"
+        },
+        "pending_tickets/0": {
+          "status": "pass",
+          "tokens": 418,
+          "prompt_hash": "35ddbbd48e0745754ad12f09a4ec290e9930a6645cb28eb9450c762c9de4ce56"
+        },
+        "runs_by_gap/1": {
+          "status": "pass",
+          "tokens": 455,
+          "prompt_hash": "5f39e87eac5e4a7f5096852ef20626fdadb2568089b6d914b141ee5e27068ebf"
+        },
+        "meters/1": {
+          "status": "pass",
+          "tokens": 324,
+          "prompt_hash": "1b561fdc63918bfb6e31433b40c2d06db9ce570e8cdd11ff205ab1825135664b"
+        },
+        "scratchpad/0": {
+          "status": "pass",
+          "tokens": 488,
+          "prompt_hash": "407bc94f24539fba085bc06b523857386783aead79b95f35adeeb08ffb7f8063"
+        },
+        "active_shelves/1": {
+          "status": "AssertionError",
+          "tokens": 454,
+          "prompt_hash": "b02e25713bb94031013c96ac6754b4de5aa6d0ad85077252ae70cbc6a859f870"
+        },
+        "moving_load/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "a0e9162b5352a4eb2a851c2d66b543d6a97d20ddb100cd8a1e7f321dfcfa9335"
+        },
+        "loudest/1": {
+          "status": "pass",
+          "tokens": 299,
+          "prompt_hash": "32eabbe26c4260f22b074e4d69cc849e942c8e8e2de4378fbaec5bd0b0d54eaf"
+        },
+        "podium/0": {
+          "status": "pass",
+          "tokens": 295,
+          "prompt_hash": "93a0ca52b30df10ce019c71e9c87d42c784fa56e8f2464eb7e87e652cd237c88"
+        },
+        "parcel_round/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "a2980c0483eb268451c7432090f527bb6b3ab925649cf82f35007a4b1524b2ee"
+        },
+        "loudest/0": {
+          "status": "pass",
+          "tokens": 258,
+          "prompt_hash": "5262e1025ad3cc2d962db64f981ccf82a564c43480035f03efbc5ef62954bd71"
+        },
+        "moving_load/1": {
+          "status": "pass",
+          "tokens": 439,
+          "prompt_hash": "3ee89fc1715fcfa751bcfff202d96d35f0173e0753f6f014cccc7f27373ed0b2"
+        },
+        "stock_levels/0": {
+          "status": "pass",
+          "tokens": 409,
+          "prompt_hash": "08b2bbfc757c2588a2f697cc6081e8b505ab04058dc8a5a63bc4b5e38dc98757"
+        },
+        "fit_cart/1": {
+          "status": "pass",
+          "tokens": 230,
+          "prompt_hash": "63f7b928056b0e75e0341b66351eb2efaceb41cfd30730ffaae5a397571124ab"
+        },
+        "recent_stops/0": {
+          "status": "pass",
+          "tokens": 389,
+          "prompt_hash": "5fd51040a4473e0851387aba220ab317bd67619035762b1b0bd2a55ceea4b339"
+        },
+        "bin_spans/1": {
+          "status": "pass",
+          "tokens": 505,
+          "prompt_hash": "304a5715287ac33308b9f2f19bd2b2049dc0bd85a2e48d930ad8399d561703d9"
+        },
+        "bin_spans/0": {
+          "status": "pass",
+          "tokens": 404,
+          "prompt_hash": "a9cb77a786726b331b7474dbcf100b6bb084ba7ef56862040657f62492c63f4a"
+        },
+        "subtotals/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "e72e5ce3efb61fb70aad65d41880f2fab0f789ccf2c6392ba0df29c35c88bacd"
+        },
+        "stock_levels/1": {
+          "status": "pass",
+          "tokens": 258,
+          "prompt_hash": "ba0806658203851aa92a78169c12095576e7eda58395254ad518bb53243338f7"
+        },
+        "subtotals/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "c60ebe9c6d4f7f9561d830a9ac4ebd3cdd1ec948c535875f7ef5cc1971bca8a8"
+        },
+        "pending_tickets/1": {
+          "status": "pass",
+          "tokens": 271,
+          "prompt_hash": "0d2139652a36deef554dd8d018b60b1c8807c9a630b39186a5ea76180e0ce87f"
+        },
+        "fit_cart/0": {
+          "status": "pass",
+          "tokens": 246,
+          "prompt_hash": "b21e5111d013409872ac66473210501945c3b55dff0cc00388aaa9c756156a91"
+        },
+        "parcel_round/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "339ee49b59e0866a4f82b2f857dbbf04a20d0d7c2d2f123eea484d6f467fbebb"
+        },
+        "draft_total/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "1c008a019b69f37987942c854ffac63520b4a5f358ef5978e23b612c9504460b"
+        },
+        "beacons/0": {
+          "status": "pass",
+          "tokens": 335,
+          "prompt_hash": "f6223d3d8cd6f847fad398f2efc03f718349c19bdf4625d9a15b5f948ee1e115"
+        },
+        "scratchpad/1": {
+          "status": "pass",
+          "tokens": 456,
+          "prompt_hash": "7f82dacf5046a855dda7d80adaca2c77b14ccfd86269f5c96453e07b4b28e188"
+        },
+        "podium/1": {
+          "status": "pass",
+          "tokens": 218,
+          "prompt_hash": "6a51867b9880256993b55dad90a9f12bb4fa556ae57247a418b3b05af90ffb3e"
+        },
+        "draft_total/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "b36811b27670632d3a4c9698a1e5d96abed5f1e9eac8552bcfa7bd5d11190356"
+        }
+      },
+      "1536-37": {
+        "beacons/1": {
+          "status": "pass",
+          "tokens": 179,
+          "prompt_hash": "0d4b39b5dbf5870025f871d662f14cac23a032084b0b9dfe7530dfc4006a410f"
+        },
+        "runs_by_gap/0": {
+          "status": "pass",
+          "tokens": 428,
+          "prompt_hash": "4f54fd3ddba46590016f497e1bcc9f335498f7f5bc1172c8591f37dd8c2b3fb3"
+        },
+        "meters/0": {
+          "status": "pass",
+          "tokens": 513,
+          "prompt_hash": "4942995522f506126a9ade25b01a9c6bd3a7e7ab9f36e880022cfc3881b406a5"
+        },
+        "recent_stops/1": {
+          "status": "pass",
+          "tokens": 352,
+          "prompt_hash": "cf6c01dbdf88697a43b9998c671115c06a0ff3b536fb6e3c2163f8661efe4bba"
+        },
+        "active_shelves/0": {
+          "status": "pass",
+          "tokens": 498,
+          "prompt_hash": "cc32f7ef5ba977fcb2c79135e7aa9165f61ac4bfd9f2ecebfb08bbc9c149c491"
+        },
+        "pending_tickets/0": {
+          "status": "pass",
+          "tokens": 413,
+          "prompt_hash": "35ddbbd48e0745754ad12f09a4ec290e9930a6645cb28eb9450c762c9de4ce56"
+        },
+        "runs_by_gap/1": {
+          "status": "pass",
+          "tokens": 303,
+          "prompt_hash": "5f39e87eac5e4a7f5096852ef20626fdadb2568089b6d914b141ee5e27068ebf"
+        },
+        "meters/1": {
+          "status": "pass",
+          "tokens": 494,
+          "prompt_hash": "1b561fdc63918bfb6e31433b40c2d06db9ce570e8cdd11ff205ab1825135664b"
+        },
+        "scratchpad/0": {
+          "status": "pass",
+          "tokens": 911,
+          "prompt_hash": "407bc94f24539fba085bc06b523857386783aead79b95f35adeeb08ffb7f8063"
+        },
+        "active_shelves/1": {
+          "status": "pass",
+          "tokens": 711,
+          "prompt_hash": "b02e25713bb94031013c96ac6754b4de5aa6d0ad85077252ae70cbc6a859f870"
+        },
+        "moving_load/0": {
+          "status": "pass",
+          "tokens": 477,
+          "prompt_hash": "a0e9162b5352a4eb2a851c2d66b543d6a97d20ddb100cd8a1e7f321dfcfa9335"
+        },
+        "loudest/1": {
+          "status": "pass",
+          "tokens": 337,
+          "prompt_hash": "32eabbe26c4260f22b074e4d69cc849e942c8e8e2de4378fbaec5bd0b0d54eaf"
+        },
+        "podium/0": {
+          "status": "pass",
+          "tokens": 265,
+          "prompt_hash": "93a0ca52b30df10ce019c71e9c87d42c784fa56e8f2464eb7e87e652cd237c88"
+        },
+        "parcel_round/1": {
+          "status": "pass",
+          "tokens": 889,
+          "prompt_hash": "a2980c0483eb268451c7432090f527bb6b3ab925649cf82f35007a4b1524b2ee"
+        },
+        "loudest/0": {
+          "status": "pass",
+          "tokens": 303,
+          "prompt_hash": "5262e1025ad3cc2d962db64f981ccf82a564c43480035f03efbc5ef62954bd71"
+        },
+        "moving_load/1": {
+          "status": "pass",
+          "tokens": 979,
+          "prompt_hash": "3ee89fc1715fcfa751bcfff202d96d35f0173e0753f6f014cccc7f27373ed0b2"
+        },
+        "stock_levels/0": {
+          "status": "pass",
+          "tokens": 299,
+          "prompt_hash": "08b2bbfc757c2588a2f697cc6081e8b505ab04058dc8a5a63bc4b5e38dc98757"
+        },
+        "fit_cart/1": {
+          "status": "pass",
+          "tokens": 342,
+          "prompt_hash": "63f7b928056b0e75e0341b66351eb2efaceb41cfd30730ffaae5a397571124ab"
+        },
+        "recent_stops/0": {
+          "status": "pass",
+          "tokens": 352,
+          "prompt_hash": "5fd51040a4473e0851387aba220ab317bd67619035762b1b0bd2a55ceea4b339"
+        },
+        "bin_spans/1": {
+          "status": "pass",
+          "tokens": 399,
+          "prompt_hash": "304a5715287ac33308b9f2f19bd2b2049dc0bd85a2e48d930ad8399d561703d9"
+        },
+        "bin_spans/0": {
+          "status": "pass",
+          "tokens": 462,
+          "prompt_hash": "a9cb77a786726b331b7474dbcf100b6bb084ba7ef56862040657f62492c63f4a"
+        },
+        "subtotals/1": {
+          "status": "pass",
+          "tokens": 583,
+          "prompt_hash": "e72e5ce3efb61fb70aad65d41880f2fab0f789ccf2c6392ba0df29c35c88bacd"
+        },
+        "stock_levels/1": {
+          "status": "pass",
+          "tokens": 243,
+          "prompt_hash": "ba0806658203851aa92a78169c12095576e7eda58395254ad518bb53243338f7"
+        },
+        "subtotals/0": {
+          "status": "AssertionError",
+          "tokens": 1433,
+          "prompt_hash": "c60ebe9c6d4f7f9561d830a9ac4ebd3cdd1ec948c535875f7ef5cc1971bca8a8"
+        },
+        "pending_tickets/1": {
+          "status": "pass",
+          "tokens": 443,
+          "prompt_hash": "0d2139652a36deef554dd8d018b60b1c8807c9a630b39186a5ea76180e0ce87f"
+        },
+        "fit_cart/0": {
+          "status": "pass",
+          "tokens": 281,
+          "prompt_hash": "b21e5111d013409872ac66473210501945c3b55dff0cc00388aaa9c756156a91"
+        },
+        "parcel_round/0": {
+          "status": "pass",
+          "tokens": 932,
+          "prompt_hash": "339ee49b59e0866a4f82b2f857dbbf04a20d0d7c2d2f123eea484d6f467fbebb"
+        },
+        "draft_total/0": {
+          "status": "pass",
+          "tokens": 734,
+          "prompt_hash": "1c008a019b69f37987942c854ffac63520b4a5f358ef5978e23b612c9504460b"
+        },
+        "beacons/0": {
+          "status": "pass",
+          "tokens": 372,
+          "prompt_hash": "f6223d3d8cd6f847fad398f2efc03f718349c19bdf4625d9a15b5f948ee1e115"
+        },
+        "scratchpad/1": {
+          "status": "pass",
+          "tokens": 1052,
+          "prompt_hash": "7f82dacf5046a855dda7d80adaca2c77b14ccfd86269f5c96453e07b4b28e188"
+        },
+        "podium/1": {
+          "status": "pass",
+          "tokens": 248,
+          "prompt_hash": "6a51867b9880256993b55dad90a9f12bb4fa556ae57247a418b3b05af90ffb3e"
+        },
+        "draft_total/1": {
+          "status": "pass",
+          "tokens": 521,
+          "prompt_hash": "b36811b27670632d3a4c9698a1e5d96abed5f1e9eac8552bcfa7bd5d11190356"
+        }
+      },
+      "1536-43": {
+        "beacons/1": {
+          "status": "pass",
+          "tokens": 218,
+          "prompt_hash": "0d4b39b5dbf5870025f871d662f14cac23a032084b0b9dfe7530dfc4006a410f"
+        },
+        "runs_by_gap/0": {
+          "status": "pass",
+          "tokens": 429,
+          "prompt_hash": "4f54fd3ddba46590016f497e1bcc9f335498f7f5bc1172c8591f37dd8c2b3fb3"
+        },
+        "meters/0": {
+          "status": "pass",
+          "tokens": 466,
+          "prompt_hash": "4942995522f506126a9ade25b01a9c6bd3a7e7ab9f36e880022cfc3881b406a5"
+        },
+        "recent_stops/1": {
+          "status": "pass",
+          "tokens": 336,
+          "prompt_hash": "cf6c01dbdf88697a43b9998c671115c06a0ff3b536fb6e3c2163f8661efe4bba"
+        },
+        "active_shelves/0": {
+          "status": "pass",
+          "tokens": 579,
+          "prompt_hash": "cc32f7ef5ba977fcb2c79135e7aa9165f61ac4bfd9f2ecebfb08bbc9c149c491"
+        },
+        "pending_tickets/0": {
+          "status": "pass",
+          "tokens": 509,
+          "prompt_hash": "35ddbbd48e0745754ad12f09a4ec290e9930a6645cb28eb9450c762c9de4ce56"
+        },
+        "runs_by_gap/1": {
+          "status": "pass",
+          "tokens": 275,
+          "prompt_hash": "5f39e87eac5e4a7f5096852ef20626fdadb2568089b6d914b141ee5e27068ebf"
+        },
+        "meters/1": {
+          "status": "pass",
+          "tokens": 549,
+          "prompt_hash": "1b561fdc63918bfb6e31433b40c2d06db9ce570e8cdd11ff205ab1825135664b"
+        },
+        "scratchpad/0": {
+          "status": "pass",
+          "tokens": 691,
+          "prompt_hash": "407bc94f24539fba085bc06b523857386783aead79b95f35adeeb08ffb7f8063"
+        },
+        "active_shelves/1": {
+          "status": "AssertionError",
+          "tokens": 638,
+          "prompt_hash": "b02e25713bb94031013c96ac6754b4de5aa6d0ad85077252ae70cbc6a859f870"
+        },
+        "moving_load/0": {
+          "status": "pass",
+          "tokens": 419,
+          "prompt_hash": "a0e9162b5352a4eb2a851c2d66b543d6a97d20ddb100cd8a1e7f321dfcfa9335"
+        },
+        "loudest/1": {
+          "status": "pass",
+          "tokens": 285,
+          "prompt_hash": "32eabbe26c4260f22b074e4d69cc849e942c8e8e2de4378fbaec5bd0b0d54eaf"
+        },
+        "podium/0": {
+          "status": "pass",
+          "tokens": 314,
+          "prompt_hash": "93a0ca52b30df10ce019c71e9c87d42c784fa56e8f2464eb7e87e652cd237c88"
+        },
+        "parcel_round/1": {
+          "status": "pass",
+          "tokens": 517,
+          "prompt_hash": "a2980c0483eb268451c7432090f527bb6b3ab925649cf82f35007a4b1524b2ee"
+        },
+        "loudest/0": {
+          "status": "pass",
+          "tokens": 312,
+          "prompt_hash": "5262e1025ad3cc2d962db64f981ccf82a564c43480035f03efbc5ef62954bd71"
+        },
+        "moving_load/1": {
+          "status": "cutoff",
+          "tokens": 1536,
+          "prompt_hash": "3ee89fc1715fcfa751bcfff202d96d35f0173e0753f6f014cccc7f27373ed0b2"
+        },
+        "stock_levels/0": {
+          "status": "pass",
+          "tokens": 356,
+          "prompt_hash": "08b2bbfc757c2588a2f697cc6081e8b505ab04058dc8a5a63bc4b5e38dc98757"
+        },
+        "fit_cart/1": {
+          "status": "pass",
+          "tokens": 253,
+          "prompt_hash": "63f7b928056b0e75e0341b66351eb2efaceb41cfd30730ffaae5a397571124ab"
+        },
+        "recent_stops/0": {
+          "status": "pass",
+          "tokens": 375,
+          "prompt_hash": "5fd51040a4473e0851387aba220ab317bd67619035762b1b0bd2a55ceea4b339"
+        },
+        "bin_spans/1": {
+          "status": "pass",
+          "tokens": 688,
+          "prompt_hash": "304a5715287ac33308b9f2f19bd2b2049dc0bd85a2e48d930ad8399d561703d9"
+        },
+        "bin_spans/0": {
+          "status": "pass",
+          "tokens": 409,
+          "prompt_hash": "a9cb77a786726b331b7474dbcf100b6bb084ba7ef56862040657f62492c63f4a"
+        },
+        "subtotals/1": {
+          "status": "pass",
+          "tokens": 491,
+          "prompt_hash": "e72e5ce3efb61fb70aad65d41880f2fab0f789ccf2c6392ba0df29c35c88bacd"
+        },
+        "stock_levels/1": {
+          "status": "pass",
+          "tokens": 265,
+          "prompt_hash": "ba0806658203851aa92a78169c12095576e7eda58395254ad518bb53243338f7"
+        },
+        "subtotals/0": {
+          "status": "cutoff",
+          "tokens": 1536,
+          "prompt_hash": "c60ebe9c6d4f7f9561d830a9ac4ebd3cdd1ec948c535875f7ef5cc1971bca8a8"
+        },
+        "pending_tickets/1": {
+          "status": "pass",
+          "tokens": 387,
+          "prompt_hash": "0d2139652a36deef554dd8d018b60b1c8807c9a630b39186a5ea76180e0ce87f"
+        },
+        "fit_cart/0": {
+          "status": "pass",
+          "tokens": 268,
+          "prompt_hash": "b21e5111d013409872ac66473210501945c3b55dff0cc00388aaa9c756156a91"
+        },
+        "parcel_round/0": {
+          "status": "pass",
+          "tokens": 647,
+          "prompt_hash": "339ee49b59e0866a4f82b2f857dbbf04a20d0d7c2d2f123eea484d6f467fbebb"
+        },
+        "draft_total/0": {
+          "status": "pass",
+          "tokens": 1098,
+          "prompt_hash": "1c008a019b69f37987942c854ffac63520b4a5f358ef5978e23b612c9504460b"
+        },
+        "beacons/0": {
+          "status": "pass",
+          "tokens": 373,
+          "prompt_hash": "f6223d3d8cd6f847fad398f2efc03f718349c19bdf4625d9a15b5f948ee1e115"
+        },
+        "scratchpad/1": {
+          "status": "pass",
+          "tokens": 736,
+          "prompt_hash": "7f82dacf5046a855dda7d80adaca2c77b14ccfd86269f5c96453e07b4b28e188"
+        },
+        "podium/1": {
+          "status": "pass",
+          "tokens": 225,
+          "prompt_hash": "6a51867b9880256993b55dad90a9f12bb4fa556ae57247a418b3b05af90ffb3e"
+        },
+        "draft_total/1": {
+          "status": "pass",
+          "tokens": 547,
+          "prompt_hash": "b36811b27670632d3a4c9698a1e5d96abed5f1e9eac8552bcfa7bd5d11190356"
+        }
+      },
+      "1536-71": {
+        "beacons/1": {
+          "status": "pass",
+          "tokens": 237,
+          "prompt_hash": "0d4b39b5dbf5870025f871d662f14cac23a032084b0b9dfe7530dfc4006a410f"
+        },
+        "runs_by_gap/0": {
+          "status": "pass",
+          "tokens": 357,
+          "prompt_hash": "4f54fd3ddba46590016f497e1bcc9f335498f7f5bc1172c8591f37dd8c2b3fb3"
+        },
+        "meters/0": {
+          "status": "pass",
+          "tokens": 538,
+          "prompt_hash": "4942995522f506126a9ade25b01a9c6bd3a7e7ab9f36e880022cfc3881b406a5"
+        },
+        "recent_stops/1": {
+          "status": "pass",
+          "tokens": 348,
+          "prompt_hash": "cf6c01dbdf88697a43b9998c671115c06a0ff3b536fb6e3c2163f8661efe4bba"
+        },
+        "active_shelves/0": {
+          "status": "pass",
+          "tokens": 558,
+          "prompt_hash": "cc32f7ef5ba977fcb2c79135e7aa9165f61ac4bfd9f2ecebfb08bbc9c149c491"
+        },
+        "pending_tickets/0": {
+          "status": "pass",
+          "tokens": 485,
+          "prompt_hash": "35ddbbd48e0745754ad12f09a4ec290e9930a6645cb28eb9450c762c9de4ce56"
+        },
+        "runs_by_gap/1": {
+          "status": "pass",
+          "tokens": 303,
+          "prompt_hash": "5f39e87eac5e4a7f5096852ef20626fdadb2568089b6d914b141ee5e27068ebf"
+        },
+        "meters/1": {
+          "status": "pass",
+          "tokens": 289,
+          "prompt_hash": "1b561fdc63918bfb6e31433b40c2d06db9ce570e8cdd11ff205ab1825135664b"
+        },
+        "scratchpad/0": {
+          "status": "pass",
+          "tokens": 432,
+          "prompt_hash": "407bc94f24539fba085bc06b523857386783aead79b95f35adeeb08ffb7f8063"
+        },
+        "active_shelves/1": {
+          "status": "AssertionError",
+          "tokens": 463,
+          "prompt_hash": "b02e25713bb94031013c96ac6754b4de5aa6d0ad85077252ae70cbc6a859f870"
+        },
+        "moving_load/0": {
+          "status": "pass",
+          "tokens": 722,
+          "prompt_hash": "a0e9162b5352a4eb2a851c2d66b543d6a97d20ddb100cd8a1e7f321dfcfa9335"
+        },
+        "loudest/1": {
+          "status": "pass",
+          "tokens": 299,
+          "prompt_hash": "32eabbe26c4260f22b074e4d69cc849e942c8e8e2de4378fbaec5bd0b0d54eaf"
+        },
+        "podium/0": {
+          "status": "pass",
+          "tokens": 295,
+          "prompt_hash": "93a0ca52b30df10ce019c71e9c87d42c784fa56e8f2464eb7e87e652cd237c88"
+        },
+        "parcel_round/1": {
+          "status": "pass",
+          "tokens": 1217,
+          "prompt_hash": "a2980c0483eb268451c7432090f527bb6b3ab925649cf82f35007a4b1524b2ee"
+        },
+        "loudest/0": {
+          "status": "pass",
+          "tokens": 258,
+          "prompt_hash": "5262e1025ad3cc2d962db64f981ccf82a564c43480035f03efbc5ef62954bd71"
+        },
+        "moving_load/1": {
+          "status": "pass",
+          "tokens": 439,
+          "prompt_hash": "3ee89fc1715fcfa751bcfff202d96d35f0173e0753f6f014cccc7f27373ed0b2"
+        },
+        "stock_levels/0": {
+          "status": "pass",
+          "tokens": 409,
+          "prompt_hash": "08b2bbfc757c2588a2f697cc6081e8b505ab04058dc8a5a63bc4b5e38dc98757"
+        },
+        "fit_cart/1": {
+          "status": "pass",
+          "tokens": 230,
+          "prompt_hash": "63f7b928056b0e75e0341b66351eb2efaceb41cfd30730ffaae5a397571124ab"
+        },
+        "recent_stops/0": {
+          "status": "pass",
+          "tokens": 389,
+          "prompt_hash": "5fd51040a4473e0851387aba220ab317bd67619035762b1b0bd2a55ceea4b339"
+        },
+        "bin_spans/1": {
+          "status": "pass",
+          "tokens": 533,
+          "prompt_hash": "304a5715287ac33308b9f2f19bd2b2049dc0bd85a2e48d930ad8399d561703d9"
+        },
+        "bin_spans/0": {
+          "status": "pass",
+          "tokens": 404,
+          "prompt_hash": "a9cb77a786726b331b7474dbcf100b6bb084ba7ef56862040657f62492c63f4a"
+        },
+        "subtotals/1": {
+          "status": "pass",
+          "tokens": 557,
+          "prompt_hash": "e72e5ce3efb61fb70aad65d41880f2fab0f789ccf2c6392ba0df29c35c88bacd"
+        },
+        "stock_levels/1": {
+          "status": "pass",
+          "tokens": 258,
+          "prompt_hash": "ba0806658203851aa92a78169c12095576e7eda58395254ad518bb53243338f7"
+        },
+        "subtotals/0": {
+          "status": "AssertionError",
+          "tokens": 986,
+          "prompt_hash": "c60ebe9c6d4f7f9561d830a9ac4ebd3cdd1ec948c535875f7ef5cc1971bca8a8"
+        },
+        "pending_tickets/1": {
+          "status": "pass",
+          "tokens": 271,
+          "prompt_hash": "0d2139652a36deef554dd8d018b60b1c8807c9a630b39186a5ea76180e0ce87f"
+        },
+        "fit_cart/0": {
+          "status": "pass",
+          "tokens": 246,
+          "prompt_hash": "b21e5111d013409872ac66473210501945c3b55dff0cc00388aaa9c756156a91"
+        },
+        "parcel_round/0": {
+          "status": "pass",
+          "tokens": 1017,
+          "prompt_hash": "339ee49b59e0866a4f82b2f857dbbf04a20d0d7c2d2f123eea484d6f467fbebb"
+        },
+        "draft_total/0": {
+          "status": "cutoff",
+          "tokens": 1536,
+          "prompt_hash": "1c008a019b69f37987942c854ffac63520b4a5f358ef5978e23b612c9504460b"
+        },
+        "beacons/0": {
+          "status": "pass",
+          "tokens": 335,
+          "prompt_hash": "f6223d3d8cd6f847fad398f2efc03f718349c19bdf4625d9a15b5f948ee1e115"
+        },
+        "scratchpad/1": {
+          "status": "pass",
+          "tokens": 456,
+          "prompt_hash": "7f82dacf5046a855dda7d80adaca2c77b14ccfd86269f5c96453e07b4b28e188"
+        },
+        "podium/1": {
+          "status": "pass",
+          "tokens": 218,
+          "prompt_hash": "6a51867b9880256993b55dad90a9f12bb4fa556ae57247a418b3b05af90ffb3e"
+        },
+        "draft_total/1": {
+          "status": "pass",
+          "tokens": 555,
+          "prompt_hash": "b36811b27670632d3a4c9698a1e5d96abed5f1e9eac8552bcfa7bd5d11190356"
+        }
+      }
+    },
+    "pace-01": {
+      "512-37": {
+        "beacons/1": {
+          "status": "pass",
+          "tokens": 199,
+          "prompt_hash": "0d4b39b5dbf5870025f871d662f14cac23a032084b0b9dfe7530dfc4006a410f"
+        },
+        "runs_by_gap/0": {
+          "status": "pass",
+          "tokens": 266,
+          "prompt_hash": "4f54fd3ddba46590016f497e1bcc9f335498f7f5bc1172c8591f37dd8c2b3fb3"
+        },
+        "meters/0": {
+          "status": "pass",
+          "tokens": 297,
+          "prompt_hash": "4942995522f506126a9ade25b01a9c6bd3a7e7ab9f36e880022cfc3881b406a5"
+        },
+        "recent_stops/1": {
+          "status": "pass",
+          "tokens": 304,
+          "prompt_hash": "cf6c01dbdf88697a43b9998c671115c06a0ff3b536fb6e3c2163f8661efe4bba"
+        },
+        "active_shelves/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "cc32f7ef5ba977fcb2c79135e7aa9165f61ac4bfd9f2ecebfb08bbc9c149c491"
+        },
+        "pending_tickets/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "35ddbbd48e0745754ad12f09a4ec290e9930a6645cb28eb9450c762c9de4ce56"
+        },
+        "runs_by_gap/1": {
+          "status": "pass",
+          "tokens": 308,
+          "prompt_hash": "5f39e87eac5e4a7f5096852ef20626fdadb2568089b6d914b141ee5e27068ebf"
+        },
+        "meters/1": {
+          "status": "pass",
+          "tokens": 304,
+          "prompt_hash": "1b561fdc63918bfb6e31433b40c2d06db9ce570e8cdd11ff205ab1825135664b"
+        },
+        "scratchpad/0": {
+          "status": "pass",
+          "tokens": 379,
+          "prompt_hash": "407bc94f24539fba085bc06b523857386783aead79b95f35adeeb08ffb7f8063"
+        },
+        "active_shelves/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "b02e25713bb94031013c96ac6754b4de5aa6d0ad85077252ae70cbc6a859f870"
+        },
+        "moving_load/0": {
+          "status": "pass",
+          "tokens": 297,
+          "prompt_hash": "a0e9162b5352a4eb2a851c2d66b543d6a97d20ddb100cd8a1e7f321dfcfa9335"
+        },
+        "loudest/1": {
+          "status": "pass",
+          "tokens": 291,
+          "prompt_hash": "32eabbe26c4260f22b074e4d69cc849e942c8e8e2de4378fbaec5bd0b0d54eaf"
+        },
+        "podium/0": {
+          "status": "pass",
+          "tokens": 279,
+          "prompt_hash": "93a0ca52b30df10ce019c71e9c87d42c784fa56e8f2464eb7e87e652cd237c88"
+        },
+        "parcel_round/1": {
+          "status": "pass",
+          "tokens": 397,
+          "prompt_hash": "a2980c0483eb268451c7432090f527bb6b3ab925649cf82f35007a4b1524b2ee"
+        },
+        "loudest/0": {
+          "status": "pass",
+          "tokens": 316,
+          "prompt_hash": "5262e1025ad3cc2d962db64f981ccf82a564c43480035f03efbc5ef62954bd71"
+        },
+        "moving_load/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "3ee89fc1715fcfa751bcfff202d96d35f0173e0753f6f014cccc7f27373ed0b2"
+        },
+        "stock_levels/0": {
+          "status": "pass",
+          "tokens": 269,
+          "prompt_hash": "08b2bbfc757c2588a2f697cc6081e8b505ab04058dc8a5a63bc4b5e38dc98757"
+        },
+        "fit_cart/1": {
+          "status": "pass",
+          "tokens": 246,
+          "prompt_hash": "63f7b928056b0e75e0341b66351eb2efaceb41cfd30730ffaae5a397571124ab"
+        },
+        "recent_stops/0": {
+          "status": "pass",
+          "tokens": 374,
+          "prompt_hash": "5fd51040a4473e0851387aba220ab317bd67619035762b1b0bd2a55ceea4b339"
+        },
+        "bin_spans/1": {
+          "status": "pass",
+          "tokens": 462,
+          "prompt_hash": "304a5715287ac33308b9f2f19bd2b2049dc0bd85a2e48d930ad8399d561703d9"
+        },
+        "bin_spans/0": {
+          "status": "pass",
+          "tokens": 391,
+          "prompt_hash": "a9cb77a786726b331b7474dbcf100b6bb084ba7ef56862040657f62492c63f4a"
+        },
+        "subtotals/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "e72e5ce3efb61fb70aad65d41880f2fab0f789ccf2c6392ba0df29c35c88bacd"
+        },
+        "stock_levels/1": {
+          "status": "pass",
+          "tokens": 178,
+          "prompt_hash": "ba0806658203851aa92a78169c12095576e7eda58395254ad518bb53243338f7"
+        },
+        "subtotals/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "c60ebe9c6d4f7f9561d830a9ac4ebd3cdd1ec948c535875f7ef5cc1971bca8a8"
+        },
+        "pending_tickets/1": {
+          "status": "pass",
+          "tokens": 279,
+          "prompt_hash": "0d2139652a36deef554dd8d018b60b1c8807c9a630b39186a5ea76180e0ce87f"
+        },
+        "fit_cart/0": {
+          "status": "pass",
+          "tokens": 251,
+          "prompt_hash": "b21e5111d013409872ac66473210501945c3b55dff0cc00388aaa9c756156a91"
+        },
+        "parcel_round/0": {
+          "status": "pass",
+          "tokens": 508,
+          "prompt_hash": "339ee49b59e0866a4f82b2f857dbbf04a20d0d7c2d2f123eea484d6f467fbebb"
+        },
+        "draft_total/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "1c008a019b69f37987942c854ffac63520b4a5f358ef5978e23b612c9504460b"
+        },
+        "beacons/0": {
+          "status": "pass",
+          "tokens": 327,
+          "prompt_hash": "f6223d3d8cd6f847fad398f2efc03f718349c19bdf4625d9a15b5f948ee1e115"
+        },
+        "scratchpad/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "7f82dacf5046a855dda7d80adaca2c77b14ccfd86269f5c96453e07b4b28e188"
+        },
+        "podium/1": {
+          "status": "pass",
+          "tokens": 205,
+          "prompt_hash": "6a51867b9880256993b55dad90a9f12bb4fa556ae57247a418b3b05af90ffb3e"
+        },
+        "draft_total/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "b36811b27670632d3a4c9698a1e5d96abed5f1e9eac8552bcfa7bd5d11190356"
+        }
+      },
+      "512-43": {
+        "beacons/1": {
+          "status": "pass",
+          "tokens": 165,
+          "prompt_hash": "0d4b39b5dbf5870025f871d662f14cac23a032084b0b9dfe7530dfc4006a410f"
+        },
+        "runs_by_gap/0": {
+          "status": "pass",
+          "tokens": 314,
+          "prompt_hash": "4f54fd3ddba46590016f497e1bcc9f335498f7f5bc1172c8591f37dd8c2b3fb3"
+        },
+        "meters/0": {
+          "status": "pass",
+          "tokens": 292,
+          "prompt_hash": "4942995522f506126a9ade25b01a9c6bd3a7e7ab9f36e880022cfc3881b406a5"
+        },
+        "recent_stops/1": {
+          "status": "pass",
+          "tokens": 267,
+          "prompt_hash": "cf6c01dbdf88697a43b9998c671115c06a0ff3b536fb6e3c2163f8661efe4bba"
+        },
+        "active_shelves/0": {
+          "status": "pass",
+          "tokens": 367,
+          "prompt_hash": "cc32f7ef5ba977fcb2c79135e7aa9165f61ac4bfd9f2ecebfb08bbc9c149c491"
+        },
+        "pending_tickets/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "35ddbbd48e0745754ad12f09a4ec290e9930a6645cb28eb9450c762c9de4ce56"
+        },
+        "runs_by_gap/1": {
+          "status": "pass",
+          "tokens": 292,
+          "prompt_hash": "5f39e87eac5e4a7f5096852ef20626fdadb2568089b6d914b141ee5e27068ebf"
+        },
+        "meters/1": {
+          "status": "pass",
+          "tokens": 225,
+          "prompt_hash": "1b561fdc63918bfb6e31433b40c2d06db9ce570e8cdd11ff205ab1825135664b"
+        },
+        "scratchpad/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "407bc94f24539fba085bc06b523857386783aead79b95f35adeeb08ffb7f8063"
+        },
+        "active_shelves/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "b02e25713bb94031013c96ac6754b4de5aa6d0ad85077252ae70cbc6a859f870"
+        },
+        "moving_load/0": {
+          "status": "pass",
+          "tokens": 269,
+          "prompt_hash": "a0e9162b5352a4eb2a851c2d66b543d6a97d20ddb100cd8a1e7f321dfcfa9335"
+        },
+        "loudest/1": {
+          "status": "pass",
+          "tokens": 234,
+          "prompt_hash": "32eabbe26c4260f22b074e4d69cc849e942c8e8e2de4378fbaec5bd0b0d54eaf"
+        },
+        "podium/0": {
+          "status": "pass",
+          "tokens": 307,
+          "prompt_hash": "93a0ca52b30df10ce019c71e9c87d42c784fa56e8f2464eb7e87e652cd237c88"
+        },
+        "parcel_round/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "a2980c0483eb268451c7432090f527bb6b3ab925649cf82f35007a4b1524b2ee"
+        },
+        "loudest/0": {
+          "status": "pass",
+          "tokens": 253,
+          "prompt_hash": "5262e1025ad3cc2d962db64f981ccf82a564c43480035f03efbc5ef62954bd71"
+        },
+        "moving_load/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "3ee89fc1715fcfa751bcfff202d96d35f0173e0753f6f014cccc7f27373ed0b2"
+        },
+        "stock_levels/0": {
+          "status": "pass",
+          "tokens": 294,
+          "prompt_hash": "08b2bbfc757c2588a2f697cc6081e8b505ab04058dc8a5a63bc4b5e38dc98757"
+        },
+        "fit_cart/1": {
+          "status": "pass",
+          "tokens": 234,
+          "prompt_hash": "63f7b928056b0e75e0341b66351eb2efaceb41cfd30730ffaae5a397571124ab"
+        },
+        "recent_stops/0": {
+          "status": "pass",
+          "tokens": 309,
+          "prompt_hash": "5fd51040a4473e0851387aba220ab317bd67619035762b1b0bd2a55ceea4b339"
+        },
+        "bin_spans/1": {
+          "status": "pass",
+          "tokens": 427,
+          "prompt_hash": "304a5715287ac33308b9f2f19bd2b2049dc0bd85a2e48d930ad8399d561703d9"
+        },
+        "bin_spans/0": {
+          "status": "pass",
+          "tokens": 436,
+          "prompt_hash": "a9cb77a786726b331b7474dbcf100b6bb084ba7ef56862040657f62492c63f4a"
+        },
+        "subtotals/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "e72e5ce3efb61fb70aad65d41880f2fab0f789ccf2c6392ba0df29c35c88bacd"
+        },
+        "stock_levels/1": {
+          "status": "pass",
+          "tokens": 224,
+          "prompt_hash": "ba0806658203851aa92a78169c12095576e7eda58395254ad518bb53243338f7"
+        },
+        "subtotals/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "c60ebe9c6d4f7f9561d830a9ac4ebd3cdd1ec948c535875f7ef5cc1971bca8a8"
+        },
+        "pending_tickets/1": {
+          "status": "pass",
+          "tokens": 312,
+          "prompt_hash": "0d2139652a36deef554dd8d018b60b1c8807c9a630b39186a5ea76180e0ce87f"
+        },
+        "fit_cart/0": {
+          "status": "pass",
+          "tokens": 246,
+          "prompt_hash": "b21e5111d013409872ac66473210501945c3b55dff0cc00388aaa9c756156a91"
+        },
+        "parcel_round/0": {
+          "status": "pass",
+          "tokens": 408,
+          "prompt_hash": "339ee49b59e0866a4f82b2f857dbbf04a20d0d7c2d2f123eea484d6f467fbebb"
+        },
+        "draft_total/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "1c008a019b69f37987942c854ffac63520b4a5f358ef5978e23b612c9504460b"
+        },
+        "beacons/0": {
+          "status": "pass",
+          "tokens": 353,
+          "prompt_hash": "f6223d3d8cd6f847fad398f2efc03f718349c19bdf4625d9a15b5f948ee1e115"
+        },
+        "scratchpad/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "7f82dacf5046a855dda7d80adaca2c77b14ccfd86269f5c96453e07b4b28e188"
+        },
+        "podium/1": {
+          "status": "pass",
+          "tokens": 189,
+          "prompt_hash": "6a51867b9880256993b55dad90a9f12bb4fa556ae57247a418b3b05af90ffb3e"
+        },
+        "draft_total/1": {
+          "status": "pass",
+          "tokens": 493,
+          "prompt_hash": "b36811b27670632d3a4c9698a1e5d96abed5f1e9eac8552bcfa7bd5d11190356"
+        }
+      },
+      "512-71": {
+        "beacons/1": {
+          "status": "pass",
+          "tokens": 181,
+          "prompt_hash": "0d4b39b5dbf5870025f871d662f14cac23a032084b0b9dfe7530dfc4006a410f"
+        },
+        "runs_by_gap/0": {
+          "status": "pass",
+          "tokens": 301,
+          "prompt_hash": "4f54fd3ddba46590016f497e1bcc9f335498f7f5bc1172c8591f37dd8c2b3fb3"
+        },
+        "meters/0": {
+          "status": "pass",
+          "tokens": 309,
+          "prompt_hash": "4942995522f506126a9ade25b01a9c6bd3a7e7ab9f36e880022cfc3881b406a5"
+        },
+        "recent_stops/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "cf6c01dbdf88697a43b9998c671115c06a0ff3b536fb6e3c2163f8661efe4bba"
+        },
+        "active_shelves/0": {
+          "status": "pass",
+          "tokens": 415,
+          "prompt_hash": "cc32f7ef5ba977fcb2c79135e7aa9165f61ac4bfd9f2ecebfb08bbc9c149c491"
+        },
+        "pending_tickets/0": {
+          "status": "pass",
+          "tokens": 465,
+          "prompt_hash": "35ddbbd48e0745754ad12f09a4ec290e9930a6645cb28eb9450c762c9de4ce56"
+        },
+        "runs_by_gap/1": {
+          "status": "pass",
+          "tokens": 329,
+          "prompt_hash": "5f39e87eac5e4a7f5096852ef20626fdadb2568089b6d914b141ee5e27068ebf"
+        },
+        "meters/1": {
+          "status": "pass",
+          "tokens": 223,
+          "prompt_hash": "1b561fdc63918bfb6e31433b40c2d06db9ce570e8cdd11ff205ab1825135664b"
+        },
+        "scratchpad/0": {
+          "status": "pass",
+          "tokens": 511,
+          "prompt_hash": "407bc94f24539fba085bc06b523857386783aead79b95f35adeeb08ffb7f8063"
+        },
+        "active_shelves/1": {
+          "status": "pass",
+          "tokens": 478,
+          "prompt_hash": "b02e25713bb94031013c96ac6754b4de5aa6d0ad85077252ae70cbc6a859f870"
+        },
+        "moving_load/0": {
+          "status": "pass",
+          "tokens": 221,
+          "prompt_hash": "a0e9162b5352a4eb2a851c2d66b543d6a97d20ddb100cd8a1e7f321dfcfa9335"
+        },
+        "loudest/1": {
+          "status": "pass",
+          "tokens": 277,
+          "prompt_hash": "32eabbe26c4260f22b074e4d69cc849e942c8e8e2de4378fbaec5bd0b0d54eaf"
+        },
+        "podium/0": {
+          "status": "pass",
+          "tokens": 254,
+          "prompt_hash": "93a0ca52b30df10ce019c71e9c87d42c784fa56e8f2464eb7e87e652cd237c88"
+        },
+        "parcel_round/1": {
+          "status": "pass",
+          "tokens": 488,
+          "prompt_hash": "a2980c0483eb268451c7432090f527bb6b3ab925649cf82f35007a4b1524b2ee"
+        },
+        "loudest/0": {
+          "status": "pass",
+          "tokens": 238,
+          "prompt_hash": "5262e1025ad3cc2d962db64f981ccf82a564c43480035f03efbc5ef62954bd71"
+        },
+        "moving_load/1": {
+          "status": "pass",
+          "tokens": 465,
+          "prompt_hash": "3ee89fc1715fcfa751bcfff202d96d35f0173e0753f6f014cccc7f27373ed0b2"
+        },
+        "stock_levels/0": {
+          "status": "pass",
+          "tokens": 272,
+          "prompt_hash": "08b2bbfc757c2588a2f697cc6081e8b505ab04058dc8a5a63bc4b5e38dc98757"
+        },
+        "fit_cart/1": {
+          "status": "pass",
+          "tokens": 241,
+          "prompt_hash": "63f7b928056b0e75e0341b66351eb2efaceb41cfd30730ffaae5a397571124ab"
+        },
+        "recent_stops/0": {
+          "status": "pass",
+          "tokens": 381,
+          "prompt_hash": "5fd51040a4473e0851387aba220ab317bd67619035762b1b0bd2a55ceea4b339"
+        },
+        "bin_spans/1": {
+          "status": "pass",
+          "tokens": 320,
+          "prompt_hash": "304a5715287ac33308b9f2f19bd2b2049dc0bd85a2e48d930ad8399d561703d9"
+        },
+        "bin_spans/0": {
+          "status": "pass",
+          "tokens": 364,
+          "prompt_hash": "a9cb77a786726b331b7474dbcf100b6bb084ba7ef56862040657f62492c63f4a"
+        },
+        "subtotals/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "e72e5ce3efb61fb70aad65d41880f2fab0f789ccf2c6392ba0df29c35c88bacd"
+        },
+        "stock_levels/1": {
+          "status": "pass",
+          "tokens": 230,
+          "prompt_hash": "ba0806658203851aa92a78169c12095576e7eda58395254ad518bb53243338f7"
+        },
+        "subtotals/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "c60ebe9c6d4f7f9561d830a9ac4ebd3cdd1ec948c535875f7ef5cc1971bca8a8"
+        },
+        "pending_tickets/1": {
+          "status": "pass",
+          "tokens": 366,
+          "prompt_hash": "0d2139652a36deef554dd8d018b60b1c8807c9a630b39186a5ea76180e0ce87f"
+        },
+        "fit_cart/0": {
+          "status": "pass",
+          "tokens": 250,
+          "prompt_hash": "b21e5111d013409872ac66473210501945c3b55dff0cc00388aaa9c756156a91"
+        },
+        "parcel_round/0": {
+          "status": "pass",
+          "tokens": 483,
+          "prompt_hash": "339ee49b59e0866a4f82b2f857dbbf04a20d0d7c2d2f123eea484d6f467fbebb"
+        },
+        "draft_total/0": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "1c008a019b69f37987942c854ffac63520b4a5f358ef5978e23b612c9504460b"
+        },
+        "beacons/0": {
+          "status": "pass",
+          "tokens": 361,
+          "prompt_hash": "f6223d3d8cd6f847fad398f2efc03f718349c19bdf4625d9a15b5f948ee1e115"
+        },
+        "scratchpad/1": {
+          "status": "cutoff",
+          "tokens": 512,
+          "prompt_hash": "7f82dacf5046a855dda7d80adaca2c77b14ccfd86269f5c96453e07b4b28e188"
+        },
+        "podium/1": {
+          "status": "pass",
+          "tokens": 214,
+          "prompt_hash": "6a51867b9880256993b55dad90a9f12bb4fa556ae57247a418b3b05af90ffb3e"
+        },
+        "draft_total/1": {
+          "status": "pass",
+          "tokens": 481,
+          "prompt_hash": "b36811b27670632d3a4c9698a1e5d96abed5f1e9eac8552bcfa7bd5d11190356"
+        }
+      },
+      "1536-37": {
+        "beacons/1": {
+          "status": "pass",
+          "tokens": 226,
+          "prompt_hash": "0d4b39b5dbf5870025f871d662f14cac23a032084b0b9dfe7530dfc4006a410f"
+        },
+        "runs_by_gap/0": {
+          "status": "pass",
+          "tokens": 266,
+          "prompt_hash": "4f54fd3ddba46590016f497e1bcc9f335498f7f5bc1172c8591f37dd8c2b3fb3"
+        },
+        "meters/0": {
+          "status": "pass",
+          "tokens": 251,
+          "prompt_hash": "4942995522f506126a9ade25b01a9c6bd3a7e7ab9f36e880022cfc3881b406a5"
+        },
+        "recent_stops/1": {
+          "status": "pass",
+          "tokens": 263,
+          "prompt_hash": "cf6c01dbdf88697a43b9998c671115c06a0ff3b536fb6e3c2163f8661efe4bba"
+        },
+        "active_shelves/0": {
+          "status": "pass",
+          "tokens": 450,
+          "prompt_hash": "cc32f7ef5ba977fcb2c79135e7aa9165f61ac4bfd9f2ecebfb08bbc9c149c491"
+        },
+        "pending_tickets/0": {
+          "status": "pass",
+          "tokens": 554,
+          "prompt_hash": "35ddbbd48e0745754ad12f09a4ec290e9930a6645cb28eb9450c762c9de4ce56"
+        },
+        "runs_by_gap/1": {
+          "status": "pass",
+          "tokens": 360,
+          "prompt_hash": "5f39e87eac5e4a7f5096852ef20626fdadb2568089b6d914b141ee5e27068ebf"
+        },
+        "meters/1": {
+          "status": "pass",
+          "tokens": 310,
+          "prompt_hash": "1b561fdc63918bfb6e31433b40c2d06db9ce570e8cdd11ff205ab1825135664b"
+        },
+        "scratchpad/0": {
+          "status": "pass",
+          "tokens": 552,
+          "prompt_hash": "407bc94f24539fba085bc06b523857386783aead79b95f35adeeb08ffb7f8063"
+        },
+        "active_shelves/1": {
+          "status": "pass",
+          "tokens": 525,
+          "prompt_hash": "b02e25713bb94031013c96ac6754b4de5aa6d0ad85077252ae70cbc6a859f870"
+        },
+        "moving_load/0": {
+          "status": "pass",
+          "tokens": 270,
+          "prompt_hash": "a0e9162b5352a4eb2a851c2d66b543d6a97d20ddb100cd8a1e7f321dfcfa9335"
+        },
+        "loudest/1": {
+          "status": "pass",
+          "tokens": 288,
+          "prompt_hash": "32eabbe26c4260f22b074e4d69cc849e942c8e8e2de4378fbaec5bd0b0d54eaf"
+        },
+        "podium/0": {
+          "status": "pass",
+          "tokens": 237,
+          "prompt_hash": "93a0ca52b30df10ce019c71e9c87d42c784fa56e8f2464eb7e87e652cd237c88"
+        },
+        "parcel_round/1": {
+          "status": "pass",
+          "tokens": 514,
+          "prompt_hash": "a2980c0483eb268451c7432090f527bb6b3ab925649cf82f35007a4b1524b2ee"
+        },
+        "loudest/0": {
+          "status": "pass",
+          "tokens": 221,
+          "prompt_hash": "5262e1025ad3cc2d962db64f981ccf82a564c43480035f03efbc5ef62954bd71"
+        },
+        "moving_load/1": {
+          "status": "pass",
+          "tokens": 446,
+          "prompt_hash": "3ee89fc1715fcfa751bcfff202d96d35f0173e0753f6f014cccc7f27373ed0b2"
+        },
+        "stock_levels/0": {
+          "status": "pass",
+          "tokens": 308,
+          "prompt_hash": "08b2bbfc757c2588a2f697cc6081e8b505ab04058dc8a5a63bc4b5e38dc98757"
+        },
+        "fit_cart/1": {
+          "status": "pass",
+          "tokens": 238,
+          "prompt_hash": "63f7b928056b0e75e0341b66351eb2efaceb41cfd30730ffaae5a397571124ab"
+        },
+        "recent_stops/0": {
+          "status": "pass",
+          "tokens": 259,
+          "prompt_hash": "5fd51040a4473e0851387aba220ab317bd67619035762b1b0bd2a55ceea4b339"
+        },
+        "bin_spans/1": {
+          "status": "pass",
+          "tokens": 385,
+          "prompt_hash": "304a5715287ac33308b9f2f19bd2b2049dc0bd85a2e48d930ad8399d561703d9"
+        },
+        "bin_spans/0": {
+          "status": "pass",
+          "tokens": 434,
+          "prompt_hash": "a9cb77a786726b331b7474dbcf100b6bb084ba7ef56862040657f62492c63f4a"
+        },
+        "subtotals/1": {
+          "status": "pass",
+          "tokens": 538,
+          "prompt_hash": "e72e5ce3efb61fb70aad65d41880f2fab0f789ccf2c6392ba0df29c35c88bacd"
+        },
+        "stock_levels/1": {
+          "status": "pass",
+          "tokens": 226,
+          "prompt_hash": "ba0806658203851aa92a78169c12095576e7eda58395254ad518bb53243338f7"
+        },
+        "subtotals/0": {
+          "status": "AssertionError",
+          "tokens": 1122,
+          "prompt_hash": "c60ebe9c6d4f7f9561d830a9ac4ebd3cdd1ec948c535875f7ef5cc1971bca8a8"
+        },
+        "pending_tickets/1": {
+          "status": "pass",
+          "tokens": 312,
+          "prompt_hash": "0d2139652a36deef554dd8d018b60b1c8807c9a630b39186a5ea76180e0ce87f"
+        },
+        "fit_cart/0": {
+          "status": "pass",
+          "tokens": 246,
+          "prompt_hash": "b21e5111d013409872ac66473210501945c3b55dff0cc00388aaa9c756156a91"
+        },
+        "parcel_round/0": {
+          "status": "pass",
+          "tokens": 429,
+          "prompt_hash": "339ee49b59e0866a4f82b2f857dbbf04a20d0d7c2d2f123eea484d6f467fbebb"
+        },
+        "draft_total/0": {
+          "status": "pass",
+          "tokens": 605,
+          "prompt_hash": "1c008a019b69f37987942c854ffac63520b4a5f358ef5978e23b612c9504460b"
+        },
+        "beacons/0": {
+          "status": "pass",
+          "tokens": 324,
+          "prompt_hash": "f6223d3d8cd6f847fad398f2efc03f718349c19bdf4625d9a15b5f948ee1e115"
+        },
+        "scratchpad/1": {
+          "status": "pass",
+          "tokens": 704,
+          "prompt_hash": "7f82dacf5046a855dda7d80adaca2c77b14ccfd86269f5c96453e07b4b28e188"
+        },
+        "podium/1": {
+          "status": "pass",
+          "tokens": 249,
+          "prompt_hash": "6a51867b9880256993b55dad90a9f12bb4fa556ae57247a418b3b05af90ffb3e"
+        },
+        "draft_total/1": {
+          "status": "pass",
+          "tokens": 499,
+          "prompt_hash": "b36811b27670632d3a4c9698a1e5d96abed5f1e9eac8552bcfa7bd5d11190356"
+        }
+      },
+      "1536-43": {
+        "beacons/1": {
+          "status": "pass",
+          "tokens": 140,
+          "prompt_hash": "0d4b39b5dbf5870025f871d662f14cac23a032084b0b9dfe7530dfc4006a410f"
+        },
+        "runs_by_gap/0": {
+          "status": "pass",
+          "tokens": 274,
+          "prompt_hash": "4f54fd3ddba46590016f497e1bcc9f335498f7f5bc1172c8591f37dd8c2b3fb3"
+        },
+        "meters/0": {
+          "status": "pass",
+          "tokens": 322,
+          "prompt_hash": "4942995522f506126a9ade25b01a9c6bd3a7e7ab9f36e880022cfc3881b406a5"
+        },
+        "recent_stops/1": {
+          "status": "pass",
+          "tokens": 267,
+          "prompt_hash": "cf6c01dbdf88697a43b9998c671115c06a0ff3b536fb6e3c2163f8661efe4bba"
+        },
+        "active_shelves/0": {
+          "status": "pass",
+          "tokens": 367,
+          "prompt_hash": "cc32f7ef5ba977fcb2c79135e7aa9165f61ac4bfd9f2ecebfb08bbc9c149c491"
+        },
+        "pending_tickets/0": {
+          "status": "pass",
+          "tokens": 539,
+          "prompt_hash": "35ddbbd48e0745754ad12f09a4ec290e9930a6645cb28eb9450c762c9de4ce56"
+        },
+        "runs_by_gap/1": {
+          "status": "pass",
+          "tokens": 292,
+          "prompt_hash": "5f39e87eac5e4a7f5096852ef20626fdadb2568089b6d914b141ee5e27068ebf"
+        },
+        "meters/1": {
+          "status": "pass",
+          "tokens": 225,
+          "prompt_hash": "1b561fdc63918bfb6e31433b40c2d06db9ce570e8cdd11ff205ab1825135664b"
+        },
+        "scratchpad/0": {
+          "status": "pass",
+          "tokens": 718,
+          "prompt_hash": "407bc94f24539fba085bc06b523857386783aead79b95f35adeeb08ffb7f8063"
+        },
+        "active_shelves/1": {
+          "status": "pass",
+          "tokens": 747,
+          "prompt_hash": "b02e25713bb94031013c96ac6754b4de5aa6d0ad85077252ae70cbc6a859f870"
+        },
+        "moving_load/0": {
+          "status": "pass",
+          "tokens": 269,
+          "prompt_hash": "a0e9162b5352a4eb2a851c2d66b543d6a97d20ddb100cd8a1e7f321dfcfa9335"
+        },
+        "loudest/1": {
+          "status": "pass",
+          "tokens": 234,
+          "prompt_hash": "32eabbe26c4260f22b074e4d69cc849e942c8e8e2de4378fbaec5bd0b0d54eaf"
+        },
+        "podium/0": {
+          "status": "pass",
+          "tokens": 307,
+          "prompt_hash": "93a0ca52b30df10ce019c71e9c87d42c784fa56e8f2464eb7e87e652cd237c88"
+        },
+        "parcel_round/1": {
+          "status": "pass",
+          "tokens": 627,
+          "prompt_hash": "a2980c0483eb268451c7432090f527bb6b3ab925649cf82f35007a4b1524b2ee"
+        },
+        "loudest/0": {
+          "status": "pass",
+          "tokens": 253,
+          "prompt_hash": "5262e1025ad3cc2d962db64f981ccf82a564c43480035f03efbc5ef62954bd71"
+        },
+        "moving_load/1": {
+          "status": "pass",
+          "tokens": 730,
+          "prompt_hash": "3ee89fc1715fcfa751bcfff202d96d35f0173e0753f6f014cccc7f27373ed0b2"
+        },
+        "stock_levels/0": {
+          "status": "pass",
+          "tokens": 294,
+          "prompt_hash": "08b2bbfc757c2588a2f697cc6081e8b505ab04058dc8a5a63bc4b5e38dc98757"
+        },
+        "fit_cart/1": {
+          "status": "pass",
+          "tokens": 234,
+          "prompt_hash": "63f7b928056b0e75e0341b66351eb2efaceb41cfd30730ffaae5a397571124ab"
+        },
+        "recent_stops/0": {
+          "status": "pass",
+          "tokens": 309,
+          "prompt_hash": "5fd51040a4473e0851387aba220ab317bd67619035762b1b0bd2a55ceea4b339"
+        },
+        "bin_spans/1": {
+          "status": "pass",
+          "tokens": 427,
+          "prompt_hash": "304a5715287ac33308b9f2f19bd2b2049dc0bd85a2e48d930ad8399d561703d9"
+        },
+        "bin_spans/0": {
+          "status": "pass",
+          "tokens": 436,
+          "prompt_hash": "a9cb77a786726b331b7474dbcf100b6bb084ba7ef56862040657f62492c63f4a"
+        },
+        "subtotals/1": {
+          "status": "pass",
+          "tokens": 670,
+          "prompt_hash": "e72e5ce3efb61fb70aad65d41880f2fab0f789ccf2c6392ba0df29c35c88bacd"
+        },
+        "stock_levels/1": {
+          "status": "pass",
+          "tokens": 224,
+          "prompt_hash": "ba0806658203851aa92a78169c12095576e7eda58395254ad518bb53243338f7"
+        },
+        "subtotals/0": {
+          "status": "AssertionError",
+          "tokens": 882,
+          "prompt_hash": "c60ebe9c6d4f7f9561d830a9ac4ebd3cdd1ec948c535875f7ef5cc1971bca8a8"
+        },
+        "pending_tickets/1": {
+          "status": "pass",
+          "tokens": 312,
+          "prompt_hash": "0d2139652a36deef554dd8d018b60b1c8807c9a630b39186a5ea76180e0ce87f"
+        },
+        "fit_cart/0": {
+          "status": "pass",
+          "tokens": 246,
+          "prompt_hash": "b21e5111d013409872ac66473210501945c3b55dff0cc00388aaa9c756156a91"
+        },
+        "parcel_round/0": {
+          "status": "pass",
+          "tokens": 408,
+          "prompt_hash": "339ee49b59e0866a4f82b2f857dbbf04a20d0d7c2d2f123eea484d6f467fbebb"
+        },
+        "draft_total/0": {
+          "status": "pass",
+          "tokens": 513,
+          "prompt_hash": "1c008a019b69f37987942c854ffac63520b4a5f358ef5978e23b612c9504460b"
+        },
+        "beacons/0": {
+          "status": "pass",
+          "tokens": 353,
+          "prompt_hash": "f6223d3d8cd6f847fad398f2efc03f718349c19bdf4625d9a15b5f948ee1e115"
+        },
+        "scratchpad/1": {
+          "status": "pass",
+          "tokens": 719,
+          "prompt_hash": "7f82dacf5046a855dda7d80adaca2c77b14ccfd86269f5c96453e07b4b28e188"
+        },
+        "podium/1": {
+          "status": "pass",
+          "tokens": 189,
+          "prompt_hash": "6a51867b9880256993b55dad90a9f12bb4fa556ae57247a418b3b05af90ffb3e"
+        },
+        "draft_total/1": {
+          "status": "pass",
+          "tokens": 493,
+          "prompt_hash": "b36811b27670632d3a4c9698a1e5d96abed5f1e9eac8552bcfa7bd5d11190356"
+        }
+      },
+      "1536-71": {
+        "beacons/1": {
+          "status": "pass",
+          "tokens": 133,
+          "prompt_hash": "0d4b39b5dbf5870025f871d662f14cac23a032084b0b9dfe7530dfc4006a410f"
+        },
+        "runs_by_gap/0": {
+          "status": "pass",
+          "tokens": 279,
+          "prompt_hash": "4f54fd3ddba46590016f497e1bcc9f335498f7f5bc1172c8591f37dd8c2b3fb3"
+        },
+        "meters/0": {
+          "status": "pass",
+          "tokens": 277,
+          "prompt_hash": "4942995522f506126a9ade25b01a9c6bd3a7e7ab9f36e880022cfc3881b406a5"
+        },
+        "recent_stops/1": {
+          "status": "pass",
+          "tokens": 285,
+          "prompt_hash": "cf6c01dbdf88697a43b9998c671115c06a0ff3b536fb6e3c2163f8661efe4bba"
+        },
+        "active_shelves/0": {
+          "status": "pass",
+          "tokens": 499,
+          "prompt_hash": "cc32f7ef5ba977fcb2c79135e7aa9165f61ac4bfd9f2ecebfb08bbc9c149c491"
+        },
+        "pending_tickets/0": {
+          "status": "pass",
+          "tokens": 456,
+          "prompt_hash": "35ddbbd48e0745754ad12f09a4ec290e9930a6645cb28eb9450c762c9de4ce56"
+        },
+        "runs_by_gap/1": {
+          "status": "pass",
+          "tokens": 329,
+          "prompt_hash": "5f39e87eac5e4a7f5096852ef20626fdadb2568089b6d914b141ee5e27068ebf"
+        },
+        "meters/1": {
+          "status": "pass",
+          "tokens": 223,
+          "prompt_hash": "1b561fdc63918bfb6e31433b40c2d06db9ce570e8cdd11ff205ab1825135664b"
+        },
+        "scratchpad/0": {
+          "status": "pass",
+          "tokens": 503,
+          "prompt_hash": "407bc94f24539fba085bc06b523857386783aead79b95f35adeeb08ffb7f8063"
+        },
+        "active_shelves/1": {
+          "status": "pass",
+          "tokens": 502,
+          "prompt_hash": "b02e25713bb94031013c96ac6754b4de5aa6d0ad85077252ae70cbc6a859f870"
+        },
+        "moving_load/0": {
+          "status": "pass",
+          "tokens": 221,
+          "prompt_hash": "a0e9162b5352a4eb2a851c2d66b543d6a97d20ddb100cd8a1e7f321dfcfa9335"
+        },
+        "loudest/1": {
+          "status": "pass",
+          "tokens": 277,
+          "prompt_hash": "32eabbe26c4260f22b074e4d69cc849e942c8e8e2de4378fbaec5bd0b0d54eaf"
+        },
+        "podium/0": {
+          "status": "pass",
+          "tokens": 254,
+          "prompt_hash": "93a0ca52b30df10ce019c71e9c87d42c784fa56e8f2464eb7e87e652cd237c88"
+        },
+        "parcel_round/1": {
+          "status": "pass",
+          "tokens": 544,
+          "prompt_hash": "a2980c0483eb268451c7432090f527bb6b3ab925649cf82f35007a4b1524b2ee"
+        },
+        "loudest/0": {
+          "status": "pass",
+          "tokens": 238,
+          "prompt_hash": "5262e1025ad3cc2d962db64f981ccf82a564c43480035f03efbc5ef62954bd71"
+        },
+        "moving_load/1": {
+          "status": "pass",
+          "tokens": 451,
+          "prompt_hash": "3ee89fc1715fcfa751bcfff202d96d35f0173e0753f6f014cccc7f27373ed0b2"
+        },
+        "stock_levels/0": {
+          "status": "pass",
+          "tokens": 272,
+          "prompt_hash": "08b2bbfc757c2588a2f697cc6081e8b505ab04058dc8a5a63bc4b5e38dc98757"
+        },
+        "fit_cart/1": {
+          "status": "pass",
+          "tokens": 241,
+          "prompt_hash": "63f7b928056b0e75e0341b66351eb2efaceb41cfd30730ffaae5a397571124ab"
+        },
+        "recent_stops/0": {
+          "status": "pass",
+          "tokens": 381,
+          "prompt_hash": "5fd51040a4473e0851387aba220ab317bd67619035762b1b0bd2a55ceea4b339"
+        },
+        "bin_spans/1": {
+          "status": "pass",
+          "tokens": 320,
+          "prompt_hash": "304a5715287ac33308b9f2f19bd2b2049dc0bd85a2e48d930ad8399d561703d9"
+        },
+        "bin_spans/0": {
+          "status": "pass",
+          "tokens": 364,
+          "prompt_hash": "a9cb77a786726b331b7474dbcf100b6bb084ba7ef56862040657f62492c63f4a"
+        },
+        "subtotals/1": {
+          "status": "pass",
+          "tokens": 541,
+          "prompt_hash": "e72e5ce3efb61fb70aad65d41880f2fab0f789ccf2c6392ba0df29c35c88bacd"
+        },
+        "stock_levels/1": {
+          "status": "pass",
+          "tokens": 230,
+          "prompt_hash": "ba0806658203851aa92a78169c12095576e7eda58395254ad518bb53243338f7"
+        },
+        "subtotals/0": {
+          "status": "AssertionError",
+          "tokens": 791,
+          "prompt_hash": "c60ebe9c6d4f7f9561d830a9ac4ebd3cdd1ec948c535875f7ef5cc1971bca8a8"
+        },
+        "pending_tickets/1": {
+          "status": "pass",
+          "tokens": 366,
+          "prompt_hash": "0d2139652a36deef554dd8d018b60b1c8807c9a630b39186a5ea76180e0ce87f"
+        },
+        "fit_cart/0": {
+          "status": "pass",
+          "tokens": 250,
+          "prompt_hash": "b21e5111d013409872ac66473210501945c3b55dff0cc00388aaa9c756156a91"
+        },
+        "parcel_round/0": {
+          "status": "pass",
+          "tokens": 483,
+          "prompt_hash": "339ee49b59e0866a4f82b2f857dbbf04a20d0d7c2d2f123eea484d6f467fbebb"
+        },
+        "draft_total/0": {
+          "status": "pass",
+          "tokens": 551,
+          "prompt_hash": "1c008a019b69f37987942c854ffac63520b4a5f358ef5978e23b612c9504460b"
+        },
+        "beacons/0": {
+          "status": "pass",
+          "tokens": 361,
+          "prompt_hash": "f6223d3d8cd6f847fad398f2efc03f718349c19bdf4625d9a15b5f948ee1e115"
+        },
+        "scratchpad/1": {
+          "status": "pass",
+          "tokens": 900,
+          "prompt_hash": "7f82dacf5046a855dda7d80adaca2c77b14ccfd86269f5c96453e07b4b28e188"
+        },
+        "podium/1": {
+          "status": "pass",
+          "tokens": 214,
+          "prompt_hash": "6a51867b9880256993b55dad90a9f12bb4fa556ae57247a418b3b05af90ffb3e"
+        },
+        "draft_total/1": {
+          "status": "pass",
+          "tokens": 479,
+          "prompt_hash": "b36811b27670632d3a4c9698a1e5d96abed5f1e9eac8552bcfa7bd5d11190356"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "carry/0": "K74359=22,20,17",
+  "carry/1": {
+    "batch": "K85360",
+    "status": "ready",
+    "count": 19
+  },
+  "carry/2": "16|38|9",
+  "carry/3": "k37460-ash-22/k37460-ash-22",
+  "carry/4": "K10614=37,30,29",
+  "carry/5": {
+    "batch": "K33441",
+    "status": "ready",
+    "count": 39
+  },
+  "carry/6": "30|12|25",
+  "carry/7": "k87468-ash-1/k87468-ash-1",
+  "carry/8": "K76876=32,29,26",
+  "carry/9": {
+    "batch": "K19424",
+    "status": "ready",
+    "count": 23
+  },
+  "carry/10": "22|13|39",
+  "carry/11": "k47688-ash-10/k47688-ash-10",
+  "carry/12": "K85266=27,27,27",
+  "carry/13": {
+    "batch": "K21614",
+    "status": "ready",
+    "count": 28
+  },
+  "carry/14": "38|28|6",
+  "carry/15": "k71647-ash-33/k71647-ash-33",
+  "carry/16": "K73345=38,37,28",
+  "carry/17": {
+    "batch": "K53315",
+    "status": "ready",
+    "count": 41
+  },
+  "carry/18": "76|16|26",
+  "carry/19": "k83401-ash-27/k83401-ash-27",
+  "carry/20": "K77334=39,35,35",
+  "carry/21": {
+    "batch": "K80116",
+    "status": "ready",
+    "count": 32
+  },
+  "carry/22": "48|38|1",
+  "carry/23": "k11560-ash-27/k11560-ash-27",
+  "carry/24": "K36719=38,32,27",
+  "carry/25": {
+    "batch": "K38254",
+    "status": "ready",
+    "count": 31
+  },
+  "carry/26": "30|4|39",
+  "carry/27": "k18848-ash-4/k18848-ash-4",
+  "carry/28": "K85945=39,36,32",
+  "carry/29": {
+    "batch": "K47002",
+    "status": "ready",
+    "count": 57
+  },
+  "carry/30": "66|24|31",
+  "carry/31": "k91907-ash-37/k91907-ash-37",
+  "carry/32": "K27547=38,36,32",
+  "carry/33": {
+    "batch": "K39625",
+    "status": "ready",
+    "count": 52
+  },
+  "carry/34": "20|16|23",
+  "carry/35": "k16487-ash-20/k16487-ash-20",
+  "carry/36": "K41038=36,31,29",
+  "carry/37": {
+    "batch": "K44021",
+    "status": "ready",
+    "count": 51
+  },
+  "carry/38": "56|3|27",
+  "carry/39": "k28198-ash-37/k28198-ash-37",
+  "carry/40": "K52204=23,20,18",
+  "carry/41": {
+    "batch": "K36365",
+    "status": "ready",
+    "count": 28
+  },
+  "carry/42": "52|20|39",
+  "carry/43": "k29358-ash-15/k29358-ash-15",
+  "carry/44": "K39828=34,28,23",
+  "carry/45": {
+    "batch": "K18974",
+    "status": "ready",
+    "count": 20
+  },
+  "carry/46": "12|16|37",
+  "carry/47": "k61712-ash-27/k61712-ash-27"
+}

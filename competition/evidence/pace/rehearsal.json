@@ -1,0 +1,56 @@
+{
+  "stock": {
+    "profile_original": 58.98502614696852,
+    "profile_repeat": 59.347672988650935,
+    "per_seed": [
+      59.064437011333176,
+      60.83687890357505,
+      58.14170305104458
+    ],
+    "solved": 2767,
+    "tokens": 1481075,
+    "tokens_per_solve": 535.2638236357066,
+    "generation_s": 468.752559555,
+    "grading_s": 136.400328895,
+    "total_s": 605.15288845,
+    "answers_sha256": "ec59a3c921cf25944c988adce2867eb4a9ad0dcbb042f14fd2c8c29c550de99b",
+    "vllm": "0.1.dev25855+g7cb5dae22",
+    "image": "vllm/vllm-openai@sha256:c2dc759f5984f69c1e2418c6af7c26eb756f5ed2a8934c768ae1253645d1449e"
+  },
+  "v2b": {
+    "profile_original": 67.27762581871471,
+    "profile_repeat": 67.08683031162929,
+    "per_seed": [
+      66.65086178544021,
+      68.0188013889617,
+      66.59082776048592
+    ],
+    "solved": 3058,
+    "tokens": 1277261,
+    "tokens_per_solve": 417.6785480706344,
+    "generation_s": 515.090421741,
+    "grading_s": 155.397663438,
+    "total_s": 670.488085179,
+    "answers_sha256": "336bae857a1228fb6b20f1724ac49de600edcc56a6008c3af8e48b46ad8a1d87",
+    "vllm": "0.1.dev25855+g7cb5dae22",
+    "image": "vllm/vllm-openai@sha256:c2dc759f5984f69c1e2418c6af7c26eb756f5ed2a8934c768ae1253645d1449e"
+  },
+  "pace-01": {
+    "profile_original": 71.75863031353589,
+    "profile_repeat": 72.29163009692438,
+    "per_seed": [
+      71.37435775217631,
+      72.71594974348218,
+      72.78458279511464
+    ],
+    "solved": 3223,
+    "tokens": 1136401,
+    "tokens_per_solve": 352.5910642258765,
+    "generation_s": 589.5472147410001,
+    "grading_s": 170.06025349499998,
+    "total_s": 759.607468236,
+    "answers_sha256": "ccb410107b782ebe0b0f7d227643e597ec1ba3cf7149241d14dc6f400a903338",
+    "vllm": "0.1.dev25855+g7cb5dae22",
+    "image": "vllm/vllm-openai@sha256:c2dc759f5984f69c1e2418c6af7c26eb756f5ed2a8934c768ae1253645d1449e"
+  }
+}

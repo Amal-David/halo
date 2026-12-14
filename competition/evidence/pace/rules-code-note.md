@@ -1,0 +1,1 @@
+The original rule-pair hashes are retained in rules-original.sha256. Prompts, expected outcomes, generation settings and the task generator are unchanged. The distributed decoder adds inline comments to mark optional GPU-library imports. The original and shipped sources have identical syntax trees. The package checksum list covers the distributed files.

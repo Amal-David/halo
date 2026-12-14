@@ -1,0 +1,3215 @@
+[
+  {
+    "id": "mbpp/11",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to remove first and last occurrence of a given character from the string.\nRequired signature: def remove_Occ(s, ch):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/12",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to sort a given matrix in ascending order according to the sum of its rows.\nRequired signature: def sort_matrix(M):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/13",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to count the most common words in a dictionary.\nRequired signature: def count_common(words):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/14",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the volume of a triangular prism.\nRequired signature: def find_Volume(l, b, h):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/19",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find whether a given array of integers contains any duplicate element.\nRequired signature: def test_duplicate(arraynums):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/21",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find m number of multiples of n.\nRequired signature: def multiples_of_num(m, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/22",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the first duplicate element in a given array of integers.\nRequired signature: def find_first_duplicate(nums):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/23",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the maximum sum of elements of list in a list of lists.\nRequired signature: def maximum_Sum(list1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/24",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to convert the given binary number to its decimal equivalent.\nRequired signature: def binary_to_decimal(binary):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/26",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to check if the given tuple list has all k elements.\nRequired signature: def check_k_elements(test_list, K):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/27",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to remove all digits from a list of strings.\nRequired signature: def remove(list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/28",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find binomial co-efficient.\nRequired signature: def binomial_Coeff(n, k):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/31",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the top k integers that occur most frequently from given lists of sorted and distinct integers using heap queue algorithm.\nRequired signature: def func(nums, k):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/32",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the largest prime factor of a given number.\nRequired signature: def max_Prime_Factors(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/33",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to convert a decimal number to binary number.\nRequired signature: def decimal_To_Binary(N):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/34",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the missing number in a sorted array.\nRequired signature: def find_missing(ar, N):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/35",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the n-th rectangular number.\nRequired signature: def find_rect_num(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/36",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the nth digit in the proper fraction of two given numbers.\nRequired signature: def find_Nth_Digit(p, q, N):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/37",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to sort a given mixed list of integers and strings.\nRequired signature: def sort_mixed_list(mixed_list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/38",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the division of first even and odd number of a given list.\nRequired signature: def div_even_odd(list1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/39",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to check if the letters of a given string can be rearranged so that two characters that are adjacent to each other are different.\nRequired signature: def rearange_string(S):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/40",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find frequency of the elements in a given list of lists using collections module.\nRequired signature: def freq_element(nums):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/41",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to filter even numbers using lambda function.\nRequired signature: def filter_evennumbers(nums):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/46",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to determine whether all the numbers are different from each other are not.\nRequired signature: def test_distinct(data):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/47",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the last digit when factorial of a divides factorial of b.\nRequired signature: def compute_Last_Digit(A, B):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/48",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to set all odd bits of a given number.\nRequired signature: def odd_bit_set_number(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/49",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to extract every first or specified element from a given two-dimensional list.\nRequired signature: def specified_element(nums, N):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/50",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the list with minimum length using lambda function.\nRequired signature: def min_length_list(input_list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/53",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to check whether the first and last characters of a given string are equal or not.\nRequired signature: def check_Equality(str):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/54",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to sort the given array by using counting sort.\nRequired signature: def counting_sort(my_list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/55",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find t-nth term of geometric series.\nRequired signature: def tn_gp(a, n, r):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/57",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the largest number that can be formed with the given digits.\nRequired signature: def find_Max_Num(arr, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/58",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to check whether the given two integers have opposite sign or not.\nRequired signature: def opposite_Signs(x, y):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/60",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the maximum length of the subsequence with difference between adjacent elements for the given array.\nRequired signature: def max_len_sub(arr, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/61",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to count number of substrings with the sum of digits equal to their length.\nRequired signature: def count_Substrings(s, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/63",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the maximum difference between available pairs in the given tuple list.\nRequired signature: def max_difference(test_list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/64",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to sort a list of tuples using lambda.\nRequired signature: def subject_marks(subjectmarks):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/65",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function of recursion list sum.\nRequired signature: def recursive_list_sum(data_list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/66",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to count positive numbers in a list.\nRequired signature: def pos_count(list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/68",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to check whether the given array is monotonic or not.\nRequired signature: def is_Monotonic(A):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/69",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to check whether a list contains the given sublist or not.\nRequired signature: def is_sublist(l, s):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/71",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to sort a list of elements using comb sort.\nRequired signature: def comb_sort(nums):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/73",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to split the given string with multiple delimiters by using regex.\nRequired signature: def multiple_split(text):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/74",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to check whether it follows the sequence given in the patterns array.\nRequired signature: def is_samepatterns(colors, patterns):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/75",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find tuples which have all elements divisible by k from the given list of tuples.\nRequired signature: def find_tuples(test_list, K):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/76",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to count the number of squares in a rectangle.\nRequired signature: def count_Squares(m, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/78",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find number of integers with odd number of set bits.\nRequired signature: def count_With_Odd_SetBits(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/81",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to zip the two given tuples.\nRequired signature: def zip_tuples(test_tup1, test_tup2):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/82",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the volume of a sphere.\nRequired signature: def volume_sphere(r):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/83",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the character made by adding all the characters of the given string.\nRequired signature: def get_Char(strr):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/84",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the n-th number in newman conway sequence.\nRequired signature: def sequence(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/88",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to get the frequency of the elements in a list.\nRequired signature: def freq_count(list1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/89",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the closest smaller number than n.\nRequired signature: def closest_num(N):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/91",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to check if a substring is present in a given list of string values.\nRequired signature: def find_substring(str1, sub_str):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/93",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to calculate the value of 'a' to the power 'b'.\nRequired signature: def power(a, b):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/94",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to extract the index minimum value record from the given tuples.\nRequired signature: def index_minimum(test_list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/95",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the minimum length of sublist.\nRequired signature: def Find_Min_Length(lst):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/96",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the number of divisors of a given integer.\nRequired signature: def divisor(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/97",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find frequency count of list of lists.\nRequired signature: def frequency_lists(list1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/99",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to convert the given decimal number to its binary equivalent.\nRequired signature: def decimal_to_binary(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/102",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to convert snake case string to camel case string.\nRequired signature: def snake_to_camel(word):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/103",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find eulerian number a(n, m).\nRequired signature: def eulerian_num(n, m):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/105",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to count true booleans in the given list.\nRequired signature: def count(lst):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/106",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to add the given list to the given tuples.\nRequired signature: def add_lists(test_list, test_tup):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/107",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to count hexadecimal numbers for a given range.\nRequired signature: def count_Hexadecimal(L, R):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/108",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to merge multiple sorted inputs into a single sorted iterator using heap queue algorithm.\nRequired signature: def merge_sorted_list(num1, num2, num3):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/109",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the count of rotations of a binary string with odd value.\nRequired signature: def odd_Equivalent(s, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/110",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to extract the ranges that are missing from the given list with the given start range and end range values.\nRequired signature: def extract_missing(test_list, strt_val, stop_val):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/111",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find common elements in given nested lists. * list item * list item * list item * list item\nRequired signature: def common_in_nested_lists(nestedlist):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/113",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to check if a string represents an integer or not.\nRequired signature: def check_integer(text):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/114",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to assign frequency to each tuple in the given tuple list.\nRequired signature: def assign_freq(test_list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/115",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to check whether all dictionaries in a list are empty or not.\nRequired signature: def empty_dit(list1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/116",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to convert a given tuple of positive integers into an integer.\nRequired signature: def tuple_to_int(nums):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/117",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to convert all possible convertible elements in the list to float.\nRequired signature: def list_to_float(test_list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/118",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\n[link text](https:// [link text](https:// [link text](https://)))write a function to convert a string to a list.\nRequired signature: def string_to_list(string):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/119",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the element that appears only once in a sorted array.\nRequired signature: def search(arr, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/120",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the maximum product from the pairs of tuples within a given list.\nRequired signature: def max_product_tuple(list1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/121",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the triplet with sum of the given array\nRequired signature: def check_triplet(A, n, sum, count):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/122",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find n’th smart number.\nRequired signature: def smartNumber(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/123",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to sum all amicable numbers from 1 to a specified number.\nRequired signature: def amicable_numbers_sum(limit):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/125",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the maximum difference between the number of 0s and number of 1s in any sub-string of the given binary string.\nRequired signature: def find_length(string, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/127",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to multiply two integers without using the * operator in python.\nRequired signature: def multiply_int(x, y):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/128",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to shortlist words that are longer than n from a given list of words.\nRequired signature: def long_words(n, str):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/129",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to calculate magic square.\nRequired signature: def magic_square_test(my_matrix):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/131",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to reverse only the vowels of a given string.\nRequired signature: def reverse_vowels(str1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/132",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to convert tuple to a string.\nRequired signature: def tup_string(tup1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/134",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to check whether the last element of given array is even or odd after performing an operation p times.\nRequired signature: def check_last(arr, n, p):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/136",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to calculate electricity bill.\nRequired signature: def cal_electbill(units):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/137",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the ration of zeroes in an array of integers.\nRequired signature: def zero_count(nums):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/139",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the circumference of a circle.\nRequired signature: def circle_circumference(r):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/140",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to extract elements that occur singly in the given tuple list.\nRequired signature: def extract_singly(test_list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/141",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to sort a list of elements using pancake sort.\nRequired signature: def pancake_sort(nums):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/143",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find number of lists present in the given tuple.\nRequired signature: def find_lists(Input):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/144",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the sum of absolute differences in all pairs of the given array.\nRequired signature: def sum_Pairs(arr, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/146",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the ascii value of total characters in a string.\nRequired signature: def ascii_value_string(str1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/149",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the longest subsequence such that the difference between adjacents is one for the given array.\nRequired signature: def longest_subseq_with_diff_one(arr, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/150",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find whether the given number is present in the infinite sequence or not.\nRequired signature: def does_Contain_B(a, b, c):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/153",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the vertex of a parabola.\nRequired signature: def parabola_vertex(a, b, c):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/154",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to extract every specified element from a given two dimensional list.\nRequired signature: def specified_element(nums, N):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/155",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to toggle all even bits of a given number.\nRequired signature: def even_bit_toggle_number(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/156",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to convert a tuple of string values to a tuple of integer values.\nRequired signature: def tuple_int_str(tuple_str):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/157",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to reflect the run-length encoding from a list.\nRequired signature: def encode_list(list1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/158",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find k number of operations required to make all elements equal.\nRequired signature: def min_Ops(arr, n, k):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/159",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to print the season for the given month and day.\nRequired signature: def month_season(month, days):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/160",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find x and y that satisfies ax + by = n.\nRequired signature: def solution(a, b, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/161",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to remove all elements from a given list present in another list.\nRequired signature: def remove_elements(list1, list2):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/162",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to calculate the sum of the positive integers of n+(n-2)+(n-4)... (until n-x =< 0).\nRequired signature: def sum_series(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/165",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to count characters at same position in a given string (lower and uppercase characters) as in english alphabet.\nRequired signature: def count_char_position(str1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/167",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find smallest power of 2 greater than or equal to n.\nRequired signature: def next_Power_Of_2(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/168",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the frequency of a number in a given array.\nRequired signature: def frequency(a, x):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/169",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to calculate the nth pell number.\nRequired signature: def get_pell(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/172",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the occurence of characters 'std' in the given string 1. list item 1. list item 1. list item 2. list item 2. list item 2. list item\nRequired signature: def count_occurance(s):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/173",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to remove everything except alphanumeric characters from a string.\nRequired signature: def remove_splchar(text):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/175",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to verify validity of a string of parentheses.\nRequired signature: def is_valid_parenthese(str1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/177",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find two distinct numbers such that their lcm lies within the given range.\nRequired signature: def answer(L, R):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/178",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to search some literals strings in a string.\nRequired signature: def string_literals(patterns, text):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/179",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find if the given number is a keith number or not.\nRequired signature: def is_num_keith(x):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/180",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to calculate distance between two points using latitude and longitude.\nRequired signature: def distance_lat_long(slat, slon, elat, elon):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/182",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find uppercase, lowercase, special character and numeric values using regex.\nRequired signature: def find_character(string):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/184",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find all the values in a list that are greater than a specified number.\nRequired signature: def greater_specificnum(list, num):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/185",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the focus of a parabola.\nRequired signature: def parabola_focus(a, b, c):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/186",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to search some literals strings in a string by using regex.\nRequired signature: def check_literals(text, patterns):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/187",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the longest common subsequence for the given two sequences.\nRequired signature: def longest_common_subsequence(X, Y, m, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/189",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the first missing positive number.\nRequired signature: def first_Missing_Positive(arr, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/190",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to count the number of integral co-ordinates that lie inside a square.\nRequired signature: def count_Intgral_Points(x1, y1, x2, y2):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/194",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to convert octal number to decimal number.\nRequired signature: def octal_To_Decimal(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/196",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to remove all the tuples with length k.\nRequired signature: def remove_tuples(test_list, K):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/198",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the largest triangle that can be inscribed in an ellipse.\nRequired signature: def largest_triangle(a, b):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/199",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find highest power of 2 less than or equal to given number.\nRequired signature: def highest_Power_of_2(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/200",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find all index positions of the maximum values in a given list.\nRequired signature: def position_max(list1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/201",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to check whether the elements in a list are same or not.\nRequired signature: def chkList(lst):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/203",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the hamming distance between given two integers.\nRequired signature: def hamming_Distance(n1, n2):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/205",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the inversions of tuple elements in the given tuple list.\nRequired signature: def inversion_elements(test_tup):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/206",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to perform the adjacent element concatenation in the given tuples.\nRequired signature: def concatenate_elements(test_tup):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/207",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to count the longest repeating subsequences such that the two subsequences don’t have same string characters at same positions.\nRequired signature: def find_longest_repeating_subseq(str):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/209",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to delete the smallest element from the given heap and then insert a new item.\nRequired signature: def heap_replace(heap, a):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/210",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to check that the given string contains only a certain set of characters(in this case a-z, a-z and 0-9) by using regex.\nRequired signature: def is_allowed_specific_char(string):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/211",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to count numbers whose oth and nth bits are set.\nRequired signature: def count_Num(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/212",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the sum of fourth power of n natural numbers.\nRequired signature: def fourth_Power_Sum(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/214",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to convert radians to degrees.\nRequired signature: def degree_radian(radian):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/215",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to decode a run-length encoded given list.\nRequired signature: def decode_list(alist):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/218",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the minimum operations required to make two numbers equal.\nRequired signature: def min_Operations(A, B):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/219",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to extract maximum and minimum k elements in the given tuple.\nRequired signature: def extract_min_max(test_tup, K):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/222",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to check if all the elements in tuple have same data type or not.\nRequired signature: def check_type(test_tuple):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/225",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the minimum element in a sorted and rotated array.\nRequired signature: def find_Min(arr, low, high):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/226",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to remove the characters which have odd index values of a given string.\nRequired signature: def odd_values_string(str):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/229",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to re-arrange the elements of the given array so that all negative elements appear before positive ones.\nRequired signature: def re_arrange_array(arr, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/230",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to replace blank spaces with any character in a string.\nRequired signature: def replace_blank(str1, char):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/231",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the maximum sum in the given right triangle of numbers.\nRequired signature: def max_sum(tri, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/232",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to get the n largest items from a dataset.\nRequired signature: def larg_nnum(list1, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/233",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the lateral surface area of a cylinder.\nRequired signature: def lateralsuface_cylinder(r, h):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/234",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the volume of a cube.\nRequired signature: def volume_cube(l):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/235",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to set all even bits of a given number.\nRequired signature: def even_bit_set_number(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/236",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to count the maximum number of equilateral triangles that can be formed within a given equilateral triangle.\nRequired signature: def No_of_Triangle(N, K):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/237",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to check the occurrences of records which occur similar times in the given tuples.\nRequired signature: def check_occurences(test_list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/238",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to count number of non-empty substrings of a given string.\nRequired signature: def number_of_substrings(str):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/239",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the number of possible sequences of length n such that each of the next element is greater than or equal to twice of the previous element but less than or equal to m.\nRequired signature: def get_total_number_of_sequences(m, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/240",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to replace the last element of the list with another list.\nRequired signature: def replace_list(list1, list2):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/241",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to generate a 3d array having each element as '*'.\nRequired signature: def array_3d(m, n, o):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/242",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to count total characters in a string.\nRequired signature: def count_charac(str1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/243",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to sort the given list based on the occurrence of first element of tuples.\nRequired signature: def sort_on_occurence(lst):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/244",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the next perfect square greater than a given number.\nRequired signature: def next_Perfect_Square(N):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/245",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the maximum sum of bi-tonic sub-sequence for the given array.\nRequired signature: def max_sum(arr, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/246",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function for computing square roots using the babylonian method.\nRequired signature: def babylonian_squareroot(number):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/247",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the longest palindromic subsequence in the given string.\nRequired signature: def lps(str):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/249",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the intersection of two arrays using lambda function.\nRequired signature: def intersection_array(array_nums1, array_nums2):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/250",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to count the occcurences of an element in a tuple.\nRequired signature: def count_X(tup, x):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/251",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to insert an element before each element of a list.\nRequired signature: def insert_element(list, element):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/253",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to count integers from a given list.\nRequired signature: def count_integer(list1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/254",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find all words starting with 'a' or 'e' in a given string.\nRequired signature: def words_ae(text):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/255",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to choose specified number of colours from three different colours and generate all the combinations with repetitions.\nRequired signature: def combinations_colors(l, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/256",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to count the number of prime numbers less than a given non-negative number.\nRequired signature: def count_Primes_nums(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/257",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to swap two numbers.\nRequired signature: def swap_numbers(a, b):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/259",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to maximize the given two tuples.\nRequired signature: def maximize_elements(test_tup1, test_tup2):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/260",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the nth newman–shanks–williams prime number.\nRequired signature: def newman_prime(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/262",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to split a given list into two parts where the length of the first part of the list is given.\nRequired signature: def split_two_parts(list1, L):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/263",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to merge two dictionaries.\nRequired signature: def merge_dict(d1, d2):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/265",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to split a list for every nth element.\nRequired signature: def list_split(S, step):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/266",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the lateral surface area of a cube.\nRequired signature: def lateralsurface_cube(l):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/268",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the n'th star number.\nRequired signature: def find_star_num(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/269",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the ascii value of a character.\nRequired signature: def ascii_value(k):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/270",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the sum of even numbers at even positions.\nRequired signature: def sum_even_and_even_index(arr, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/271",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the sum of fifth power of first n even natural numbers.\nRequired signature: def even_Power_Sum(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/272",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to perfom the rear element extraction from list of tuples records.\nRequired signature: def rear_extract(test_list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/273",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to substract the contents of one tuple with corresponding index of other tuple.\nRequired signature: def substract_elements(test_tup1, test_tup2):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/274",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find sum of even index binomial coefficients.\nRequired signature: def even_binomial_Coeff_Sum(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/275",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the position of the last removed element from the given array.\nRequired signature: def get_Position(a, n, m):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/276",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the volume of a cylinder.\nRequired signature: def volume_cylinder(r, h):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/277",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to filter a dictionary based on values.\nRequired signature: def dict_filter(dict, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/278",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the element count that occurs before the record in the given tuple.\nRequired signature: def count_first_elements(test_tup):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/280",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to search an element in the given array by using sequential search.\nRequired signature: def sequential_search(dlist, item):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/281",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to check if the elements of a given list are unique or not.\nRequired signature: def all_unique(test_list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/283",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to check whether the frequency of each digit is less than or equal to the digit itself.\nRequired signature: def validate(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/286",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the largest sum of contiguous array in the modified array which is formed by repeating the given array k times.\nRequired signature: def max_sub_array_sum_repeated(a, n, k):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/288",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to count array elements having modular inverse under given prime number p equal to itself.\nRequired signature: def modular_inverse(arr, N, P):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/289",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to calculate the number of odd days in a given year.\nRequired signature: def odd_Days(N):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/290",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the list of lists with maximum length.\nRequired signature: def max_length(list1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/291",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find out the number of ways of painting the fence such that at most 2 adjacent posts have the same color for the given fence with n posts and k colors.\nRequired signature: def count_no_of_ways(n, k):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/293",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the third side of a right angled triangle.\nRequired signature: def otherside_rightangle(w, h):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/294",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the maximum value in a given heterogeneous list.\nRequired signature: def max_val(listval):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/295",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to return the sum of all divisors of a number.\nRequired signature: def sum_div(number):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/297",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to flatten a given nested list structure.\nRequired signature: def flatten_list(list1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/298",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the nested list elements which are present in another list.\nRequired signature: def intersection_nested_lists(l1, l2):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/299",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to calculate the maximum aggregate from the list of tuples.\nRequired signature: def max_aggregate(stdata):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/300",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the count of all binary sequences of length 2n such that sum of first n bits is same as sum of last n bits.\nRequired signature: def count_binary_seq(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/301",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the depth of a dictionary.\nRequired signature: def dict_depth(d):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/302",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the most significant bit number which is also a set bit.\nRequired signature: def set_Bit_Number(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/303",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to check whether the count of inversion of two types are same or not.\nRequired signature: def solve(a, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/304",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find element at a given index after number of rotations.\nRequired signature: def find_Element(arr, ranges, rotations, index):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/305",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to match two words from a list of words starting with letter 'p'.\nRequired signature: def start_withp(words):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/306",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the maximum sum of increasing subsequence from prefix till ith index and also including a given kth element which is after i, i.e., k > i .\nRequired signature: def max_sum_increasing_subseq(a, n, index, k):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/307",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to get a colon of a tuple.\nRequired signature: def colon_tuplex(tuplex, m, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/308",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the specified number of largest products from two given lists.\nRequired signature: def large_product(nums1, nums2, N):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/309",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the maximum of two numbers.\nRequired signature: def maximum(a, b):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/310",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to convert a given string to a tuple.\nRequired signature: def string_to_tuple(str1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/311",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to set the left most unset bit.\nRequired signature: def set_left_most_unset_bit(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/312",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the volume of a cone.\nRequired signature: def volume_cone(r, h):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/313",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to print positive numbers in a list.\nRequired signature: def pos_nos(list1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/314",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find out the maximum sum such that no two chosen numbers are adjacent for the given rectangular grid of dimension 2 x n.\nRequired signature: def max_sum_rectangular_grid(grid, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/315",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the first maximum length of even word.\nRequired signature: def find_Max_Len_Even(str):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/317",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to reflect the modified run-length encoding from a list.\nRequired signature: def modified_encode(alist):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/318",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the maximum volume of a cuboid with given sum of sides.\nRequired signature: def max_volume(s):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/319",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find all five characters long word in the given string by using regex.\nRequired signature: def find_long_word(text):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/320",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to calculate the difference between the squared sum of first n natural numbers and the sum of squared first n natural numbers.\nRequired signature: def sum_difference(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/321",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the demlo number for the given number.\nRequired signature: def find_demlo(s):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/322",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find all index positions of the minimum values in a given list.\nRequired signature: def position_min(list1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/324",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to extract the sum of alternate chains of tuples.\nRequired signature: def sum_of_alternates(test_tuple):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/325",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the minimum number of squares whose sum is equal to a given number.\nRequired signature: def get_Min_Squares(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/326",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to get the word with most number of occurrences in the given strings list.\nRequired signature: def most_occurrences(test_list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/329",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to count negative numbers in a list.\nRequired signature: def neg_count(list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/330",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find all three, four, five characters long words in the given string by using regex.\nRequired signature: def find_char(text):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/332",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to count character frequency of a given string.\nRequired signature: def char_frequency(str1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/333",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to sort a list according to the second element in sublist.\nRequired signature: def Sort(sub_li):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/334",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to check whether the triangle is valid or not if sides are given.\nRequired signature: def check_Validity(a, b, c):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/335",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the sum of arithmetic progression.\nRequired signature: def ap_sum(a, n, d):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/339",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the maximum occuring divisor in an interval.\nRequired signature: def find_Divisor(x, y):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/340",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the sum of the three lowest positive numbers from a given list of numbers.\nRequired signature: def sum_three_smallest_nums(lst):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/341",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to convert the given set into ordered tuples.\nRequired signature: def set_to_tuple(s):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/343",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to calculate the number of digits and letters in a string.\nRequired signature: def dig_let(s):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/344",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find number of elements with odd factors in a given range.\nRequired signature: def count_Odd_Squares(n, m):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/346",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find entringer number e(n, k).\nRequired signature: def zigzag(n, k):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/350",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to minimize the length of the string by removing occurrence of only one character.\nRequired signature: def minimum_Length(s):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/351",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the first element occurring k times in a given array.\nRequired signature: def first_Element(arr, n, k):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/352",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to check whether all the characters in a given string are unique.\nRequired signature: def unique_Characters(str):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/353",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to remove a specified column from a given nested list.\nRequired signature: def remove_column(list1, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/354",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find t-nth term of arithemetic progression.\nRequired signature: def tn_ap(a, n, d):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/355",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to count the number of rectangles in a circle of radius r.\nRequired signature: def count_Rectangles(radius):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/356",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the third angle of a triangle using two angles.\nRequired signature: def find_angle(a, b):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/357",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the maximum element of all the given tuple records.\nRequired signature: def find_max(test_list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/360",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the n’th carol number.\nRequired signature: def get_carol(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/363",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to add the k elements to each element in the tuple.\nRequired signature: def add_K_element(test_list, K):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/366",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the largest product of the pair of adjacent elements from a given list of integers.\nRequired signature: def adjacent_num_product(list_nums):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/368",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to repeat the given tuple n times.\nRequired signature: def repeat_tuples(test_tup, N):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/369",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the lateral surface area of cuboid\nRequired signature: def lateralsurface_cuboid(l, w, h):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/370",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to sort a tuple by its float element.\nRequired signature: def float_sort(price):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/371",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the smallest missing element in a sorted array.\nRequired signature: def smallest_missing(A, left_element, right_element):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/372",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to sort a given list of elements in ascending order using heap queue algorithm.\nRequired signature: def heap_assending(nums):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/373",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the volume of a cuboid.\nRequired signature: def volume_cuboid(l, w, h):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/374",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to print all permutations of a given string including duplicates.\nRequired signature: def permute_string(str):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/375",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to round the given number to the nearest multiple of a specific number.\nRequired signature: def round_num(n, m):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/376",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to remove tuple elements that occur more than once and replace the duplicates with some custom value.\nRequired signature: def remove_replica(test_tup):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/378",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to shift last element to first position in the given list.\nRequired signature: def move_first(test_list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/380",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to generate a two-dimensional array.\nRequired signature: def multi_list(rownum, colnum):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/381",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to sort a list of lists by a given index of the inner list.\nRequired signature: def index_on_inner_list(list_data, index_no):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/382",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the number of rotations in a circularly sorted array.\nRequired signature: def find_rotation_count(A):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/383",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to toggle all odd bits of a given number.\nRequired signature: def even_bit_toggle_number(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/384",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the frequency of the smallest value in a given array.\nRequired signature: def frequency_Of_Smallest(n, arr):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/385",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the n'th perrin number using recursion.\nRequired signature: def get_perrin(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/386",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find out the minimum no of swaps required for bracket balancing in the given string.\nRequired signature: def swap_count(s):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/388",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the highest power of 2 that is less than or equal to n.\nRequired signature: def highest_Power_of_2(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/389",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the n'th lucas number.\nRequired signature: def find_lucas(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/390",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to insert a given string at the beginning of all items in a list.\nRequired signature: def add_string(list, string):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/391",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to convert more than one list to nested dictionary.\nRequired signature: def convert_list_dictionary(l1, l2, l3):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/392",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the maximum sum possible by using the given equation f(n) = max( (f(n/2) + f(n/3) + f(n/4) + f(n/5)), n).\nRequired signature: def get_max_sum(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/393",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the list with maximum length using lambda function.\nRequired signature: def max_length_list(input_list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/394",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to check if given tuple is distinct or not.\nRequired signature: def check_distinct(test_tup):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/396",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to check whether the given string starts and ends with the same character or not using regex.\nRequired signature: def check_char(string):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/397",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the median of three specific numbers.\nRequired signature: def median_numbers(a, b, c):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/398",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to compute the sum of digits of each number of a given list.\nRequired signature: def sum_of_digits(nums):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/400",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to extract the frequency of unique tuples in the given list order irrespective.\nRequired signature: def extract_freq(test_list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/401",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to perform index wise addition of tuple elements in the given two nested tuples.\nRequired signature: def add_nested_tuples(test_tup1, test_tup2):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/403",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to check if a url is valid or not using regex.\nRequired signature: def is_valid_URL(str):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/405",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to check whether an element exists within a tuple.\nRequired signature: def check_tuplex(tuplex, tuple1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/406",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the parity of a given number.\nRequired signature: def find_Parity(x):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/407",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to create the next bigger number by rearranging the digits of a given number.\nRequired signature: def rearrange_bigger(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/408",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find k number of pairs which consist of one element from the first array and one element from the second array.\nRequired signature: def k_smallest_pairs(nums1, nums2, k):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/409",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the minimum product from the pairs of tuples within a given list.\nRequired signature: def min_product_tuple(list1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/410",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the minimum value in a given heterogeneous list.\nRequired signature: def min_val(listval):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/411",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to convert the given snake case string to camel case string by using regex.\nRequired signature: def snake_to_camel(word):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/413",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to extract the nth element from a given list of tuples.\nRequired signature: def extract_nth_element(list1, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/414",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to check whether the value exists in a sequence or not.\nRequired signature: def overlapping(list1, list2):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/415",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find a pair with highest product from a given array of integers.\nRequired signature: def max_Product(arr):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/417",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find common first element in given list of tuple.\nRequired signature: def group_tuples(Input):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/418",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the sublist having maximum length.\nRequired signature: def Find_Max(lst):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/419",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to round every number of a given list of numbers and print the total sum multiplied by the length of the list.\nRequired signature: def round_and_sum(list1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/421",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to concatenate each element of tuple by the delimiter.\nRequired signature: def concatenate_tuple(test_tup):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/422",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the average of cubes of first n natural numbers.\nRequired signature: def find_Average_Of_Cube(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/423",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to solve gold mine problem.\nRequired signature: def get_maxgold(gold, m, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/424",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to extract only the rear index element of each string in the given tuple.\nRequired signature: def extract_rear(test_tuple):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/425",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to count the number of sublists containing a particular element.\nRequired signature: def count_element_in_list(list1, x):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/426",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to filter odd numbers using lambda function.\nRequired signature: def filter_oddnumbers(nums):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/430",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the directrix of a parabola.\nRequired signature: def parabola_directrix(a, b, c):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/431",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function that takes two lists and returns true if they have at least one common element.\nRequired signature: def common_element(list1, list2):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/436",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to print negative numbers in a list.\nRequired signature: def neg_nos(list1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/437",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to remove odd characters in a string.\nRequired signature: def remove_odd(str1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/438",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to count bidirectional tuple pairs.\nRequired signature: def count_bidirectional(test_list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/440",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find all adverbs and their positions in a given sentence.\nRequired signature: def find_adverb_position(text):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/442",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the ration of positive numbers in an array of integers.\nRequired signature: def positive_count(nums):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/443",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the largest negative number from the given list.\nRequired signature: def largest_neg(list1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/444",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to trim each tuple by k in the given tuple list.\nRequired signature: def trim_tuple(test_list, K):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/445",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to perform index wise multiplication of tuple elements in the given two tuples.\nRequired signature: def index_multiplication(test_tup1, test_tup2):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/446",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to count the occurence of all elements of list in a tuple.\nRequired signature: def count_Occurrence(tup, lst):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/447",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find cubes of individual elements in a list using lambda function.\nRequired signature: def cube_nums(nums):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/448",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to calculate the sum of perrin numbers.\nRequired signature: def cal_sum(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/449",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to check whether the triangle is valid or not if 3 points are given.\nRequired signature: def check_Triangle(x1, y1, x2, y2, x3, y3):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/450",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to extract specified size of strings from a give list of string values.\nRequired signature: def extract_string(str, l):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/451",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to remove all whitespaces from the given string using regex.\nRequired signature: def remove_whitespaces(text1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/456",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to reverse strings in a given list of string values.\nRequired signature: def reverse_string_list(stringlist):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/457",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the sublist having minimum length.\nRequired signature: def Find_Min(lst):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/459",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to remove uppercase substrings from a given string by using regex.\nRequired signature: def remove_uppercase(str1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/460",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to get the first element of each sublist.\nRequired signature: def Extract(lst):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/461",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to count the upper case characters in a given string.\nRequired signature: def upper_ctr(str):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/462",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find all possible combinations of the elements of a given list.\nRequired signature: def combinations_list(list1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/463",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the maximum product subarray of the given array.\nRequired signature: def max_subarray_product(arr):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/464",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to check if all values are same in a dictionary.\nRequired signature: def check_value(dict, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/465",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to drop empty items from a given dictionary.\nRequired signature: def drop_empty(dict1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/467",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to convert decimal number to octal number.\nRequired signature: def decimal_to_Octal(deciNum):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/468",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the maximum product formed by multiplying numbers of an increasing subsequence of that array.\nRequired signature: def max_product(arr, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/469",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the maximum profit earned from a maximum of k stock transactions\nRequired signature: def max_profit(price, k):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/470",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the pairwise addition of the elements of the given tuples.\nRequired signature: def add_pairwise(test_tup):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/471",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find remainder of array multiplication divided by n.\nRequired signature: def find_remainder(arr, lens, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/472",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to check whether the given list contains consecutive numbers or not.\nRequired signature: def check_Consecutive(l):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/473",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the tuple intersection of elements in the given tuple list irrespective of their order.\nRequired signature: def tuple_intersection(test_list1, test_list2):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/474",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to replace characters in a string.\nRequired signature: def replace_char(str1, ch, newch):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/475",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to sort counter by value.\nRequired signature: def sort_counter(dict1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/476",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the sum of the largest and smallest value in a given array.\nRequired signature: def big_sum(nums):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/477",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to convert the given string to lower case.\nRequired signature: def is_lower(string):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/478",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to remove lowercase substrings from a given string.\nRequired signature: def remove_lowercase(str1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/481",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to determine if there is a subset of the given set with sum equal to the given sum.\nRequired signature: def is_subset_sum(set, n, sum):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/482",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find sequences of one upper case letter followed by lower case letters in the given string by using regex.\nRequired signature: def match(text):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/483",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the first natural number whose factorial is divisible by x.\nRequired signature: def first_Factorial_Divisible_Number(x):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/484",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to remove the matching tuples from the given two tuples.\nRequired signature: def remove_matching_tuple(test_list1, test_list2):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/487",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to sort a list of tuples in increasing order by the last element in each tuple.\nRequired signature: def sort_tuple(tup):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/489",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the frequency of the largest value in a given array.\nRequired signature: def frequency_Of_Largest(n, arr):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/490",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to extract all the pairs which are symmetric in the given tuple list.\nRequired signature: def extract_symmetric(test_list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/491",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the sum of geometric progression series.\nRequired signature: def sum_gp(a, n, r):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/492",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to search an element in the given array by using binary search.\nRequired signature: def binary_search(item_list, item):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/493",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to calculate a grid of hexagon coordinates where function returns a list of lists containing 6 tuples of x, y point coordinates.\nRequired signature: def calculate_polygons(startx, starty, endx, endy, radius):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/494",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to convert the given binary tuple to integer.\nRequired signature: def binary_to_integer(test_tup):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/495",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to remove lowercase substrings from a given string by using regex.\nRequired signature: def remove_lowercase(str1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/496",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the smallest integers from a given list of numbers using heap queue algorithm.\nRequired signature: def heap_queue_smallest(nums, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/498",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find gcd of two positive integers.\nRequired signature: def gcd(x, y):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/499",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the diameter of a circle.\nRequired signature: def diameter_circle(r):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/500",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to concatenate all elements of the given list into a string.\nRequired signature: def concatenate_elements(list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/506",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to calculate the permutation coefficient of given p(n, k).\nRequired signature: def permutation_coefficient(n, k):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/508",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to check if the common elements between two given lists are in the same order or not.\nRequired signature: def same_order(l1, l2):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/510",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the number of subsequences having product smaller than k for the given non negative array.\nRequired signature: def no_of_subsequences(arr, k):"
+      }
+    ]
+  }
+]

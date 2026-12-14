@@ -1,45 +1,29 @@
-# Submission
+# Kestrel Pace
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+Track `ft-inkling` · Model `thinkingmachines/Inkling-2-Mini` · Branch `ft-inkling-pace`
 
-## Track
+Team lead: @Amal-David
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+## Approach
 
-## What changed and why
-
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+We continued Team After Hours' public v2b with attention-only LoRA. For each selected training prompt we kept the shortest complete answer that passed execution or exact-answer checks. We included code reading and follow-up edits, retained the native reasoning format and verified both target spans. The [recipe and credits](../scripts/competition/pace/README.md) identify every stage.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+At a 512-token limit, mean pass rate across five families rose from 58.99% for stock to 67.28% for v2b and 71.76% for Pace. Our contribution is the last 4.48 percentage points. Most additional passes came from avoiding cutoffs. The [full comparison](evidence/pace/RESULTS.md) reports longer budgets, losses, a reference failure and uncertainty. We trained once and measured three sampling seeds. A [fresh repeat](evidence/pace/REHEARSAL.md) preserved the ordering. Short Python tasks do not establish repository-scale performance.
 
-## How to reproduce
+## Reproduction
+
+Run the same command for each snapshot, with the paths described in the README.
 
 ```bash
-# the one command from run.command in submission.yaml
+bash scripts/competition/pace/score_model.sh "$MODEL_DIR" "$EVALPLUS_DIR" "$OUTPUT_DIR"
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+## Platforms used
 
-## What it builds on
-
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
-
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
+Modal supplied one H200 for Halo training, one B200 per evaluation arm, isolated CPU grading and checkpoint storage.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @Amal-David, 2026-12-08

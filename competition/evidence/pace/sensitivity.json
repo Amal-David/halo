@@ -1,0 +1,98 @@
+{
+  "greedy": {
+    "stock": {
+      "he_n": 978,
+      "he_pass": 567,
+      "fresh_n": 328,
+      "fresh_pass": 122,
+      "both_answered": 3048,
+      "pace_won": 52,
+      "pace_lost": 55
+    },
+    "v2b": {
+      "he_n": 978,
+      "he_pass": 608,
+      "fresh_n": 328,
+      "fresh_pass": 132,
+      "both_answered": 3215,
+      "pace_won": 42,
+      "pace_lost": 45
+    },
+    "kestrel-v2b": {
+      "he_n": 978,
+      "he_pass": 621,
+      "fresh_n": 328,
+      "fresh_pass": 167,
+      "both_answered": 3337,
+      "pace_won": 277,
+      "pace_lost": 43
+    },
+    "pace-01": {
+      "he_n": 978,
+      "he_pass": 663,
+      "fresh_n": 328,
+      "fresh_pass": 153
+    }
+  },
+  "joint": {
+    "stock": {
+      "he_n": 489,
+      "he_pass": 282,
+      "fresh_n": 246,
+      "fresh_pass": 110,
+      "both_answered": 3010,
+      "pace_won": 33,
+      "pace_lost": 35
+    },
+    "v2b": {
+      "he_n": 489,
+      "he_pass": 327,
+      "fresh_n": 246,
+      "fresh_pass": 137,
+      "both_answered": 3329,
+      "pace_won": 41,
+      "pace_lost": 37
+    },
+    "pace-01": {
+      "he_n": 489,
+      "he_pass": 368,
+      "fresh_n": 246,
+      "fresh_pass": 145
+    }
+  },
+  "extended": {
+    "stock": {
+      "he_n": 489,
+      "he_pass": 282,
+      "fresh_n": 246,
+      "fresh_pass": 110,
+      "both_answered": 3010,
+      "pace_won": 33,
+      "pace_lost": 35
+    },
+    "v2b": {
+      "he_n": 489,
+      "he_pass": 327,
+      "fresh_n": 246,
+      "fresh_pass": 137,
+      "both_answered": 3329,
+      "pace_won": 41,
+      "pace_lost": 37
+    },
+    "kestrel-v2b": {
+      "he_n": 489,
+      "he_pass": 340,
+      "fresh_n": 246,
+      "fresh_pass": 159,
+      "both_answered": 3459,
+      "pace_won": 301,
+      "pace_lost": 43
+    },
+    "pace-01": {
+      "he_n": 489,
+      "he_pass": 368,
+      "fresh_n": 246,
+      "fresh_pass": 145
+    }
+  }
+}

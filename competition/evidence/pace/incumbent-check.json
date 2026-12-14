@@ -1,0 +1,48 @@
+{
+  "original_image": {
+    "python": "3.12.3 (main, Mar  3 2026, 12:15:18) [GCC 13.3.0]",
+    "cases": {
+      "seed-37": {
+        "returncode": 0,
+        "signal": null,
+        "elapsed": 3.2601338160000006,
+        "verdict": "pass"
+      },
+      "seed-43": {
+        "returncode": 0,
+        "signal": null,
+        "elapsed": 2.730379751,
+        "verdict": "pass"
+      },
+      "seed-71": {
+        "returncode": 0,
+        "signal": null,
+        "elapsed": 3.3523608199999995,
+        "verdict": "pass"
+      }
+    }
+  },
+  "replay_image": {
+    "python": "3.12.10 (main, May 21 2025, 23:34:56) [GCC 12.2.0]",
+    "cases": {
+      "seed-37": {
+        "returncode": 0,
+        "signal": null,
+        "elapsed": 3.9532082089999996,
+        "verdict": "pass"
+      },
+      "seed-43": {
+        "returncode": 0,
+        "signal": null,
+        "elapsed": 3.4291196939999997,
+        "verdict": "pass"
+      },
+      "seed-71": {
+        "returncode": 0,
+        "signal": null,
+        "elapsed": 3.964633459,
+        "verdict": "pass"
+      }
+    }
+  }
+}

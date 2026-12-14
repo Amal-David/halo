@@ -1,0 +1,95 @@
+{
+  "overlap": {
+    "local": {
+      "HumanEval": {
+        "exact": 0,
+        "shared_13gram": 0
+      },
+      "CRUXEval": {
+        "exact": 0,
+        "shared_13gram": 0
+      },
+      "revisions": {
+        "exact": 0,
+        "shared_13gram": 0
+      }
+    },
+    "after_hours": {
+      "HumanEval": {
+        "exact": 0,
+        "shared_13gram": 0
+      },
+      "CRUXEval": {
+        "exact": 0,
+        "shared_13gram": 0
+      },
+      "revisions": {
+        "exact": 0,
+        "shared_13gram": 0
+      }
+    }
+  },
+  "mbpp_plus_shared_ids": 73,
+  "training_checks": 768,
+  "same_function_name": 0,
+  "hashes": {
+    "mbpp-train.parquet": "09d125ca31edacb7800be8c67c45abff618faf0214ff551291817d06bdb914ae",
+    "plusinputs.gz": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101",
+    "mbpp-test.parquet": "566fd53060ffba5766dace1d1e2f4c38906781526de222b0dfbdbc325b696c77",
+    "plusinputs.jsonl": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f",
+    "mbppplus.jsonl": "b54e762755248ca411b523c917fa9f93c07b5ff2966bf60b3917b853926a3dad",
+    "v2.jsonl": "0a11947f0639d4b70fead520669abec092e7e9b694fb605f3c13e6e1d23cf62b",
+    "peer.json": "358f318e048e0c632b36c030560b3509e39951a66d5ed6357e4889debb117b43",
+    "crux.jsonl": "8368b81047dc5014e4caf5a2f97604eff7644e0ecd7415e3ceeb184bbc2e0c96",
+    "mbppplus.gz": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+    "a1.jsonl": "dcb188f692da80939cd1eb4092a82dac59def38d4ffbbfbb678f8d0b484d18cf",
+    "plus.jsonl": "908377f1daf28dcb36846db73a5662b2e05a9907407c2696c89ad9d3b0b04492"
+  },
+  "models": {
+    "v2b": {
+      "parent": "stock",
+      "frobenius": 1.7220555319933588,
+      "changed": 255404153,
+      "band_norms": [
+        0.4733546376430366,
+        1.1304400554237417,
+        1.2097586219508119
+      ],
+      "band_rms": [
+        4.3473778438522296e-05,
+        7.341305398406331e-05,
+        0.00011110650263543549
+      ]
+    },
+    "kestrel-stock": {
+      "parent": "stock",
+      "frobenius": 0.9219844756661335,
+      "changed": 188877579,
+      "band_norms": [
+        0.380925794235488,
+        0.5946948132081202,
+        0.59269637403883
+      ],
+      "band_rms": [
+        3.498493996503333e-05,
+        3.862067892642479e-05,
+        5.4434347521299045e-05
+      ]
+    },
+    "kestrel-v2b": {
+      "parent": "v2b",
+      "frobenius": 0.8765485092900807,
+      "changed": 179137585,
+      "band_norms": [
+        0.3597710899327727,
+        0.5121327135892211,
+        0.6136954746932621
+      ],
+      "band_rms": [
+        3.304205221311858e-05,
+        3.325892989136617e-05,
+        5.6362944342077314e-05
+      ]
+    }
+  }
+}

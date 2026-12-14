@@ -1,0 +1,968 @@
+[
+  {
+    "id": "mbpp/513",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to convert tuple into list by adding the given string after every element.\nRequired signature: def add_str(test_tup, K):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/514",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the summation of tuple elements in the given tuple list.\nRequired signature: def sum_elements(test_tup):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/515",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to check if there is a subset with sum divisible by m.\nRequired signature: def modular_sum(arr, n, m):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/516",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to sort a list of elements using radix sort.\nRequired signature: def radix_sort(nums):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/517",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the largest postive number from the given list.\nRequired signature: def largest_pos(list1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/518",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the square root of a perfect number.\nRequired signature: def sqrt_root(num):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/519",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to calculate volume of a tetrahedron.\nRequired signature: def volume_tetrahedron(num):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/522",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the longest bitonic subsequence for the given array.\nRequired signature: def lbs(arr):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/523",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to check whether a given string has a capital letter, a lower case letter, a number and specified length using lambda function.\nRequired signature: def check_string(str1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/524",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the sum of maximum increasing subsequence of the given array.\nRequired signature: def max_sum_increasing_subsequence(arr, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/525",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to check whether two given lines are parallel or not.\nRequired signature: def parallel_lines(line1, line2):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/526",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to capitalize first and last letters of each word of a given string.\nRequired signature: def capitalize_first_last_letters(str1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/528",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the list of lists with minimum length.\nRequired signature: def min_length(list1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/530",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the ration of negative numbers in an array of integers.\nRequired signature: def negative_count(nums):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/531",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find minimum number of coins that make a given value.\nRequired signature: def min_coins(coins, m, V):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/532",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to check if the two given strings are permutations of each other.\nRequired signature: def check_permutation(str1, str2):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/533",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to remove particular data type elements from the given tuple.\nRequired signature: def remove_datatype(test_tuple, data_type):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/535",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the top or bottom surface area of a cylinder.\nRequired signature: def topbottom_surfacearea(r):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/536",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to select the nth items of a list.\nRequired signature: def nth_items(list, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/539",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to create a list containing the power of said number in bases raised to the corresponding number in the index using map function.\nRequired signature: def basesnum_coresspondingnum(bases_num, index):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/543",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to add two numbers and print number of digits of sum.\nRequired signature: def count_digits(num1, num2):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/544",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to flatten the tuple list to a string.\nRequired signature: def flatten_tuple(test_list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/547",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the sum of hamming distances of all consecutive numbers from o to n.\nRequired signature: def Total_Hamming_Distance(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/548",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the length of the longest increasing subsequence of the given sequence.\nRequired signature: def longest_increasing_subsequence(arr):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/550",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the maximum element in a sorted and rotated array.\nRequired signature: def find_Max(arr, low, high):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/551",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to extract a specified column from a given nested list.\nRequired signature: def extract_column(list1, n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/552",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to check whether a given sequence is linear or not.\nRequired signature: def Seq_Linear(seq_nums):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/553",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to convert the given tuple to a floating-point number.\nRequired signature: def tuple_to_float(test_tup):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/554",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find odd numbers from a mixed list.\nRequired signature: def Split(list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/555",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the difference between sum of cubes of first n natural numbers and the sum of first n natural numbers.\nRequired signature: def difference(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/557",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to toggle characters case in a string.\nRequired signature: def toggle_string(string):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/558",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the digit distance between two integers.\nRequired signature: def digit_distance_nums(n1, n2):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/560",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the union of elements of the given tuples.\nRequired signature: def union_elements(test_tup1, test_tup2):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/561",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to assign with each element, its pair elements from other similar pairs in the given tuple.\nRequired signature: def assign_elements(test_list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/562",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the maximum length of sublist.\nRequired signature: def Find_Max_Length(lst):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/563",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to extract values between quotation marks of a string.\nRequired signature: def extract_values(text):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/565",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to split a string into characters.\nRequired signature: def split(word):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/566",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to get the sum of a non-negative integer.\nRequired signature: def sum_digits(n):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/567",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to check whether a specified list is sorted or not.\nRequired signature: def issort_list(list1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/568",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to create a list of empty dictionaries.\nRequired signature: def empty_list(length):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/570",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to remove words from a given list of strings containing a character or string.\nRequired signature: def remove_words(list1, charlist):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/571",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find maximum possible sum of disjoint pairs for the given array of integers and a number k.\nRequired signature: def max_sum_pair_diff_lessthan_K(arr, N, K):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/572",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to remove two duplicate numbers from a given number of lists.\nRequired signature: def two_unique_nums(nums):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/575",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find nth number in a sequence which is not a multiple of a given number.\nRequired signature: def count_no(A, N, L, R):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/576",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to check whether an array is subarray of another or not.\nRequired signature: def is_Sub_Array(A, B, n, m):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/578",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to interleave lists of the same length.\nRequired signature: def interleave_lists(list1, list2, list3):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/579",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the dissimilar elements in the given two tuples.\nRequired signature: def find_dissimilar(test_tup1, test_tup2):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/581",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the surface area of the square pyramid.\nRequired signature: def surface_Area(b, s):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/582",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to check if a dictionary is empty or not.\nRequired signature: def my_dict(dict1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/583",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function for nth catalan number.\nRequired signature: def catalan_number(num):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/584",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find all adverbs and their positions in a given sentence by using regex.\nRequired signature: def find_adverbs(text):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/586",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to split the array and add the first part to the end.\nRequired signature: def split_Arr(a, n, k):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/587",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to convert a list to a tuple.\nRequired signature: def list_tuple(listx):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/588",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to find the difference between largest and smallest value in a given array.\nRequired signature: def big_diff(nums):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/589",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find perfect squares between two given numbers.\nRequired signature: def perfect_squares(a, b):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/590",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to convert polar coordinates to rectangular coordinates.\nRequired signature: def polar_rect(x, y):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/593",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to remove leading zeroes from an ip address.\nRequired signature: def removezero_ip(ip):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/594",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the difference of first even and odd number of a given list.\nRequired signature: def diff_even_odd(list1):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/596",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find the size of the given tuple.\nRequired signature: def tuple_size(tuple_list):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/597",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find kth element from the given two sorted arrays.\nRequired signature: def find_kth(arr1, arr2, m, n, k):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/599",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a function to find sum and average of first n natural numbers.\nRequired signature: def sum_average(number):"
+      }
+    ]
+  },
+  {
+    "id": "mbpp/600",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a standalone Python function for the following request. Include necessary imports and use one Python code block without tests or commentary.\n\nWrite a python function to check whether the given number is even or not using bitwise operator.\nRequired signature: def is_Even(n):"
+      }
+    ]
+  },
+  {
+    "id": "edit/tide/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show this one-line Python function as code: tide(xs) returns sorted(xs)."
+      },
+      {
+        "role": "assistant",
+        "content": "```python\ndef tide(xs):\n    return sorted(xs)\n```"
+      },
+      {
+        "role": "user",
+        "content": "Revise that function to crop the first two entries from the sorted result. Keep its signature. Reply with one Python code block, no prose."
+      }
+    ]
+  },
+  {
+    "id": "edit/tide/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show this one-line Python function as code: tide(xs) returns sorted(xs)."
+      },
+      {
+        "role": "assistant",
+        "content": "```python\ndef tide(xs):\n    return sorted(xs)\n```"
+      },
+      {
+        "role": "user",
+        "content": "Revise that function to crop the final two entries from the sorted result. Keep its signature. Reply with one Python code block, no prose."
+      }
+    ]
+  },
+  {
+    "id": "edit/tokens/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show this one-line Python function as code: tokens(text) returns text.split()."
+      },
+      {
+        "role": "assistant",
+        "content": "```python\ndef tokens(text):\n    return text.split()\n```"
+      },
+      {
+        "role": "user",
+        "content": "Revise that function to remove every word ending in a digit. Keep its signature. Reply with one Python code block, no prose."
+      }
+    ]
+  },
+  {
+    "id": "edit/tokens/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show this one-line Python function as code: tokens(text) returns text.split()."
+      },
+      {
+        "role": "assistant",
+        "content": "```python\ndef tokens(text):\n    return text.split()\n```"
+      },
+      {
+        "role": "user",
+        "content": "Revise that function to remove every word starting with a digit. Keep its signature. Reply with one Python code block, no prose."
+      }
+    ]
+  },
+  {
+    "id": "edit/invoice/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show this one-line Python function as code: invoice(xs) returns sum(xs)."
+      },
+      {
+        "role": "assistant",
+        "content": "```python\ndef invoice(xs):\n    return sum(xs)\n```"
+      },
+      {
+        "role": "user",
+        "content": "Revise that function to reduce each nonnegative amount by 3 without going below zero, leaving negatives intact. Keep its signature. Reply with one Python code block, no prose."
+      }
+    ]
+  },
+  {
+    "id": "edit/invoice/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show this one-line Python function as code: invoice(xs) returns sum(xs)."
+      },
+      {
+        "role": "assistant",
+        "content": "```python\ndef invoice(xs):\n    return sum(xs)\n```"
+      },
+      {
+        "role": "user",
+        "content": "Revise that function to increase each negative amount by 3 without crossing zero, leaving nonnegatives intact. Keep its signature. Reply with one Python code block, no prose."
+      }
+    ]
+  },
+  {
+    "id": "edit/shelves/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show this one-line Python function as code: shelves(xs) returns [x for x in xs if x]."
+      },
+      {
+        "role": "assistant",
+        "content": "```python\ndef shelves(xs):\n    return [x for x in xs if x]\n```"
+      },
+      {
+        "role": "user",
+        "content": "Revise that function to keep the nonempty values but retain only their first occurrences in input order. Keep its signature. Reply with one Python code block, no prose."
+      }
+    ]
+  },
+  {
+    "id": "edit/shelves/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show this one-line Python function as code: shelves(xs) returns [x for x in xs if x]."
+      },
+      {
+        "role": "assistant",
+        "content": "```python\ndef shelves(xs):\n    return [x for x in xs if x]\n```"
+      },
+      {
+        "role": "user",
+        "content": "Revise that function to keep the nonempty values but retain only their last occurrences in input order. Keep its signature. Reply with one Python code block, no prose."
+      }
+    ]
+  },
+  {
+    "id": "edit/label/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show this one-line Python function as code: label(text) returns text.lower()."
+      },
+      {
+        "role": "assistant",
+        "content": "```python\ndef label(text):\n    return text.lower()\n```"
+      },
+      {
+        "role": "user",
+        "content": "Revise that function to lowercase only the part before the first slash, or the entire string if there is no slash. Keep its signature. Reply with one Python code block, no prose."
+      }
+    ]
+  },
+  {
+    "id": "edit/label/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show this one-line Python function as code: label(text) returns text.lower()."
+      },
+      {
+        "role": "assistant",
+        "content": "```python\ndef label(text):\n    return text.lower()\n```"
+      },
+      {
+        "role": "user",
+        "content": "Revise that function to lowercase only the part after the last slash, or the entire string if there is no slash. Keep its signature. Reply with one Python code block, no prose."
+      }
+    ]
+  },
+  {
+    "id": "edit/ranges/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show this one-line Python function as code: ranges(xs) returns [x for x in xs if x>0]."
+      },
+      {
+        "role": "assistant",
+        "content": "```python\ndef ranges(xs):\n    return [x for x in xs if x>0]\n```"
+      },
+      {
+        "role": "user",
+        "content": "Revise that function to return zero-based positions of positive values which immediately follow a zero. Keep its signature. Reply with one Python code block, no prose."
+      }
+    ]
+  },
+  {
+    "id": "edit/ranges/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show this one-line Python function as code: ranges(xs) returns [x for x in xs if x>0]."
+      },
+      {
+        "role": "assistant",
+        "content": "```python\ndef ranges(xs):\n    return [x for x in xs if x>0]\n```"
+      },
+      {
+        "role": "user",
+        "content": "Revise that function to return zero-based positions of positive values which immediately precede a zero. Keep its signature. Reply with one Python code block, no prose."
+      }
+    ]
+  },
+  {
+    "id": "edit/edges/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show this one-line Python function as code: edges(xs) returns list(zip(xs,xs[1:]))."
+      },
+      {
+        "role": "assistant",
+        "content": "```python\ndef edges(xs):\n    return list(zip(xs,xs[1:]))\n```"
+      },
+      {
+        "role": "user",
+        "content": "Revise that function to keep pairs where the right value exceeds the left by at least two. Keep its signature. Reply with one Python code block, no prose."
+      }
+    ]
+  },
+  {
+    "id": "edit/edges/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show this one-line Python function as code: edges(xs) returns list(zip(xs,xs[1:]))."
+      },
+      {
+        "role": "assistant",
+        "content": "```python\ndef edges(xs):\n    return list(zip(xs,xs[1:]))\n```"
+      },
+      {
+        "role": "user",
+        "content": "Revise that function to keep pairs where the left value exceeds the right by at least two. Keep its signature. Reply with one Python code block, no prose."
+      }
+    ]
+  },
+  {
+    "id": "edit/mask/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show this one-line Python function as code: mask(text) returns text.replace('a','*')."
+      },
+      {
+        "role": "assistant",
+        "content": "```python\ndef mask(text):\n    return text.replace('a','*')\n```"
+      },
+      {
+        "role": "user",
+        "content": "Revise that function to replace only the first lowercase a with a star. Keep its signature. Reply with one Python code block, no prose."
+      }
+    ]
+  },
+  {
+    "id": "edit/mask/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show this one-line Python function as code: mask(text) returns text.replace('a','*')."
+      },
+      {
+        "role": "assistant",
+        "content": "```python\ndef mask(text):\n    return text.replace('a','*')\n```"
+      },
+      {
+        "role": "user",
+        "content": "Revise that function to replace only the last lowercase a with a star. Keep its signature. Reply with one Python code block, no prose."
+      }
+    ]
+  },
+  {
+    "id": "edit/board/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show this one-line Python function as code: board(items) returns dict(items)."
+      },
+      {
+        "role": "assistant",
+        "content": "```python\ndef board(items):\n    return dict(items)\n```"
+      },
+      {
+        "role": "user",
+        "content": "Revise that function to return a dict containing the lowest value seen for every key. Keep its signature. Reply with one Python code block, no prose."
+      }
+    ]
+  },
+  {
+    "id": "edit/board/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show this one-line Python function as code: board(items) returns dict(items)."
+      },
+      {
+        "role": "assistant",
+        "content": "```python\ndef board(items):\n    return dict(items)\n```"
+      },
+      {
+        "role": "user",
+        "content": "Revise that function to return a dict containing the highest value seen for every key. Keep its signature. Reply with one Python code block, no prose."
+      }
+    ]
+  },
+  {
+    "id": "edit/meter/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show this one-line Python function as code: meter(xs) returns [abs(n) for n in xs]."
+      },
+      {
+        "role": "assistant",
+        "content": "```python\ndef meter(xs):\n    return [abs(n) for n in xs]\n```"
+      },
+      {
+        "role": "user",
+        "content": "Revise that function to return absolute values only for elements at even zero-based indices. Keep its signature. Reply with one Python code block, no prose."
+      }
+    ]
+  },
+  {
+    "id": "edit/meter/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show this one-line Python function as code: meter(xs) returns [abs(n) for n in xs]."
+      },
+      {
+        "role": "assistant",
+        "content": "```python\ndef meter(xs):\n    return [abs(n) for n in xs]\n```"
+      },
+      {
+        "role": "user",
+        "content": "Revise that function to return absolute values only for elements at odd zero-based indices. Keep its signature. Reply with one Python code block, no prose."
+      }
+    ]
+  },
+  {
+    "id": "edit/bins/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show this one-line Python function as code: bins(xs) returns [xs[i:i+3] for i in range(0,len(xs),3)]."
+      },
+      {
+        "role": "assistant",
+        "content": "```python\ndef bins(xs):\n    return [xs[i:i+3] for i in range(0,len(xs),3)]\n```"
+      },
+      {
+        "role": "user",
+        "content": "Revise that function to discard the trailing group if it is short. Keep its signature. Reply with one Python code block, no prose."
+      }
+    ]
+  },
+  {
+    "id": "edit/bins/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show this one-line Python function as code: bins(xs) returns [xs[i:i+3] for i in range(0,len(xs),3)]."
+      },
+      {
+        "role": "assistant",
+        "content": "```python\ndef bins(xs):\n    return [xs[i:i+3] for i in range(0,len(xs),3)]\n```"
+      },
+      {
+        "role": "user",
+        "content": "Revise that function to prepend zeros to the trailing group if it is short, making it length three. Keep its signature. Reply with one Python code block, no prose."
+      }
+    ]
+  },
+  {
+    "id": "edit/heights/0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show this one-line Python function as code: heights(xs) returns max(xs, default=None)."
+      },
+      {
+        "role": "assistant",
+        "content": "```python\ndef heights(xs):\n    return max(xs, default=None)\n```"
+      },
+      {
+        "role": "user",
+        "content": "Revise that function to return the index of the earliest maximum, or None if empty. Keep its signature. Reply with one Python code block, no prose."
+      }
+    ]
+  },
+  {
+    "id": "edit/heights/1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Show this one-line Python function as code: heights(xs) returns max(xs, default=None)."
+      },
+      {
+        "role": "assistant",
+        "content": "```python\ndef heights(xs):\n    return max(xs, default=None)\n```"
+      },
+      {
+        "role": "user",
+        "content": "Revise that function to return the index of the latest maximum, or None if empty. Keep its signature. Reply with one Python code block, no prose."
+      }
+    ]
+  }
+]

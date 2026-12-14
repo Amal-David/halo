@@ -1,0 +1,346 @@
+{
+  "mbpp/513": {
+    "entry": "add_str",
+    "tests": "assert add_str((5, 6, 7, 4, 9) , \"FDF\") == [5, 'FDF', 6, 'FDF', 7, 'FDF', 4, 'FDF', 9, 'FDF']\nassert add_str((7, 8, 9, 10) , \"PF\") == [7, 'PF', 8, 'PF', 9, 'PF', 10, 'PF']\nassert add_str((11, 14, 12, 1, 4) , \"JH\") == [11, 'JH', 14, 'JH', 12, 'JH', 1, 'JH', 4, 'JH']"
+  },
+  "mbpp/514": {
+    "entry": "sum_elements",
+    "tests": "assert sum_elements((7, 8, 9, 1, 10, 7)) == 42\nassert sum_elements((1, 2, 3, 4, 5, 6)) == 21\nassert sum_elements((11, 12 ,13 ,45, 14)) == 95"
+  },
+  "mbpp/515": {
+    "entry": "modular_sum",
+    "tests": "assert modular_sum([3, 1, 7, 5], 4, 6) == True\nassert modular_sum([1, 7], 2, 5) == False\nassert modular_sum([1, 6], 2, 5) == False"
+  },
+  "mbpp/516": {
+    "entry": "radix_sort",
+    "tests": "assert radix_sort([15, 79, 25, 68, 37]) == [15, 25, 37, 68, 79]\nassert radix_sort([9, 11, 8, 7, 3, 2]) == [2, 3, 7, 8, 9, 11]\nassert radix_sort([36, 12, 24, 26, 29]) == [12, 24, 26, 29, 36]"
+  },
+  "mbpp/517": {
+    "entry": "largest_pos",
+    "tests": "assert largest_pos([1,2,3,4,-1]) == 4\nassert largest_pos([0,1,2,-5,-1,6]) == 6\nassert largest_pos([0,0,1,0]) == 1"
+  },
+  "mbpp/518": {
+    "entry": "sqrt_root",
+    "tests": "assert sqrt_root(4)==2\nassert sqrt_root(16)==4\nassert sqrt_root(400)==20"
+  },
+  "mbpp/519": {
+    "entry": "volume_tetrahedron",
+    "tests": "assert volume_tetrahedron(10)==117.85\nassert volume_tetrahedron(15)==397.75\nassert volume_tetrahedron(20)==942.81"
+  },
+  "mbpp/522": {
+    "entry": "lbs",
+    "tests": "assert lbs([0 , 8 , 4, 12, 2, 10 , 6 , 14 , 1 , 9 , 5 , 13, 3, 11 , 7 , 15]) == 7\nassert lbs([1, 11, 2, 10, 4, 5, 2, 1]) == 6\nassert lbs([80, 60, 30, 40, 20, 10]) == 5"
+  },
+  "mbpp/523": {
+    "entry": "check_string",
+    "tests": "assert check_string('python')==['String must have 1 upper case character.', 'String must have 1 number.', 'String length should be atleast 8.']\nassert check_string('123python')==['String must have 1 upper case character.']\nassert check_string('123Python')==['Valid string.']"
+  },
+  "mbpp/524": {
+    "entry": "max_sum_increasing_subsequence",
+    "tests": "assert max_sum_increasing_subsequence([1, 101, 2, 3, 100, 4, 5], 7) == 106\nassert max_sum_increasing_subsequence([3, 4, 5, 10], 4) == 22\nassert max_sum_increasing_subsequence([10, 5, 4, 3], 4) == 10"
+  },
+  "mbpp/525": {
+    "entry": "parallel_lines",
+    "tests": "assert parallel_lines([2,3,4], [2,3,8]) == True\nassert parallel_lines([2,3,4], [4,-3,8]) == False\nassert parallel_lines([3,3],[5,5]) == True"
+  },
+  "mbpp/526": {
+    "entry": "capitalize_first_last_letters",
+    "tests": "assert capitalize_first_last_letters(\"python\") == \"PythoN\"\nassert capitalize_first_last_letters(\"bigdata\") == \"BigdatA\"\nassert capitalize_first_last_letters(\"Hadoop\") == \"HadooP\""
+  },
+  "mbpp/528": {
+    "entry": "min_length",
+    "tests": "assert min_length([[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]])==(1, [0])\nassert min_length([[1], [5, 7], [10, 12, 14,15]])==(1, [1])\nassert min_length([[5], [15,20,25]])==(1, [5])"
+  },
+  "mbpp/530": {
+    "entry": "negative_count",
+    "tests": "assert negative_count([0, 1, 2, -1, -5, 6, 0, -3, -2, 3, 4, 6, 8])==0.31\nassert negative_count([2, 1, 2, -1, -5, 6, 4, -3, -2, 3, 4, 6, 8])==0.31\nassert negative_count([2, 4, -6, -9, 11, -12, 14, -5, 17])==0.44"
+  },
+  "mbpp/531": {
+    "entry": "min_coins",
+    "tests": "assert min_coins([9, 6, 5, 1] ,4,11)==2\nassert min_coins([4,5,6,7,8,9],6,9)==1\nassert min_coins([1, 2, 3],3,4)==2"
+  },
+  "mbpp/532": {
+    "entry": "check_permutation",
+    "tests": "assert check_permutation(\"abc\", \"cba\") == True\nassert check_permutation(\"test\", \"ttew\") == False\nassert check_permutation(\"xxyz\", \"yxzx\") == True"
+  },
+  "mbpp/533": {
+    "entry": "remove_datatype",
+    "tests": "assert remove_datatype((4, 5, 4, 7.7, 1.2), int) == [7.7, 1.2]\nassert remove_datatype((7, 8, 9, \"SR\"), str) == [7, 8, 9]\nassert remove_datatype((7, 1.1, 2, 2.2), float) == [7, 2]"
+  },
+  "mbpp/535": {
+    "entry": "topbottom_surfacearea",
+    "tests": "assert topbottom_surfacearea(10)==314.15000000000003\nassert topbottom_surfacearea(5)==78.53750000000001\nassert topbottom_surfacearea(4)==50.264"
+  },
+  "mbpp/536": {
+    "entry": "nth_items",
+    "tests": "assert nth_items([1, 2, 3, 4, 5, 6, 7, 8, 9],2)==[1, 3, 5, 7, 9] \nassert nth_items([10,15,19,17,16,18],3)==[10,17] \nassert nth_items([14,16,19,15,17],4)==[14,17]"
+  },
+  "mbpp/539": {
+    "entry": "basesnum_coresspondingnum",
+    "tests": "assert basesnum_coresspondingnum([10, 20, 30, 40, 50, 60, 70, 80, 90, 100],[1, 2, 3, 4, 5, 6, 7, 8, 9, 10])==[10, 400, 27000, 2560000, 312500000, 46656000000, 8235430000000, 1677721600000000, 387420489000000000, 100000000000000000000]\nassert basesnum_coresspondingnum([1, 2, 3, 4, 5, 6, 7],[10, 20, 30, 40, 50, 60, 70])==[1, 1048576, 205891132094649, 1208925819614629174706176, 88817841970012523233890533447265625, 48873677980689257489322752273774603865660850176, 143503601609868434285603076356671071740077383739246066639249]\nassert basesnum_coresspondingnum([4, 8, 12, 16, 20, 24, 28],[3, 6, 9, 12, 15, 18, 21])==[64, 262144, 5159780352, 281474976710656, 32768000000000000000, 6979147079584381377970176, 2456510688823056210273111113728]"
+  },
+  "mbpp/543": {
+    "entry": "count_digits",
+    "tests": "assert count_digits(9875,10)==(4)\nassert count_digits(98759853034,100)==(11)\nassert count_digits(1234567,500)==(7)"
+  },
+  "mbpp/544": {
+    "entry": "flatten_tuple",
+    "tests": "assert flatten_tuple([('1', '4', '6'), ('5', '8'), ('2', '9'), ('1', '10')]) == '1 4 6 5 8 2 9 1 10'\nassert flatten_tuple([('2', '3', '4'), ('6', '9'), ('3', '2'), ('2', '11')]) == '2 3 4 6 9 3 2 2 11'\nassert flatten_tuple([('14', '21', '9'), ('24', '19'), ('12', '29'), ('23', '17')]) == '14 21 9 24 19 12 29 23 17'"
+  },
+  "mbpp/547": {
+    "entry": "Total_Hamming_Distance",
+    "tests": "assert Total_Hamming_Distance(4) == 7\nassert Total_Hamming_Distance(2) == 3\nassert Total_Hamming_Distance(5) == 8"
+  },
+  "mbpp/548": {
+    "entry": "longest_increasing_subsequence",
+    "tests": "assert longest_increasing_subsequence([10, 22, 9, 33, 21, 50, 41, 60]) == 5\nassert longest_increasing_subsequence([3, 10, 2, 1, 20]) == 3\nassert longest_increasing_subsequence([50, 3, 10, 7, 40, 80]) == 4 "
+  },
+  "mbpp/550": {
+    "entry": "find_Max",
+    "tests": "assert find_Max([2,3,5,6,9],0,4) == 9\nassert find_Max([3,4,5,2,1],0,4) == 5\nassert find_Max([1,2,3],0,2) == 3"
+  },
+  "mbpp/551": {
+    "entry": "extract_column",
+    "tests": "assert extract_column([[1, 2, 3], [2, 4, 5], [1, 1, 1]],0)==[1, 2, 1]\nassert extract_column([[1, 2, 3], [-2, 4, -5], [1, -1, 1]],2)==[3, -5, 1]\nassert extract_column([[1, 3], [5, 7], [1, 3], [13, 15, 17], [5, 7], [9, 11]],0)==[1, 5, 1, 13, 5, 9]"
+  },
+  "mbpp/552": {
+    "entry": "Seq_Linear",
+    "tests": "assert Seq_Linear([0,2,4,6,8,10]) == \"Linear Sequence\"\nassert Seq_Linear([1,2,3]) == \"Linear Sequence\"\nassert Seq_Linear([1,5,2]) == \"Non Linear Sequence\""
+  },
+  "mbpp/553": {
+    "entry": "tuple_to_float",
+    "tests": "assert tuple_to_float((4, 56)) == 4.56\nassert tuple_to_float((7, 256)) == 7.256\nassert tuple_to_float((8, 123)) == 8.123"
+  },
+  "mbpp/554": {
+    "entry": "Split",
+    "tests": "assert Split([1,2,3,4,5,6]) == [1,3,5]\nassert Split([10,11,12,13]) == [11,13]\nassert Split([7,8,9,1]) == [7,9,1]"
+  },
+  "mbpp/555": {
+    "entry": "difference",
+    "tests": "assert difference(3) == 30\nassert difference(5) == 210\nassert difference(2) == 6"
+  },
+  "mbpp/557": {
+    "entry": "toggle_string",
+    "tests": "assert toggle_string(\"Python\")==(\"pYTHON\")\nassert toggle_string(\"Pangram\")==(\"pANGRAM\")\nassert toggle_string(\"LIttLE\")==(\"liTTle\")"
+  },
+  "mbpp/558": {
+    "entry": "digit_distance_nums",
+    "tests": "assert digit_distance_nums(1,2) == 1\nassert digit_distance_nums(23,56) == 6\nassert digit_distance_nums(123,256) == 7"
+  },
+  "mbpp/560": {
+    "entry": "union_elements",
+    "tests": "assert union_elements((3, 4, 5, 6),(5, 7, 4, 10) ) == (3, 4, 5, 6, 7, 10)\nassert union_elements((1, 2, 3, 4),(3, 4, 5, 6) ) == (1, 2, 3, 4, 5, 6)\nassert union_elements((11, 12, 13, 14),(13, 15, 16, 17) ) == (11, 12, 13, 14, 15, 16, 17)"
+  },
+  "mbpp/561": {
+    "entry": "assign_elements",
+    "tests": "assert assign_elements([(5, 3), (7, 5), (2, 7), (3, 8), (8, 4)] ) == {3: [8], 5: [3], 7: [5], 2: [7], 8: [4], 4: []}\nassert assign_elements([(6, 4), (9, 4), (3, 8), (4, 9), (9, 5)] ) == {4: [9], 6: [4], 9: [4, 5], 8: [], 3: [8], 5: []}\nassert assign_elements([(6, 2), (6, 8), (4, 9), (4, 9), (3, 7)] ) == {2: [], 6: [2, 8], 8: [], 9: [], 4: [9, 9], 7: [], 3: [7]}"
+  },
+  "mbpp/562": {
+    "entry": "Find_Max_Length",
+    "tests": "assert Find_Max_Length([[1],[1,4],[5,6,7,8]]) == 4\nassert Find_Max_Length([[0,1],[2,2,],[3,2,1]]) == 3\nassert Find_Max_Length([[7],[22,23],[13,14,15],[10,20,30,40,50]]) == 5"
+  },
+  "mbpp/563": {
+    "entry": "extract_values",
+    "tests": "assert extract_values('\"Python\", \"PHP\", \"Java\"')==['Python', 'PHP', 'Java']\nassert extract_values('\"python\",\"program\",\"language\"')==['python','program','language']\nassert extract_values('\"red\",\"blue\",\"green\",\"yellow\"')==['red','blue','green','yellow']"
+  },
+  "mbpp/565": {
+    "entry": "split",
+    "tests": "assert split('python') == ['p','y','t','h','o','n']\nassert split('Name') == ['N','a','m','e']\nassert split('program') == ['p','r','o','g','r','a','m']"
+  },
+  "mbpp/566": {
+    "entry": "sum_digits",
+    "tests": "assert sum_digits(345)==12\nassert sum_digits(12)==3\nassert sum_digits(97)==16"
+  },
+  "mbpp/567": {
+    "entry": "issort_list",
+    "tests": "assert issort_list([1,2,4,6,8,10,12,14,16,17])==True\nassert issort_list([1, 2, 4, 6, 8, 10, 12, 14, 20, 17])==False\nassert issort_list([1, 2, 4, 6, 8, 10,15,14,20])==False"
+  },
+  "mbpp/568": {
+    "entry": "empty_list",
+    "tests": "assert empty_list(5)==[{},{},{},{},{}]\nassert empty_list(6)==[{},{},{},{},{},{}]\nassert empty_list(7)==[{},{},{},{},{},{},{}]"
+  },
+  "mbpp/570": {
+    "entry": "remove_words",
+    "tests": "assert remove_words(['Red color', 'Orange#', 'Green', 'Orange @', \"White\"],['#', 'color', '@'])==['Red', '', 'Green', 'Orange', 'White']\nassert remove_words(['Red &', 'Orange+', 'Green', 'Orange @', 'White'],['&', '+', '@'])==['Red', '', 'Green', 'Orange', 'White']\nassert remove_words(['Red &', 'Orange+', 'Green', 'Orange @', 'White'],['@'])==['Red &', 'Orange+', 'Green', 'Orange', 'White']"
+  },
+  "mbpp/571": {
+    "entry": "max_sum_pair_diff_lessthan_K",
+    "tests": "assert max_sum_pair_diff_lessthan_K([3, 5, 10, 15, 17, 12, 9], 7, 4) == 62\nassert max_sum_pair_diff_lessthan_K([5, 15, 10, 300], 4, 12) == 25\nassert max_sum_pair_diff_lessthan_K([1, 2, 3, 4, 5, 6], 6, 6) == 21"
+  },
+  "mbpp/572": {
+    "entry": "two_unique_nums",
+    "tests": "assert two_unique_nums([1,2,3,2,3,4,5]) == [1, 4, 5]\nassert two_unique_nums([1,2,3,2,4,5]) == [1, 3, 4, 5]\nassert two_unique_nums([1,2,3,4,5]) == [1, 2, 3, 4, 5]"
+  },
+  "mbpp/575": {
+    "entry": "count_no",
+    "tests": "assert count_no(2,3,1,10) == 5\nassert count_no(3,6,4,20) == 11\nassert count_no(5,10,4,20) == 16"
+  },
+  "mbpp/576": {
+    "entry": "is_Sub_Array",
+    "tests": "assert is_Sub_Array([1,4,3,5],[1,2],4,2) == False\nassert is_Sub_Array([1,2,1],[1,2,1],3,3) == True\nassert is_Sub_Array([1,0,2,2],[2,2,0],4,3) ==False"
+  },
+  "mbpp/578": {
+    "entry": "interleave_lists",
+    "tests": "assert interleave_lists([1,2,3,4,5,6,7],[10,20,30,40,50,60,70],[100,200,300,400,500,600,700])==[1, 10, 100, 2, 20, 200, 3, 30, 300, 4, 40, 400, 5, 50, 500, 6, 60, 600, 7, 70, 700]\nassert interleave_lists([10,20],[15,2],[5,10])==[10,15,5,20,2,10]\nassert interleave_lists([11,44], [10,15], [20,5])==[11,10,20,44,15,5]"
+  },
+  "mbpp/579": {
+    "entry": "find_dissimilar",
+    "tests": "assert find_dissimilar((3, 4, 5, 6), (5, 7, 4, 10)) == (3, 6, 7, 10)\nassert find_dissimilar((1, 2, 3, 4), (7, 2, 3, 9)) == (1, 4, 7, 9)\nassert find_dissimilar((21, 11, 25, 26), (26, 34, 21, 36)) == (34, 36, 11, 25)"
+  },
+  "mbpp/581": {
+    "entry": "surface_Area",
+    "tests": "assert surface_Area(3,4) == 33\nassert surface_Area(4,5) == 56\nassert surface_Area(1,2) == 5"
+  },
+  "mbpp/582": {
+    "entry": "my_dict",
+    "tests": "assert my_dict({10})==False\nassert my_dict({11})==False\nassert my_dict({})==True"
+  },
+  "mbpp/583": {
+    "entry": "catalan_number",
+    "tests": "assert catalan_number(10)==16796\nassert catalan_number(9)==4862\nassert catalan_number(7)==429"
+  },
+  "mbpp/584": {
+    "entry": "find_adverbs",
+    "tests": "assert find_adverbs(\"Clearly, he has no excuse for such behavior.\") == '0-7: Clearly'\nassert find_adverbs(\"Please handle the situation carefuly\") == '28-36: carefuly'\nassert find_adverbs(\"Complete the task quickly\") == '18-25: quickly'"
+  },
+  "mbpp/586": {
+    "entry": "split_Arr",
+    "tests": "assert split_Arr([12,10,5,6,52,36],6,2) == [5,6,52,36,12,10]\nassert split_Arr([1,2,3,4],4,1) == [2,3,4,1]\nassert split_Arr([0,1,2,3,4,5,6,7],8,3) == [3,4,5,6,7,0,1,2]"
+  },
+  "mbpp/587": {
+    "entry": "list_tuple",
+    "tests": "assert list_tuple([5, 10, 7, 4, 15, 3])==(5, 10, 7, 4, 15, 3)\nassert list_tuple([2, 4, 5, 6, 2, 3, 4, 4, 7])==(2, 4, 5, 6, 2, 3, 4, 4, 7)\nassert list_tuple([58,44,56])==(58,44,56)"
+  },
+  "mbpp/588": {
+    "entry": "big_diff",
+    "tests": "assert big_diff([1,2,3,4]) == 3\nassert big_diff([4,5,12]) == 8\nassert big_diff([9,2,3]) == 7"
+  },
+  "mbpp/589": {
+    "entry": "perfect_squares",
+    "tests": "assert perfect_squares(1,30)==[1, 4, 9, 16, 25]\nassert perfect_squares(50,100)==[64, 81, 100]\nassert perfect_squares(100,200)==[100, 121, 144, 169, 196]"
+  },
+  "mbpp/590": {
+    "entry": "polar_rect",
+    "tests": "assert polar_rect(3,4)==((5.0, 0.9272952180016122), (-2+2.4492935982947064e-16j))\nassert polar_rect(4,7)==((8.06225774829855, 1.0516502125483738), (-2+2.4492935982947064e-16j))\nassert polar_rect(15,17)==((22.67156809750927, 0.8478169733934057), (-2+2.4492935982947064e-16j))"
+  },
+  "mbpp/593": {
+    "entry": "removezero_ip",
+    "tests": "assert removezero_ip(\"216.08.094.196\")==('216.8.94.196') \nassert removezero_ip(\"12.01.024\")==('12.1.24') \nassert removezero_ip(\"216.08.094.0196\")==('216.8.94.196') "
+  },
+  "mbpp/594": {
+    "entry": "diff_even_odd",
+    "tests": "assert diff_even_odd([1,3,5,7,4,1,6,8])==3\nassert diff_even_odd([1,2,3,4,5,6,7,8,9,10])==1\nassert diff_even_odd([1,5,7,9,10])==9"
+  },
+  "mbpp/596": {
+    "entry": "tuple_size",
+    "tests": "assert tuple_size((\"A\", 1, \"B\", 2, \"C\", 3) ) == sys.getsizeof((\"A\", 1, \"B\", 2, \"C\", 3))\nassert tuple_size((1, \"Raju\", 2, \"Nikhil\", 3, \"Deepanshu\") ) == sys.getsizeof((1, \"Raju\", 2, \"Nikhil\", 3, \"Deepanshu\"))\nassert tuple_size(((1, \"Lion\"), ( 2, \"Tiger\"), (3, \"Fox\"), (4, \"Wolf\"))  ) == sys.getsizeof(((1, \"Lion\"), ( 2, \"Tiger\"), (3, \"Fox\"), (4, \"Wolf\")))"
+  },
+  "mbpp/597": {
+    "entry": "find_kth",
+    "tests": "assert find_kth([2, 3, 6, 7, 9], [1, 4, 8, 10], 5, 4, 5) == 6\nassert find_kth([100, 112, 256, 349, 770], [72, 86, 113, 119, 265, 445, 892], 5, 7, 7) == 256\nassert find_kth([3, 4, 7, 8, 10], [2, 5, 9, 11], 5, 4, 6) == 8"
+  },
+  "mbpp/599": {
+    "entry": "sum_average",
+    "tests": "assert sum_average(10)==(55, 5.5)\nassert sum_average(15)==(120, 8.0)\nassert sum_average(20)==(210, 10.5)"
+  },
+  "mbpp/600": {
+    "entry": "is_Even",
+    "tests": "assert is_Even(1) == False\nassert is_Even(2) == True\nassert is_Even(3) == False"
+  },
+  "edit/tide/0": {
+    "entry": "tide",
+    "tests": "assert tide([]) == []\nassert tide([2]) == []\nassert tide([3, 2, 0, 1]) == [2, 3]\nassert tide([1, 2, 1, 1, 3]) == [1, 2, 3]"
+  },
+  "edit/tide/1": {
+    "entry": "tide",
+    "tests": "assert tide([]) == []\nassert tide([2]) == []\nassert tide([3, 2, 0, 1]) == [0, 1]\nassert tide([1, 2, 1, 1, 3]) == [1, 1, 1]"
+  },
+  "edit/tokens/0": {
+    "entry": "tokens",
+    "tests": "assert tokens('') == []\nassert tokens('A3 7S 6 x') == ['7S', 'x']\nassert tokens('a   b7') == ['a']\nassert tokens('1b2 bd c') == ['bd', 'c']"
+  },
+  "edit/tokens/1": {
+    "entry": "tokens",
+    "tests": "assert tokens('') == []\nassert tokens('A3 7S 6 x') == ['A3', 'x']\nassert tokens('a   b7') == ['a', 'b7']\nassert tokens('1b2 bd c') == ['bd', 'c']"
+  },
+  "edit/invoice/0": {
+    "entry": "invoice",
+    "tests": "assert invoice([]) == 0\nassert invoice([-2, 1, 5, -8]) == -8\nassert invoice([7]) == 4\nassert invoice([-5, 0, -1]) == -6"
+  },
+  "edit/invoice/1": {
+    "entry": "invoice",
+    "tests": "assert invoice([]) == 0\nassert invoice([-2, 1, 5, -8]) == 1\nassert invoice([7]) == 7\nassert invoice([-5, 0, -1]) == -2"
+  },
+  "edit/shelves/0": {
+    "entry": "shelves",
+    "tests": "assert shelves([]) == []\nassert shelves(['a', 'b', 'a', '']) == ['a', 'b']\nassert shelves(['', 'x']) == ['x']\nassert shelves(['a', 'b', 'c', 'a', 'b']) == ['a', 'b', 'c']"
+  },
+  "edit/shelves/1": {
+    "entry": "shelves",
+    "tests": "assert shelves([]) == []\nassert shelves(['a', 'b', 'a', '']) == ['b', 'a']\nassert shelves(['', 'x']) == ['x']\nassert shelves(['a', 'b', 'c', 'a', 'b']) == ['c', 'a', 'b']"
+  },
+  "edit/label/0": {
+    "entry": "label",
+    "tests": "assert label('') == ''\nassert label('ONE') == 'one'\nassert label('A/B/C') == 'a/B/C'\nassert label('T/S') == 't/S'\nassert label('/GG/') == '/GG/'"
+  },
+  "edit/label/1": {
+    "entry": "label",
+    "tests": "assert label('') == ''\nassert label('ONE') == 'one'\nassert label('A/B/C') == 'A/B/c'\nassert label('T/S') == 'T/s'\nassert label('/GG/') == '/GG/'"
+  },
+  "edit/ranges/0": {
+    "entry": "ranges",
+    "tests": "assert ranges([]) == []\nassert ranges([0, 1, -1, 0, 3, 5, 0]) == [1, 4]\nassert ranges([5, 0, 5]) == [2]\nassert ranges([0]) == []"
+  },
+  "edit/ranges/1": {
+    "entry": "ranges",
+    "tests": "assert ranges([]) == []\nassert ranges([0, 1, -1, 0, 3, 5, 0]) == [5]\nassert ranges([5, 0, 5]) == [0]\nassert ranges([0]) == []"
+  },
+  "edit/edges/0": {
+    "entry": "edges",
+    "tests": "assert edges([]) == []\nassert edges([1]) == []\nassert edges([1, 2, 4, 1]) == [(2, 4)]\nassert edges([3, 1, 3, 3]) == [(1, 3)]"
+  },
+  "edit/edges/1": {
+    "entry": "edges",
+    "tests": "assert edges([]) == []\nassert edges([1]) == []\nassert edges([1, 2, 4, 1]) == [(4, 1)]\nassert edges([3, 1, 3, 3]) == [(3, 1)]"
+  },
+  "edit/mask/0": {
+    "entry": "mask",
+    "tests": "assert mask('') == ''\nassert mask('abcabc') == '*bcabc'\nassert mask('bbb') == 'bbb'\nassert mask('Acaa') == 'Ac*a'"
+  },
+  "edit/mask/1": {
+    "entry": "mask",
+    "tests": "assert mask('') == ''\nassert mask('abcabc') == 'abc*bc'\nassert mask('bbb') == 'bbb'\nassert mask('Acaa') == 'Aca*'"
+  },
+  "edit/board/0": {
+    "entry": "board",
+    "tests": "assert board([]) == {}\nassert board([('a', 3), ('a', 2), ('b', -3)]) == {'a': 2, 'b': -3}\nassert board([('a', 1), ('b', 0), ('a', 9)]) == {'a': 1, 'b': 0}\nassert board([('a', 7)]) == {'a': 7}"
+  },
+  "edit/board/1": {
+    "entry": "board",
+    "tests": "assert board([]) == {}\nassert board([('a', 3), ('a', 2), ('b', -3)]) == {'a': 3, 'b': -3}\nassert board([('a', 1), ('b', 0), ('a', 9)]) == {'a': 9, 'b': 0}\nassert board([('a', 7)]) == {'a': 7}"
+  },
+  "edit/meter/0": {
+    "entry": "meter",
+    "tests": "assert meter([]) == []\nassert meter([3]) == [3]\nassert meter([-2, 9, -3, 5]) == [2, 3]\nassert meter([0, -5, 8]) == [0, 8]"
+  },
+  "edit/meter/1": {
+    "entry": "meter",
+    "tests": "assert meter([]) == []\nassert meter([3]) == []\nassert meter([-2, 9, -3, 5]) == [9, 5]\nassert meter([0, -5, 8]) == [5]"
+  },
+  "edit/bins/0": {
+    "entry": "bins",
+    "tests": "assert bins([]) == []\nassert bins([1]) == []\nassert bins([1, 2, 3]) == [[1, 2, 3]]\nassert bins([1, 2, 3, 4, 5]) == [[1, 2, 3]]"
+  },
+  "edit/bins/1": {
+    "entry": "bins",
+    "tests": "assert bins([]) == []\nassert bins([1]) == [[0, 0, 1]]\nassert bins([1, 2, 3]) == [[1, 2, 3]]\nassert bins([1, 2, 3, 4, 5]) == [[1, 2, 3], [0, 4, 5]]"
+  },
+  "edit/heights/0": {
+    "entry": "heights",
+    "tests": "assert heights([]) == None\nassert heights([9]) == 0\nassert heights([3, 1, 3]) == 0\nassert heights([5, 6, 6, 6, 1]) == 1"
+  },
+  "edit/heights/1": {
+    "entry": "heights",
+    "tests": "assert heights([]) == None\nassert heights([9]) == 0\nassert heights([3, 1, 3]) == 2\nassert heights([5, 6, 6, 6, 1]) == 3"
+  }
+}
