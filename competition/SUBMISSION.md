@@ -18,6 +18,8 @@ The loader overlaps Parquet reading with text encoding, packs documents in order
 HALO_INKLING_COLUMNAR=1 HALO_COLUMNAR_MEMORY_MIB=16384 python scripts/benchmarks/reference/compare.py measure inkling2-small-data-processing-cpu16
 ```
 
+[Writeup](https://huggingface.co/spaces/amal-david/river-plus-halo)
+
 ## Platforms used
 
 Modal hosted the public Halo 1.3.1 image on H200 workers. The benchmark uses 16 pinned CPUs. The [kit report](evidence/river-plus/reference/report.txt) and [raw result](evidence/river-plus/reference/result.json) include the cold-start checks.
