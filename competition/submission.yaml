@@ -165,12 +165,12 @@ finetune:
   - 'Modal: ayushchinmay/inkling2-v2b-merged'
   eval_command: bash scripts/competition/pace/score_model.sh "$MODEL_DIR" "$EVALPLUS_DIR" "$OUTPUT_DIR"
   eval_data: scripts/competition/pace/joint.json
-  post: ""
+  post: "https://x.com/Cyrka_ai/status/2132337393999253542"
 partner:
   used: Modal hosted B200 candidate generation and evaluation, H200 training in Halo, CPU verification, and model volumes.
   url: "https://huggingface.co/spaces/amal-david/kestrel-pace-halo"
   video: ''
-final_review: false
+final_review: true
 trajectories: []
 builds_on:
 - https://huggingface.co/ayushchinmay/inkling2-v2b-merged/tree/60602732b5d15853abe7fcfda589a5fcb03a3183

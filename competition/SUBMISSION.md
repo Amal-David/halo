@@ -20,7 +20,7 @@ Run the same command for each snapshot, with the paths described in the README.
 bash scripts/competition/pace/score_model.sh "$MODEL_DIR" "$EVALPLUS_DIR" "$OUTPUT_DIR"
 ```
 
-[Writeup](https://huggingface.co/spaces/amal-david/kestrel-pace-halo) · [Model](https://huggingface.co/amal-david/kestrel-pace) · [Dataset](https://huggingface.co/datasets/amal-david/kestrel-pace-data)
+[Writeup](https://huggingface.co/spaces/amal-david/kestrel-pace-halo) · [Model](https://huggingface.co/amal-david/kestrel-pace) · [Dataset](https://huggingface.co/datasets/amal-david/kestrel-pace-data) · [X post](https://x.com/Cyrka_ai/status/2132337393999253542)
 
 ## Platforms used
 
